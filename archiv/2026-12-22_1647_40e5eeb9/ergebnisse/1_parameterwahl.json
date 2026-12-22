@@ -1,0 +1,17 @@
+{
+  "H": 95,
+  "K": 15,
+  "r": 1.0,
+  "log_loss": 0.9687405333944178,
+  "spiele": 1900,
+  "am_rand_des_suchbereichs": [
+    "r"
+  ],
+  "bisherige_einstellung": {
+    "H": 60,
+    "K": 20,
+    "r": 0.75,
+    "rang": 171,
+    "log_loss": 0.9713852176305805
+  }
+}

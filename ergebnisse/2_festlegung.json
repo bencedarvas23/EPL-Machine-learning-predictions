@@ -1,0 +1,30 @@
+{
+  "H": 95,
+  "K": 15,
+  "r": 1.0,
+  "modell_fuer_live": "Elo",
+  "differenz": -0.0009557085403708543,
+  "intervall": [
+    -0.003637901786041795,
+    0.0017313917356985003
+  ],
+  "regel": "Elo + Form nur, wenn das 95-%-Intervall vollständig unter null liegt, sonst Elo.",
+  "blocklaenge": 3,
+  "wiederholungen": 10000,
+  "startwert": 42,
+  "saisons_vergleich": [
+    2019,
+    2020,
+    2021,
+    2022,
+    2023
+  ],
+  "saisons_test": [
+    2024,
+    2025
+  ],
+  "kennung_parameterwahl": "d0253bef06684607aa3ec9a622d491a228cdd7bfdd4eef1d5cf4b52116b4e348",
+  "stand": "6a22bed3d8ce522ce05513fb911fdd669cb62cbb56eec13bb96ebd2f72cd73db",
+  "kennung": "e03a6f20b9829bddfc5e9e7a388768ad55dcd96c13ff68427f7adef699a710ee",
+  "festgelegt_am": "2026-12-22 17:06:31.557 UTC"
+}

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Premier-League-Prognosen</title>
+<meta name="description" content="Wahrscheinlichkeiten für Premier-League-Spiele aus einem Elo-Modell. Jeder Tipp ist vor dem Anpfiff öffentlich gespeichert.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%231f5c40'/%3E%3Cpath d='M16 0v32' stroke='%23f3f6ef' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%23f3f6ef' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preload" href="schrift/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="stil.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+<header class="kopf">
+  <a class="marke" href="#spiele">Premier-League-Prognosen</a>
+  <nav aria-label="Bereiche">
+    <a href="#spiele">Kommende Spiele</a>
+    <a href="#rangliste">Elo-Rangliste</a>
+    <a href="#simulator">Spielsimulator</a>
+    <a href="#bilanz">Live-Bilanz</a>
+    <a href="#methodik">Methodik</a>
+  </nav>
+</header>
+<p id="warnung" class="warnung" role="status" hidden></p>
+<main id="inhalt" tabindex="-1">
+  <noscript><p>Diese Seite braucht JavaScript. Die Tipps stehen auch auf
+  <a href="https://github.com/bencedarvas23/EPL-Machine-learning-predictions/releases">GitHub</a>.</p></noscript>
+
+  <section id="ansicht-spiele" hidden></section>
+  <section id="ansicht-rangliste" hidden></section>
+  <section id="ansicht-simulator" hidden></section>
+  <section id="ansicht-bilanz" hidden></section>
+
+  <section id="ansicht-methodik" class="lesen" hidden>
+    <h1>Vom Ergebnis zur Wahrscheinlichkeit</h1>
+    <p class="vorspann">Das Modell kennt nur eine Zahl pro Team: die Spielstärke. Sie entsteht aus allen Premier-League-Ergebnissen seit dem Jahr 2000.</p>
+
+    <h2>So entsteht ein Tipp</h2>
+    <ol class="schritte">
+      <li>
+        <h3>Spielstärke messen</h3>
+        <p>Jedes Team hat ein Elo-Rating <math><mi>R</mi></math>. Vor dem Spiel ergibt sich daraus eine Erwartung <math><mi>E</mi></math> für das Heimteam. Der Heimvorteil zählt 95 Punkte.</p>
+        <math display="block"><mi>E</mi><mo>=</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><msup><mn>10</mn><mrow><mo>−</mo><mo>(</mo><msub><mi>R</mi><mtext>Heim</mtext></msub><mo>+</mo><mn>95</mn><mo>−</mo><msub><mi>R</mi><mtext>Gast</mtext></msub><mo>)</mo><mo>/</mo><mn>400</mn></mrow></msup></mrow></mfrac></math>
+      </li>
+      <li>
+        <h3>Nach dem Spiel anpassen</h3>
+        <p>Ein Sieg zählt <math><mi>S</mi><mo>=</mo><mn>1</mn></math>, ein Unentschieden 0,5 und eine Niederlage 0. Überraschungen verändern das Rating stärker als erwartete Ergebnisse.</p>
+        <math display="block"><msub><mi>R</mi><mtext>neu</mtext></msub><mo>=</mo><msub><mi>R</mi><mtext>alt</mtext></msub><mo>+</mo><mn>15</mn><mo>·</mo><mo>(</mo><mi>S</mi><mo>−</mo><mi>E</mi><mo>)</mo></math>
+      </li>
+      <li>
+        <h3>Differenz übersetzen</h3>
+        <p>Eine logistische Regression hat aus 9’500 Spielen gelernt, wie oft eine Ratingdifferenz <math><mi>x</mi></math> zu Heimsieg, Unentschieden oder Auswärtssieg führt.</p>
+        <math display="block"><msub><mi>z</mi><mtext>Heim</mtext></msub><mo>=</mo><mn>0,5216</mn><mo>+</mo><mn>0,3583</mn><mo>·</mo><mfrac><mi>x</mi><mn>100</mn></mfrac></math>
+        <math display="block"><msub><mi>z</mi><mtext>Remis</mtext></msub><mo>=</mo><mn>0</mn></math>
+        <math display="block"><msub><mi>z</mi><mtext>Gast</mtext></msub><mo>=</mo><mn>0,0140</mn><mo>−</mo><mn>0,3672</mn><mo>·</mo><mfrac><mi>x</mi><mn>100</mn></mfrac></math>
+        <math display="block"><msub><mi>P</mi><mi>k</mi></msub><mo>=</mo><mfrac><msup><mi>e</mi><msub><mi>z</mi><mi>k</mi></msub></msup><mrow><msup><mi>e</mi><msub><mi>z</mi><mtext>Heim</mtext></msub></msup><mo>+</mo><msup><mi>e</mi><msub><mi>z</mi><mtext>Remis</mtext></msub></msup><mo>+</mo><msup><mi>e</mi><msub><mi>z</mi><mtext>Gast</mtext></msub></msup></mrow></mfrac></math>
+      </li>
+      <li>
+        <h3>Vor dem Anpfiff festhalten</h3>
+        <p>Dienstags und freitags um 00:00 Uhr Londoner Zeit wird eingefroren, was das Modell wissen darf. Am selben Morgen erscheinen die Tipps als unveränderliches Release auf GitHub, spätestens eine Stunde vor dem ersten Spiel. Danach wird nichts mehr geändert.</p>
+      </li>
+    </ol>
+
+    <h2>Was die historische Studie gezeigt hat</h2>
+    <p>Die Einstellungen wurden auf den Saisons 2014/15 bis 2018/19 gewählt und auf fünf weiteren Saisons mit einem grösseren Modell verglichen, das auch die Form der Teams kennt. Die Form brachte keinen nachweisbaren Zusatznutzen. Erst danach folgte der Abschlusstest auf 760 Spielen aus 2024/25 und 2025/26.</p>
+    <div class="breit"><table>
+      <thead><tr><th scope="col">Abschlusstest</th><th scope="col" class="z">Log Loss</th><th scope="col" class="z">Trefferquote</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Elo-Modell</th><td class="z">1,0168</td><td class="z">49,9 %</td></tr>
+        <tr><th scope="row">Liga-Häufigkeiten, also immer Heimsieg</th><td class="z">1,0834</td><td class="z">41,7 %</td></tr>
+        <tr><th scope="row">Gleichverteilung</th><td class="z">1,0986</td><td class="z">33,3 %</td></tr>
+      </tbody>
+    </table></div>
+    <p>Der Log Loss misst, wie viel Wahrscheinlichkeit der tatsächliche Ausgang erhalten hatte. Kleinere Werte sind besser. Der Vorsprung ist klein, denn Fussball bleibt schwer vorhersagbar.</p>
+
+    <h2>Was das Modell nicht weiss</h2>
+    <p>Verletzungen, Sperren, Transfers und Trainerwechsel kennt es erst, wenn sie sich in Ergebnissen zeigen. Ein Unentschieden ist nie der wahrscheinlichste Ausgang, obwohl etwa jedes vierte Spiel so endet. Im Abschlusstest hat das Modell Heimsiege überschätzt: 45,8 % erwartet, 41,7 % eingetreten.</p>
+    <p>Alle Regeln und der ganze Code sind öffentlich: <a href="https://github.com/bencedarvas23/EPL-Machine-learning-predictions/blob/main/README.md">historische Studie</a>, <a href="https://github.com/bencedarvas23/EPL-Machine-learning-predictions/blob/main/ERGEBNISSE.md">Ergebnisse</a> und <a href="https://github.com/bencedarvas23/EPL-Machine-learning-predictions/blob/main/README_Live-Prognosen.md">Regeln der Live-Prognosen</a>.</p>
+  </section>
+</main>
+<footer>
+  <p id="datenstand"></p>
+  <p>Spieldaten: <a href="https://github.com/olbauday/FPL-Core-Insights">FPL-Core-Insights</a> und <a href="https://github.com/datasets/football-datasets">football-datasets</a>. Die Ratings sind selbst berechnet. Der Code wurde mit KI (Claude) geschrieben. Keine Wettempfehlung.</p>
+</footer>
+</body>
+</html>

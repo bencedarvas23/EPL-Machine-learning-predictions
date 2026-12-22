@@ -1,0 +1,42 @@
+ausgang,gruppe,spiele,prognose,beobachtet,modell
+Heimsieg,0 bis 10 %,19,0.07753850934,0.05263157895,Elo
+Heimsieg,10 bis 20 %,70,0.1647909519,0.1142857143,Elo
+Heimsieg,20 bis 30 %,96,0.2524426506,0.3020833333,Elo
+Heimsieg,30 bis 40 %,105,0.3504039898,0.3619047619,Elo
+Heimsieg,40 bis 50 %,148,0.4469063403,0.3851351351,Elo
+Heimsieg,50 bis 60 %,121,0.5507876072,0.4545454545,Elo
+Heimsieg,60 bis 70 %,100,0.6486545812,0.61,Elo
+Heimsieg,70 bis 80 %,76,0.7329477739,0.6184210526,Elo
+Heimsieg,80 bis 90 %,25,0.8351331699,0.84,Elo
+Unentschieden,0 bis 10 %,1,0.09106895163,0,Elo
+Unentschieden,10 bis 20 %,107,0.171563601,0.2056074766,Elo
+Unentschieden,20 bis 30 %,652,0.2540817832,0.268404908,Elo
+Auswärtssieg,0 bis 10 %,105,0.06969231047,0.1238095238,Elo
+Auswärtssieg,10 bis 20 %,158,0.1483031482,0.1518987342,Elo
+Auswärtssieg,20 bis 30 %,160,0.250213663,0.35,Elo
+Auswärtssieg,30 bis 40 %,125,0.3428961136,0.4,Elo
+Auswärtssieg,40 bis 50 %,86,0.4463407252,0.4418604651,Elo
+Auswärtssieg,50 bis 60 %,77,0.5515048131,0.4545454545,Elo
+Auswärtssieg,60 bis 70 %,30,0.6321380064,0.5666666667,Elo
+Auswärtssieg,70 bis 80 %,18,0.7420943422,0.7222222222,Elo
+Auswärtssieg,80 bis 90 %,1,0.8007327214,0,Elo
+Heimsieg,0 bis 10 %,14,0.0734659608,0.07142857143,Elo + Form
+Heimsieg,10 bis 20 %,65,0.1594348816,0.1230769231,Elo + Form
+Heimsieg,20 bis 30 %,99,0.2482694804,0.2525252525,Elo + Form
+Heimsieg,30 bis 40 %,102,0.3484194541,0.3921568627,Elo + Form
+Heimsieg,40 bis 50 %,150,0.4503938975,0.3533333333,Elo + Form
+Heimsieg,50 bis 60 %,123,0.545874964,0.512195122,Elo + Form
+Heimsieg,60 bis 70 %,103,0.6443468105,0.5631067961,Elo + Form
+Heimsieg,70 bis 80 %,84,0.7363059356,0.6071428571,Elo + Form
+Heimsieg,80 bis 90 %,20,0.8464649304,0.9,Elo + Form
+Unentschieden,0 bis 10 %,3,0.08848560942,0,Elo + Form
+Unentschieden,10 bis 20 %,112,0.1725258305,0.2321428571,Elo + Form
+Unentschieden,20 bis 30 %,645,0.2519418024,0.2651162791,Elo + Form
+Auswärtssieg,0 bis 10 %,106,0.07102296999,0.1037735849,Elo + Form
+Auswärtssieg,10 bis 20 %,159,0.1508342862,0.1761006289,Elo + Form
+Auswärtssieg,20 bis 30 %,172,0.25335505,0.3255813953,Elo + Form
+Auswärtssieg,30 bis 40 %,110,0.3442246268,0.4,Elo + Form
+Auswärtssieg,40 bis 50 %,91,0.4455770649,0.4395604396,Elo + Form
+Auswärtssieg,50 bis 60 %,70,0.5481131995,0.4857142857,Elo + Form
+Auswärtssieg,60 bis 70 %,35,0.6284538552,0.5714285714,Elo + Form
+Auswärtssieg,70 bis 80 %,17,0.7463131998,0.7647058824,Elo + Form

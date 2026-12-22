@@ -1,0 +1,74 @@
+# Startet automatik.py nach Zeitplan und erneuert die Website (README_Live-Prognosen.md, Abschnitt 10).
+name: Live-Prognosen
+
+on:
+  schedule:
+    # Stündlich zwischen 08:17 und 19:17 Uhr UTC. Das Programm entscheidet selbst, ob etwas zu tun ist.
+    - cron: "17 8-19 * * *"
+  workflow_dispatch:
+    inputs:
+      erste_runde:
+        description: "Allererste Runde veröffentlichen (nur beim Start nötig)"
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths: ["website/**", "live/**", "automatik.py", ".github/workflows/live.yml"]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+# Nie zwei Läufe gleichzeitig
+concurrency:
+  group: live
+  cancel-in-progress: false
+
+jobs:
+  aktualisieren:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: github-pages
+      url: ${{ steps.website.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+
+      - name: Tipps und Website-Daten
+        id: automatik
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ERSTE_RUNDE: ${{ inputs.erste_runde && '--erste-runde' || '' }}
+        run: |
+          export LIVE_COMMIT=$(git rev-parse HEAD)
+          python automatik.py $ERSTE_RUNDE
+
+      - name: Stand im Projekt speichern
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add stand website/daten.json
+          if [ -d tipps ]; then git add tipps; fi
+          if ! git diff --cached --quiet; then
+            git commit -m "Live-Stand vom $(TZ=Europe/London date '+%d.%m.%Y %H:%M') Uhr (London)"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+
+      - name: Website packen
+        if: steps.automatik.outputs.geaendert == 'true' || github.event_name != 'schedule'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: website
+      - name: Website veröffentlichen
+        if: steps.automatik.outputs.geaendert == 'true' || github.event_name != 'schedule'
+        id: website
+        uses: actions/deploy-pages@v5

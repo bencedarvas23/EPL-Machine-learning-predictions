@@ -1,0 +1,12 @@
+{
+  "kennung_festlegung": "e03a6f20b9829bddfc5e9e7a388768ad55dcd96c13ff68427f7adef699a710ee",
+  "festgelegt_am": "2026-12-22 17:06:31.557 UTC",
+  "zuerst_ausgewertet_am": "2026-12-22 17:06:32.231 UTC",
+  "fruehere_testlaeufe": [
+    {
+      "ordner": "2026-12-22_1647_40e5eeb9",
+      "festgelegt_am": "2026-12-22 16:47 UTC",
+      "zuerst_ausgewertet_am": "2026-12-22 16:47 UTC"
+    }
+  ]
+}

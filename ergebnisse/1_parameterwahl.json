@@ -1,0 +1,20 @@
+{
+  "H": 95,
+  "K": 15,
+  "r": 1.0,
+  "log_loss": 0.9687405333944178,
+  "spiele": 1900,
+  "am_rand_des_suchbereichs": [
+    "r"
+  ],
+  "bisherige_einstellung": {
+    "H": 60,
+    "K": 20,
+    "r": 0.75,
+    "rang": 171,
+    "log_loss": 0.9713852176305805
+  },
+  "stand": "6e6c742166af85c8ed0044c40c9c971546fe4d545ba1a1f29ce18239739bd79e",
+  "rangliste_sha256": "6d071ffda4e4139904f9d2d1526520dcf67e1a610d35ee5dc7408fee43fbdbc8",
+  "kennung": "d0253bef06684607aa3ec9a622d491a228cdd7bfdd4eef1d5cf4b52116b4e348"
+}

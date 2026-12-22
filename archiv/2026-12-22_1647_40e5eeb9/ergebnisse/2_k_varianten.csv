@@ -1,0 +1,5 @@
+kandidat,vergleich,gruppe,spiele,blocklaenge,differenz,unten,oben,K,ausgewaehlt,log_loss_elo,log_loss_elo_form
+Elo + Form,Elo,Alle fünf Saisons,1900,3,-0.002680345346,-0.006067040227,0.0007091758271,10,False,0.9834989224,0.980818577
+Elo + Form,Elo,Alle fünf Saisons,1900,3,-0.0009557085404,-0.003637901786,0.001731391736,15,True,0.9803682379,0.9794125294
+Elo + Form,Elo,Alle fünf Saisons,1900,3,-0.0001914477919,-0.002592654499,0.002242133432,20,False,0.9793036534,0.9791122057
+Elo + Form,Elo,Alle fünf Saisons,1900,3,0.0002430860794,-0.002260068935,0.002750620817,30,False,0.9795177922,0.9797608782
