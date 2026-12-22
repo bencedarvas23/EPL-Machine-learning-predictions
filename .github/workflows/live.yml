@@ -6,11 +6,6 @@ on:
     # Stündlich zwischen 08:17 und 19:17 Uhr UTC. Das Programm entscheidet selbst, ob etwas zu tun ist.
     - cron: "17 8-19 * * *"
   workflow_dispatch:
-    inputs:
-      erste_runde:
-        description: "Allererste Runde veröffentlichen (nur beim Start nötig)"
-        type: boolean
-        default: false
   push:
     branches: [main]
     paths: ["website/**", "live/**", "automatik.py", ".github/workflows/live.yml"]
@@ -45,10 +40,9 @@ jobs:
       - name: Tipps und Website-Daten
         env:
           GH_TOKEN: ${{ github.token }}
-          ERSTE_RUNDE: ${{ inputs.erste_runde && '--erste-runde' || '' }}
         run: |
           export LIVE_COMMIT=$(git rev-parse HEAD)
-          python automatik.py $ERSTE_RUNDE
+          python automatik.py
 
       - name: Stand im Projekt speichern
         run: |

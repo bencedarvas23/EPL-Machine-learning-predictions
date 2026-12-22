@@ -94,13 +94,13 @@ def namen(betrieb):
     return [r["tag_name"] for r in betrieb.github.releases.values()]
 
 
-def test_erste_runde_nur_unter_aufsicht(betrieb):
-    d = betrieb.lauf("2026-08-28 09:17")
+def test_die_ersten_zwei_runden_kommen_von_selbst(betrieb):
+    d = betrieb.lauf("2026-08-28 08:59")                                 # noch vor 09:00 Uhr
     assert not betrieb.github.releases and d["runde"]["art"] == "vorschau" and d["bilanz"] is None
-    d = betrieb.lauf("2026-08-28 10:17", "--erste-runde")
+    d = betrieb.lauf("2026-08-28 10:17")
     assert namen(betrieb) == ["regeln-elo-2026-27-v1", "tipps-001-2026-08-28"]       # Regeln vor dem ersten Tipp
     assert d["runde"]["art"] == "live" and d["runde"]["release"]["zeit"] == "2026-08-28T09:17:00Z"
-    # Weitere Läufe ändern nichts, die zweite Runde kommt von selbst.
+    # Weitere Läufe ändern nichts, bis der nächste Stichtag kommt.
     stand = (betrieb.ordner / "website" / "daten.json").read_bytes()
     betrieb.lauf("2026-08-28 11:17")
     assert (betrieb.ordner / "website" / "daten.json").read_bytes() == stand and len(namen(betrieb)) == 2
@@ -111,9 +111,9 @@ def test_erste_runde_nur_unter_aufsicht(betrieb):
 
 def test_warnung_statt_tipps_wenn_ergebnisse_fehlen(betrieb):
     betrieb.daten.loc[0, ["home_score", "away_score", "finished"]] = [np.nan, np.nan, False]
-    d = betrieb.lauf("2026-08-28 10:17", "--erste-runde")
+    d = betrieb.lauf("2026-08-28 10:17")
     assert "Es fehlen noch Ergebnisse" in d["warnung"] and not betrieb.github.releases
-    d = betrieb.lauf("2026-08-29 12:17", "--erste-runde")              # knapp zwei Stunden vor der Frist
+    d = betrieb.lauf("2026-08-29 12:17")              # knapp zwei Stunden vor der Frist
     assert d["warnung"] is None and d["runde"]["vermerk"] == "unvollständig"
 
 
@@ -123,12 +123,12 @@ def test_quelle_faellt_aus(betrieb, monkeypatch):
     def kaputt():
         raise quelle.DatenFehler("Die Datenquelle ist nicht erreichbar")
     monkeypatch.setattr(quelle, "hole", kaputt)
-    d = betrieb.lauf("2026-08-28 10:17", "--erste-runde")
+    d = betrieb.lauf("2026-08-28 10:17")
     assert "nicht erneuert" in d["warnung"] and not betrieb.github.releases and len(d["rangliste"]["teams"]) == 20
 
 
 def test_abbruch_nach_der_veroeffentlichung(betrieb):
-    betrieb.lauf("2026-08-28 10:17", "--erste-runde")
+    betrieb.lauf("2026-08-28 10:17")
     original = (regeln.TIPPS / "2026-08-28" / "tipps.csv").read_bytes()
     shutil.rmtree(regeln.TIPPS)                                          # nicht mehr hochgeladen
     betrieb.lauf("2026-08-28 11:17")
@@ -146,7 +146,7 @@ def test_frist_laeuft_beim_veroeffentlichen_ab(betrieb):
 # --- Auswertung ----------------------------------------------------------------------------
 
 def test_bilanz(betrieb):
-    betrieb.lauf("2026-08-28 10:17", "--erste-runde")
+    betrieb.lauf("2026-08-28 10:17")
     beende(betrieb.daten, range(10, 16))
     betrieb.daten.loc[16, "kickoff_time"] = "2026-09-02T19:00:00"       # auf Mittwoch verschoben
     d = betrieb.lauf("2026-08-30 09:17")["bilanz"]
@@ -169,7 +169,7 @@ def test_bilanz(betrieb):
 
 
 def test_zu_spaete_tipps_zaehlen_nicht(betrieb):
-    betrieb.lauf("2026-08-28 10:17", "--erste-runde")
+    betrieb.lauf("2026-08-28 10:17")
     datei = regeln.TIPPS / "veroeffentlichungen.csv"
     v = pd.read_csv(datei)
     v["veroeffentlicht_am"] = "2026-08-29T13:00:01Z"                     # eine Sekunde nach der Frist

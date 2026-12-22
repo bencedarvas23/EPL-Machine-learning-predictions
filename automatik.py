@@ -1,12 +1,11 @@
 """Automatischer Ablauf auf GitHub (README_Live-Prognosen.md, Stufe 2).
 
     python automatik.py                  Tipps veröffentlichen, falls fällig, und Website-Daten erneuern
-    python automatik.py --erste-runde    dasselbe, erlaubt aber auch die allererste Runde
     python automatik.py --nur-website    nur die Daten der Website erneuern, nichts veröffentlichen
 
-GitHub startet dieses Programm stündlich (.github/workflows/live.yml). Solange noch nie
-eine Runde veröffentlicht wurde, tippt es nur mit --erste-runde. So beginnt der Betrieb
-unter Aufsicht. Ist nichts zu tun, ändert ein Lauf nichts.
+GitHub startet dieses Programm stündlich (.github/workflows/live.yml). Vor dem ersten
+Tipp veröffentlicht es einmalig die Regeln und das Modell. Ist nichts zu tun, ändert ein
+Lauf nichts.
 """
 import os
 import sys
@@ -36,21 +35,17 @@ def hole_spiele(jetzt):
     return spiele, hinweise, None
 
 
-def tippe(spiele, hinweise, modell, start, jetzt, projekt, commit, erste_runde):
+def tippe(spiele, hinweise, modell, start, jetzt, projekt, commit):
     """Veröffentlicht die Tipps des laufenden Zeitraums, falls sie fällig sind.
 
     Liefert eine Warnung für die Website oder None.
     """
     tag = tipps.stichtag(jetzt)
     runde = tipps.im_zeitraum(spiele, tag)
-    verzeichnis = auswertung.lies_verzeichnis()
-    if runde.empty or f"{tag:%Y-%m-%d}" in set(verzeichnis["stichtag"]):
+    if runde.empty or f"{tag:%Y-%m-%d}" in set(auswertung.lies_verzeichnis()["stichtag"]):
         return None
     frist = tipps.frist(runde)
     if not tag + regeln.VEROEFFENTLICHUNG_AB <= jetzt <= frist:
-        return None
-    if verzeichnis.empty and not erste_runde:
-        print("Die erste Runde wird unter Aufsicht veröffentlicht (--erste-runde).")
         return None
     fehlend = tipps.berechne(spiele, tag, modell, start)[2]
     if fehlend and frist - jetzt > KURZ_VOR_FRIST:
@@ -63,7 +58,7 @@ def tippe(spiele, hinweise, modell, start, jetzt, projekt, commit, erste_runde):
 
 
 def main(argumente):
-    if set(argumente) - {"--erste-runde", "--nur-website"}:
+    if set(argumente) - {"--nur-website"}:
         raise SystemExit(__doc__)
     jetzt = pd.Timestamp.now(tz=regeln.LONDON)
     projekt = os.environ.get("GITHUB_REPOSITORY")       # fehlt auf dem eigenen Rechner
@@ -77,7 +72,7 @@ def main(argumente):
         warnung = "Die Spieldaten konnten nicht erneuert werden. Neue Tipps erscheinen erst, wenn die Prüfung wieder gelingt."
     elif projekt and "--nur-website" not in argumente:
         veroeffentlichen.gleiche_ab(projekt)
-        warnung = tippe(spiele, hinweise, modell, start, jetzt, projekt, os.environ["LIVE_COMMIT"], "--erste-runde" in argumente)
+        warnung = tippe(spiele, hinweise, modell, start, jetzt, projekt, os.environ["LIVE_COMMIT"])
     geaendert = website.schreibe(spiele, modell, start, jetzt, warnung)
     print("Website-Daten:", "erneuert" if geaendert else "unverändert")
 
