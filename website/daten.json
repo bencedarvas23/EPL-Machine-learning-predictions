@@ -456,9 +456,14 @@
    "gast": "Man United"
   },
   {
-   "anpfiff": "2027-02-06T15:00:00Z",
-   "heim": "Arsenal",
-   "gast": "Liverpool"
+   "anpfiff": "2027-02-05T20:00:00Z",
+   "heim": "Leeds",
+   "gast": "Bournemouth"
+  },
+  {
+   "anpfiff": "2027-02-06T12:30:00Z",
+   "heim": "Ipswich",
+   "gast": "Tottenham"
   },
   {
    "anpfiff": "2027-02-06T15:00:00Z",
@@ -472,31 +477,6 @@
   },
   {
    "anpfiff": "2027-02-06T15:00:00Z",
-   "heim": "Everton",
-   "gast": "Newcastle"
-  },
-  {
-   "anpfiff": "2027-02-06T15:00:00Z",
-   "heim": "Fulham",
-   "gast": "Man City"
-  },
-  {
-   "anpfiff": "2027-02-06T15:00:00Z",
-   "heim": "Ipswich",
-   "gast": "Tottenham"
-  },
-  {
-   "anpfiff": "2027-02-06T15:00:00Z",
-   "heim": "Leeds",
-   "gast": "Bournemouth"
-  },
-  {
-   "anpfiff": "2027-02-06T15:00:00Z",
-   "heim": "Man United",
-   "gast": "Chelsea"
-  },
-  {
-   "anpfiff": "2027-02-06T15:00:00Z",
    "heim": "Nott'm Forest",
    "gast": "Brentford"
   },
@@ -506,57 +486,77 @@
    "gast": "Aston Villa"
   },
   {
-   "anpfiff": "2027-02-10T20:00:00Z",
+   "anpfiff": "2027-02-06T17:30:00Z",
+   "heim": "Man United",
+   "gast": "Chelsea"
+  },
+  {
+   "anpfiff": "2027-02-07T14:00:00Z",
+   "heim": "Everton",
+   "gast": "Newcastle"
+  },
+  {
+   "anpfiff": "2027-02-07T14:00:00Z",
+   "heim": "Fulham",
+   "gast": "Man City"
+  },
+  {
+   "anpfiff": "2027-02-07T16:30:00Z",
+   "heim": "Arsenal",
+   "gast": "Liverpool"
+  },
+  {
+   "anpfiff": "2027-02-09T19:30:00Z",
    "heim": "Aston Villa",
    "gast": "Bournemouth"
   },
   {
-   "anpfiff": "2027-02-10T20:00:00Z",
-   "heim": "Coventry",
-   "gast": "Liverpool"
-  },
-  {
-   "anpfiff": "2027-02-10T20:00:00Z",
+   "anpfiff": "2027-02-09T19:30:00Z",
    "heim": "Crystal Palace",
    "gast": "Brentford"
   },
   {
-   "anpfiff": "2027-02-10T20:00:00Z",
-   "heim": "Everton",
-   "gast": "Leeds"
-  },
-  {
-   "anpfiff": "2027-02-10T20:00:00Z",
-   "heim": "Fulham",
-   "gast": "Nott'm Forest"
-  },
-  {
-   "anpfiff": "2027-02-10T20:00:00Z",
+   "anpfiff": "2027-02-09T19:30:00Z",
    "heim": "Hull",
    "gast": "Sunderland"
   },
   {
-   "anpfiff": "2027-02-10T20:00:00Z",
-   "heim": "Ipswich",
-   "gast": "Arsenal"
-  },
-  {
-   "anpfiff": "2027-02-10T20:00:00Z",
+   "anpfiff": "2027-02-09T20:15:00Z",
    "heim": "Man United",
    "gast": "Brighton"
   },
   {
-   "anpfiff": "2027-02-10T20:00:00Z",
+   "anpfiff": "2027-02-10T19:30:00Z",
+   "heim": "Coventry",
+   "gast": "Liverpool"
+  },
+  {
+   "anpfiff": "2027-02-10T19:30:00Z",
+   "heim": "Everton",
+   "gast": "Leeds"
+  },
+  {
+   "anpfiff": "2027-02-10T19:30:00Z",
+   "heim": "Fulham",
+   "gast": "Nott'm Forest"
+  },
+  {
+   "anpfiff": "2027-02-10T19:30:00Z",
    "heim": "Newcastle",
    "gast": "Chelsea"
   },
   {
-   "anpfiff": "2027-02-10T20:00:00Z",
+   "anpfiff": "2027-02-10T20:15:00Z",
    "heim": "Tottenham",
    "gast": "Man City"
   },
   {
-   "anpfiff": "2027-02-20T15:00:00Z",
+   "anpfiff": "2027-02-11T20:00:00Z",
+   "heim": "Ipswich",
+   "gast": "Arsenal"
+  },
+  {
+   "anpfiff": "2027-02-20T12:30:00Z",
    "heim": "Arsenal",
    "gast": "Fulham"
   },
@@ -572,11 +572,6 @@
   },
   {
    "anpfiff": "2027-02-20T15:00:00Z",
-   "heim": "Brighton",
-   "gast": "Tottenham"
-  },
-  {
-   "anpfiff": "2027-02-20T15:00:00Z",
    "heim": "Chelsea",
    "gast": "Ipswich"
   },
@@ -587,28 +582,38 @@
   },
   {
    "anpfiff": "2027-02-20T15:00:00Z",
-   "heim": "Liverpool",
-   "gast": "Hull"
-  },
-  {
-   "anpfiff": "2027-02-20T15:00:00Z",
-   "heim": "Man City",
-   "gast": "Newcastle"
-  },
-  {
-   "anpfiff": "2027-02-20T15:00:00Z",
-   "heim": "Nott'm Forest",
-   "gast": "Man United"
-  },
-  {
-   "anpfiff": "2027-02-20T15:00:00Z",
    "heim": "Sunderland",
    "gast": "Everton"
   },
   {
-   "anpfiff": "2027-02-27T15:00:00Z",
-   "heim": "Aston Villa",
-   "gast": "Chelsea"
+   "anpfiff": "2027-02-20T17:30:00Z",
+   "heim": "Man City",
+   "gast": "Newcastle"
+  },
+  {
+   "anpfiff": "2027-02-21T14:00:00Z",
+   "heim": "Liverpool",
+   "gast": "Hull"
+  },
+  {
+   "anpfiff": "2027-02-21T16:30:00Z",
+   "heim": "Nott'm Forest",
+   "gast": "Man United"
+  },
+  {
+   "anpfiff": "2027-02-22T20:00:00Z",
+   "heim": "Brighton",
+   "gast": "Tottenham"
+  },
+  {
+   "anpfiff": "2027-02-26T20:00:00Z",
+   "heim": "Fulham",
+   "gast": "Leeds"
+  },
+  {
+   "anpfiff": "2027-02-27T12:30:00Z",
+   "heim": "Hull",
+   "gast": "Man City"
   },
   {
    "anpfiff": "2027-02-27T15:00:00Z",
@@ -627,23 +632,8 @@
   },
   {
    "anpfiff": "2027-02-27T15:00:00Z",
-   "heim": "Fulham",
-   "gast": "Leeds"
-  },
-  {
-   "anpfiff": "2027-02-27T15:00:00Z",
-   "heim": "Hull",
-   "gast": "Man City"
-  },
-  {
-   "anpfiff": "2027-02-27T15:00:00Z",
    "heim": "Ipswich",
    "gast": "Brighton"
-  },
-  {
-   "anpfiff": "2027-02-27T15:00:00Z",
-   "heim": "Man United",
-   "gast": "Arsenal"
   },
   {
    "anpfiff": "2027-02-27T15:00:00Z",
@@ -651,9 +641,19 @@
    "gast": "Brentford"
   },
   {
-   "anpfiff": "2027-02-27T15:00:00Z",
+   "anpfiff": "2027-02-27T17:30:00Z",
    "heim": "Tottenham",
    "gast": "Liverpool"
+  },
+  {
+   "anpfiff": "2027-02-28T14:00:00Z",
+   "heim": "Aston Villa",
+   "gast": "Chelsea"
+  },
+  {
+   "anpfiff": "2027-02-28T16:30:00Z",
+   "heim": "Man United",
+   "gast": "Arsenal"
   },
   {
    "anpfiff": "2027-03-03T20:00:00Z",
@@ -1730,5 +1730,5 @@
   ]
  },
  "bilanz": null,
- "erstellt": "2026-12-22T17:59:10Z"
+ "erstellt": "2026-12-22T23:00:01Z"
 }
