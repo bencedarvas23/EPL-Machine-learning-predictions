@@ -80,9 +80,6 @@ def main(argumente):
         warnung = tippe(spiele, hinweise, modell, start, jetzt, projekt, os.environ["LIVE_COMMIT"], "--erste-runde" in argumente)
     geaendert = website.schreibe(spiele, modell, start, jetzt, warnung)
     print("Website-Daten:", "erneuert" if geaendert else "unverändert")
-    if "GITHUB_OUTPUT" in os.environ:
-        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as ausgabe:
-            ausgabe.write(f"geaendert={str(geaendert).lower()}\n")
 
 
 if __name__ == "__main__":
