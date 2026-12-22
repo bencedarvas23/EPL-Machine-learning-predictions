@@ -10,7 +10,9 @@ import subprocess
 
 import pandas as pd
 
-from . import regeln, tipps
+from epl import plan
+
+from . import modell, regeln
 from .auswertung import lies_verzeichnis
 
 TYPEN = {".csv": "text/csv", ".json": "application/json", ".md": "text/markdown"}
@@ -46,11 +48,11 @@ def gleiche_ab(projekt):
     bekannt = set(lies_verzeichnis()["release"])
     for release in alle_releases(projekt):
         name = release["tag_name"]
-        if not name.startswith("tipps-"):
+        if not name.startswith(("tipps-", "regeln-")):
             continue
         if release["draft"]:
             _gh("-X", "DELETE", f"repos/{projekt}/releases/{release['id']}")
-        elif name not in bekannt:
+        elif name.startswith("tipps-") and name not in bekannt:
             stichtag = name.split("-", 2)[2]
             ordner = regeln.TIPPS / stichtag
             shutil.rmtree(ordner, ignore_errors=True)
@@ -62,24 +64,45 @@ def gleiche_ab(projekt):
             _trage_ein(release, stichtag)
 
 
-def veroeffentliche(projekt, commit, ordner, letzte_frist):
-    """Legt einen Entwurf an, hängt die Dateien an und veröffentlicht ihn erst dann.
-
-    Vor dem letzten Schritt wird die Frist nochmals geprüft.
-    """
-    name = f"tipps-{len(lies_verzeichnis()) + 1:03d}-{ordner.name}"
-    text = (ordner / "TIPPS.md").read_text(encoding="utf-8")
+def _entwurf(projekt, commit, name, titel, text, dateien):
+    """Legt ein Release als Entwurf an und hängt die Dateien an. Es ist noch nicht öffentlich."""
     entwurf = _gh("-X", "POST", f"repos/{projekt}/releases", "-F", "draft=true", "-f", f"tag_name={name}",
-                  "-f", f"target_commitish={commit}", "-f", f"name=Live-Tipps zum Stichtag {pd.Timestamp(ordner.name):%d.%m.%Y}",
-                  "-f", f"body={text}")
-    for datei in sorted(ordner.iterdir()):
+                  "-f", f"target_commitish={commit}", "-f", f"name={titel}", "-f", f"body={text}")
+    for datei in dateien:
         _gh("-X", "POST", "-H", f"Content-Type: {TYPEN[datei.suffix]}", "--input", str(datei),
             f"https://uploads.github.com/repos/{projekt}/releases/{entwurf['id']}/assets?name={datei.name}")
-    if pd.Timestamp.now(tz="UTC") > letzte_frist:
-        _gh("-X", "DELETE", f"repos/{projekt}/releases/{entwurf['id']}")
-        raise SystemExit("Die Frist ist während der Veröffentlichung abgelaufen. Es gibt keine Live-Tipps.")
-    release = _gh("-X", "PATCH", f"repos/{projekt}/releases/{entwurf['id']}", "-F", "draft=false")
-    zeile = _trage_ein(_gh(f"repos/{projekt}/releases/{release['id']}"), ordner.name)
-    if not zeile["unveraenderlich"]:
+    return entwurf["id"]
+
+
+def _oeffentlich(projekt, nummer):
+    _gh("-X", "PATCH", f"repos/{projekt}/releases/{nummer}", "-F", "draft=false")
+    release = _gh(f"repos/{projekt}/releases/{nummer}")
+    if not release.get("immutable"):
         print("::warning::Das Release ist nicht unveränderlich. Bitte in den Einstellungen einschalten.")
-    return zeile
+    return release
+
+
+def veroeffentliche_regeln(projekt, commit):
+    """Hält Regeln und Modellversion einmalig fest, bevor der erste Tipp erscheint."""
+    name = f"regeln-{regeln.VERSION}"
+    if any(r["tag_name"] == name and not r["draft"] for r in alle_releases(projekt)):
+        return
+    nummer = _entwurf(projekt, commit, name, f"Regeln und Modell {regeln.VERSION}",
+                      "Regeln der Live-Prognosen und das fest trainierte Modell, veröffentlicht vor dem ersten Live-Tipp.",
+                      [plan.WURZEL / "README_Live-Prognosen.md", modell.datei()])
+    print("Regeln veröffentlicht:", _oeffentlich(projekt, nummer)["html_url"])
+
+
+def veroeffentliche(projekt, commit, ordner, letzte_frist):
+    """Veröffentlicht die Dateien eines Stichtags.
+
+    Alles wird zuerst als Entwurf hochgeladen. Vor dem letzten Schritt wird die Frist
+    nochmals geprüft.
+    """
+    name = f"tipps-{len(lies_verzeichnis()) + 1:03d}-{ordner.name}"
+    nummer = _entwurf(projekt, commit, name, f"Live-Tipps zum Stichtag {pd.Timestamp(ordner.name):%d.%m.%Y}",
+                      (ordner / "TIPPS.md").read_text(encoding="utf-8"), sorted(ordner.iterdir()))
+    if pd.Timestamp.now(tz="UTC") > letzte_frist:
+        _gh("-X", "DELETE", f"repos/{projekt}/releases/{nummer}")
+        raise SystemExit("Die Frist ist während der Veröffentlichung abgelaufen. Es gibt keine Live-Tipps.")
+    return _trage_ein(_oeffentlich(projekt, nummer), ordner.name)

@@ -55,6 +55,7 @@ def tippe(spiele, hinweise, modell, start, jetzt, projekt, commit, erste_runde):
     fehlend = tipps.berechne(spiele, tag, modell, start)[2]
     if fehlend and frist - jetzt > KURZ_VOR_FRIST:
         return "Es fehlen noch Ergebnisse: " + ", ".join(fehlend) + ". Die Tipps erscheinen, sobald sie vorliegen."
+    veroeffentlichen.veroeffentliche_regeln(projekt, commit)
     ordner = tipps.speichere(spiele, tag, modell, start, jetzt, hinweise)[0]
     zeile = veroeffentlichen.veroeffentliche(projekt, commit, ordner, frist)
     print("Veröffentlicht:", zeile["adresse"], zeile["veroeffentlicht_am"])

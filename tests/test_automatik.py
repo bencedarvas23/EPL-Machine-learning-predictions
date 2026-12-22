@@ -89,19 +89,24 @@ def beende(r, zeilen, tore=(1, 0)):
     r.loc[zeilen, "home_score"], r.loc[zeilen, "away_score"], r.loc[zeilen, "finished"] = *map(float, tore), True
 
 
+def namen(betrieb):
+    assert all(r["immutable"] and not r["draft"] for r in betrieb.github.releases.values())
+    return [r["tag_name"] for r in betrieb.github.releases.values()]
+
+
 def test_erste_runde_nur_unter_aufsicht(betrieb):
     d = betrieb.lauf("2026-08-28 09:17")
     assert not betrieb.github.releases and d["runde"]["art"] == "vorschau" and d["bilanz"] is None
     d = betrieb.lauf("2026-08-28 10:17", "--erste-runde")
-    assert [r["tag_name"] for r in betrieb.github.releases.values()] == ["tipps-001-2026-08-28"]
+    assert namen(betrieb) == ["regeln-elo-2026-27-v1", "tipps-001-2026-08-28"]       # Regeln vor dem ersten Tipp
     assert d["runde"]["art"] == "live" and d["runde"]["release"]["zeit"] == "2026-08-28T09:17:00Z"
     # Weitere Läufe ändern nichts, die zweite Runde kommt von selbst.
     stand = (betrieb.ordner / "website" / "daten.json").read_bytes()
     betrieb.lauf("2026-08-28 11:17")
-    assert (betrieb.ordner / "website" / "daten.json").read_bytes() == stand and len(betrieb.github.releases) == 1
+    assert (betrieb.ordner / "website" / "daten.json").read_bytes() == stand and len(namen(betrieb)) == 2
     beende(betrieb.daten, range(10, 20))
     betrieb.lauf("2026-09-04 09:17")
-    assert list(betrieb.github.releases.values())[-1]["tag_name"] == "tipps-002-2026-09-04"
+    assert namen(betrieb) == ["regeln-elo-2026-27-v1", "tipps-001-2026-08-28", "tipps-002-2026-09-04"]
 
 
 def test_warnung_statt_tipps_wenn_ergebnisse_fehlen(betrieb):
@@ -127,7 +132,7 @@ def test_abbruch_nach_der_veroeffentlichung(betrieb):
     original = (regeln.TIPPS / "2026-08-28" / "tipps.csv").read_bytes()
     shutil.rmtree(regeln.TIPPS)                                          # nicht mehr hochgeladen
     betrieb.lauf("2026-08-28 11:17")
-    assert (regeln.TIPPS / "2026-08-28" / "tipps.csv").read_bytes() == original and len(betrieb.github.releases) == 1
+    assert (regeln.TIPPS / "2026-08-28" / "tipps.csv").read_bytes() == original and len(namen(betrieb)) == 2
 
 
 def test_frist_laeuft_beim_veroeffentlichen_ab(betrieb):
