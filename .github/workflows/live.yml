@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["portfolio/**", "website/**", "live/**", "cloudflare/**", "automatik.py", "website_bauen.py",
+    paths: ["portfolio/**", "website/**", "live/**", "cloudflare/**", "automatik.py", "website_bauen.py", "kurse.py",
             "wrangler.jsonc", "package.json", "package-lock.json", ".github/workflows/live.yml"]
 
 permissions:
@@ -43,11 +43,17 @@ jobs:
           export LIVE_COMMIT=$(git rev-parse HEAD)
           python automatik.py
 
+      # Ein Fehler hier hält die Tipps nicht auf, es bleibt dann der letzte Stand
+      - name: Aktienkurse für das Portfolio
+        continue-on-error: true
+        timeout-minutes: 3
+        run: python kurse.py
+
       - name: Stand im Projekt speichern
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add stand website/daten.json
+          git add stand website/daten.json portfolio/kurse.json
           if [ -d tipps ]; then git add tipps; fi
           if ! git diff --cached --quiet; then
             git commit -m "Live-Stand vom $(TZ=Europe/London date '+%d.%m.%Y %H:%M') Uhr (London)"

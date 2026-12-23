@@ -30,6 +30,8 @@ jobs:
         with:
           node-version: "22"
           cache: npm
+      - name: Aktienkurse holen
+        run: python3 kurse.py
       - name: Website bauen und prüfen
         run: python3 website_bauen.py
       - run: npm ci --ignore-scripts

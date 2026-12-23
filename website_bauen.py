@@ -23,9 +23,21 @@ def baue(ziel):
         shutil.copytree(quelle, ordner, dirs_exist_ok=True, ignore=shutil.ignore_patterns(".*"))
     for name in ("_headers", "404.html"):
         shutil.copy(WURZEL / "cloudflare" / name, ziel / name)
+    setze_kurse_ein(ziel)
     # Das Programm auf Cloudflare muss die Grösse der Filme kennen, um Ausschnitte zu liefern
     filme = {"/" + p.relative_to(ziel).as_posix(): p.stat().st_size for p in sorted(ziel.rglob("*.mp4"))}
     (WURZEL / "cloudflare" / "filme.json").write_text(json.dumps(filme, indent=1) + "\n", encoding="utf-8")
+
+
+def setze_kurse_ein(ziel):
+    """Aktuelle Aktienkurse aus portfolio/kurse.json in beide Sprachfassungen des Portfolios."""
+    kurse = json.dumps(json.loads((ziel / "kurse.json").read_text(encoding="utf-8")), separators=(",", ":"))
+    for name in ("index.html", "en.html"):
+        text, anzahl = re.subn(r'(<script id="pxdata" type="application/json">).*?(</script>)', lambda t: t[1] + kurse + t[2],
+                               (ziel / name).read_text(encoding="utf-8"), flags=re.S)
+        if anzahl != 1:
+            sys.exit(f"{name}: Platz für die Aktienkurse nicht gefunden")
+        (ziel / name).write_text(text, encoding="utf-8")
 
 
 def verweise(datei, text):

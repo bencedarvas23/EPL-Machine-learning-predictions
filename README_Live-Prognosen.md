@@ -462,6 +462,7 @@ Alles steht auf einer Seite, auf [Deutsch](https://bence.darvas.ch/epl/) und [En
 | `live/auswertung.py` | Tipps auswerten (Abschnitt 7) |
 | `live/website.py`, `website/` | Daten für die Website und die Seite EPL Forecast |
 | `portfolio/` | Startseite und Projekte unter [bence.darvas.ch](https://bence.darvas.ch/) |
+| `kurse.py` | Holt nach Börsenschluss die Kurse für die Seite zu Novo Nordisk im Portfolio |
 | `website_bauen.py` | Baut aus `portfolio/` und `website/` die ganze Website und prüft sie |
 | `website_pruefen.py` | Vergleicht die veröffentlichte Website mit der gebauten |
 | `wrangler.jsonc`, `cloudflare/` | Einstellungen und kleines Programm für Cloudflare, wo die Website liegt |
