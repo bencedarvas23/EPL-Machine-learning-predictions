@@ -410,11 +410,7 @@ function zeigeBilanz({ bilanz, modell }) {
 
 // --- Daten --------------------------------------------------------------------------------
 
-// Das GitHub-Projekt rechnet die Werte mehrmals am Tag neu. Die Seite holt sie bei jedem Aufruf direkt dort.
-// Ist GitHub nicht erreichbar, zeigt sie den mitgelieferten Stand und sagt das dazu.
-// Auf der Website des GitHub-Projekts (data-daten="hier") liegen die aktuellen Werte gleich daneben.
-const QUELLEN = wurzel.dataset.daten === "hier" ? [] : ["https://raw.githubusercontent.com/bencedarvas23/EPL-Machine-learning-predictions/main/website/daten.json",
-  "https://bencedarvas23.github.io/EPL-Machine-learning-predictions/daten.json"];
+// Das GitHub-Projekt rechnet die Werte mehrmals am Tag neu und lädt sie mit der Website hoch
 async function ladeJson(adresse, wartezeit = 6000) {
   const antwort = await fetch(adresse, { cache: "no-cache", signal: AbortSignal.timeout(wartezeit) });
   if (!antwort.ok) throw new Error(antwort.status);
@@ -428,10 +424,8 @@ function warnungstext(text) {
   return text.startsWith("Die Spieldaten konnten nicht erneuert") ? "The match data couldn’t be updated. New predictions will appear once the check passes again." : `Notice (in German): ${text}`;
 }
 async function holeDaten() {
-  let daten, ersatz;
-  for (const quelle of QUELLEN) { try { daten = await ladeJson(quelle); break; } catch (fehler) { console.warn(`Keine Daten von ${quelle}.`, fehler); } }
-  if (!daten) { daten = await ladeJson("daten.json", 30000); if (QUELLEN.length) ersatz = sag(`Die aktuellen Daten sind gerade nicht erreichbar. Gezeigt wird der Stand vom ${tag(daten.erstellt)}, ${uhr(daten.erstellt)} Uhr.`, `The latest data can’t be reached right now. These figures are from ${tag(daten.erstellt)}, ${uhr(daten.erstellt)}.`); }
-  daten.warnung = daten.warnung ? warnungstext(daten.warnung) : ersatz;
+  const daten = await ladeJson("daten.json", 30000);
+  if (daten.warnung) daten.warnung = warnungstext(daten.warnung);
   // Nummer des Spieltags nach dem offiziellen Spielplan der Saison
   if (daten.runde) {
     const plan = await ladeJson("spieltage.json").catch(() => null);

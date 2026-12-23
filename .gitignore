@@ -3,3 +3,8 @@ __pycache__/
 .venv/
 vorschau/
 tipps/.entwurf-*/
+dist/
+node_modules/
+.wrangler/
+.dev.vars
+cloudflare/filme.json

@@ -1,0 +1,12 @@
+{
+  "name": "bence-website",
+  "private": true,
+  "scripts": {
+    "bauen": "python3 website_bauen.py",
+    "ansehen": "python3 website_bauen.py && wrangler dev",
+    "veroeffentlichen": "python3 website_bauen.py && wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "4.177.0"
+  }
+}

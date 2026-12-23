@@ -1,4 +1,4 @@
-# Startet automatik.py nach Zeitplan und erneuert die Website (README_Live-Prognosen.md, Abschnitt 10).
+# Startet automatik.py nach Zeitplan und lädt die ganze Website zu Cloudflare hoch (README_Live-Prognosen.md, Abschnitt 10).
 name: Live-Prognosen
 
 on:
@@ -9,12 +9,11 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["website/**", "live/**", "automatik.py", ".github/workflows/live.yml"]
+    paths: ["portfolio/**", "website/**", "live/**", "cloudflare/**", "automatik.py", "website_bauen.py",
+            "wrangler.jsonc", "package.json", "package-lock.json", ".github/workflows/live.yml"]
 
 permissions:
-  contents: write
-  pages: write
-  id-token: write
+  contents: read
 
 # Nie zwei Läufe gleichzeitig
 concurrency:
@@ -25,9 +24,8 @@ jobs:
   aktualisieren:
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    environment:
-      name: github-pages
-      url: ${{ steps.website.outputs.page_url || steps.website_erneut.outputs.page_url }}
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v7
         with:
@@ -57,21 +55,27 @@ jobs:
             git push origin HEAD:main
           fi
 
-      # Bei jedem Lauf, auch ohne neue Daten: So holt der nächste Lauf eine gescheiterte Veröffentlichung nach.
-      - name: Website packen
-        uses: actions/upload-pages-artifact@v5
+  # Bei jedem Lauf, auch ohne neue Daten: So holt der nächste Lauf eine gescheiterte Veröffentlichung nach.
+  # Ein Fehler hier betrifft nur die Website, die Tipps sind dann schon veröffentlicht.
+  website:
+    needs: aktualisieren
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
         with:
-          path: website
-      - name: Website veröffentlichen
-        id: website
-        continue-on-error: true
-        uses: actions/deploy-pages@v5
-
-      # GitHub findet das eben hochgeladene Paket gelegentlich nicht sofort. Dann nach einer Minute noch einmal.
-      - name: Vor dem zweiten Versuch warten
-        if: steps.website.outcome == 'failure'
-        run: sleep 60
-      - name: Website veröffentlichen (zweiter Versuch)
-        if: steps.website.outcome == 'failure'
-        id: website_erneut
-        uses: actions/deploy-pages@v5
+          ref: main                      # mit den eben gespeicherten Daten
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Website bauen und prüfen
+        run: python3 website_bauen.py
+      - run: npm ci --ignore-scripts
+      - name: Zu Cloudflare hochladen
+        run: npx wrangler deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_SEND_METRICS: "false"

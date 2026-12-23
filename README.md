@@ -4,7 +4,7 @@
 
 Das Projekt schätzt vor jedem Spiel die Wahrscheinlichkeit für Heimsieg, Unentschieden und Auswärtssieg. Zwei Modelle treten auf denselben Spielen gegeneinander an. Eines kennt nur die Spielstärke der Teams. Das andere kennt zusätzlich ihre jüngsten Ergebnisse.
 
-**[Zur Website mit den Tipps für die nächsten Spiele](https://bencedarvas23.github.io/EPL-Machine-learning-predictions/)**
+**[Zur Website mit den Tipps für die nächsten Spiele](https://bence.darvas.ch/epl/)**
 
 Weiter zu den [Regeln der Live-Prognosen](README_Live-Prognosen.md) und den [Ergebnissen der Studie](ERGEBNISSE.md).
 

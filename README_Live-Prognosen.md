@@ -2,7 +2,7 @@
 
 Dieses Dokument beschreibt, wie aus dem Modell der historischen Studie Tipps für kommende Spiele werden. Das Modell selbst, die Wahl seiner Parameter und der Test auf vergangenen Saisons stehen im [README der Studie](README.md) und in den [Ergebnissen](ERGEBNISSE.md).
 
-> **Stand 22. Dezember 2026.** Programm, [Website](https://bencedarvas23.github.io/EPL-Machine-learning-predictions/) und automatischer Ablauf sind fertig ([Abschnitt 10](#abschnitt-10)). Es gibt noch keinen Live-Tipp. Die Regeln gelten, sobald sie zusammen mit der Modellversion veröffentlicht sind. Das geschieht vor dem ersten Tipp.
+> **Stand 22. Dezember 2026.** Programm, [Website](https://bence.darvas.ch/epl/) und automatischer Ablauf sind fertig ([Abschnitt 10](#abschnitt-10)). Es gibt noch keinen Live-Tipp. Die Regeln gelten, sobald sie zusammen mit der Modellversion veröffentlicht sind. Das geschieht vor dem ersten Tipp.
 
 Ein Live-Tipp besteht aus drei Wahrscheinlichkeiten für Heimsieg, Unentschieden und Auswärtssieg. Er zählt nur, wenn er nachweislich mindestens eine Stunde vor dem ersten Anpfiff seines Zeitraums veröffentlicht wurde.
 
@@ -439,7 +439,7 @@ Der erste Befehl zeigt den nächsten Zeitraum schon vor dem Stichtag. Diese **Vo
 | Elo-Rangliste | Teamstärken aller 20 Vereine nach den letzten beendeten Spielen und ihre Entwicklung seit Saisonbeginn |
 | Live-Bilanz | Alle Live-Tipps mit Ergebnis, die drei Vergleiche und die Spiele ohne Tipp |
 
-Alles steht auf einer Seite, auf [Deutsch](https://bencedarvas23.github.io/EPL-Machine-learning-predictions/) und [Englisch](https://bencedarvas23.github.io/EPL-Machine-learning-predictions/en.html). Die Uhrzeiten auf der Website sind Schweizer Zeit. Die Methodik steht in diesem Dokument und im [README der Studie](README.md).
+Alles steht auf einer Seite, auf [Deutsch](https://bence.darvas.ch/epl/) und [Englisch](https://bence.darvas.ch/epl/en.html). Die Uhrzeiten auf der Website sind Schweizer Zeit. Die Methodik steht in diesem Dokument und im [README der Studie](README.md).
 
 **Automatischer Ablauf.** GitHub startet das Programm nach Zeitplan. Niemand muss dafür einen Computer laufen lassen.
 
@@ -451,6 +451,7 @@ Alles steht auf einer Seite, auf [Deutsch](https://bencedarvas23.github.io/EPL-M
 - **Mehrere Startzeiten.** Geplante Läufe können bei GitHub [verspätet beginnen oder ausfallen](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows). Deshalb ist das Programm von 08:07 bis 19:52 Uhr UTC viermal pro Stunde eingeplant. Es prüft selbst, ob etwas zu tun ist. Besteht für den Zeitraum schon ein Release, tippt es nicht noch einmal.
 - **Warnung statt Tipp.** Fehlt ein Ergebnis oder schlägt eine Prüfung fehl, zeigt die Website eine Warnung. Der nächste Lauf versucht es erneut. Fehlt in den letzten drei Stunden vor Ablauf der Frist nur noch ein Ergebnis, gilt die Regel aus [Abschnitt 3](#abschnitt-3).
 - **Regeln vor dem ersten Tipp.** Vor der ersten Runde veröffentlicht das Programm diese Regeln und das Modell als eigenes Release, danach die Tipps.
+- **Website bei Cloudflare.** Nach jedem Lauf und nach jeder Änderung an der Website baut GitHub alle Seiten neu und lädt sie zu Cloudflare hoch. Der Nachweis der Tipps bleibt in den Releases auf GitHub.
 - **Sicher bei Abbruch.** Massgebend ist immer das Release. Bricht ein Lauf nach der Veröffentlichung ab, holt der nächste die Dateien von dort zurück und berechnet nichts neu.
 
 | Datei | Aufgabe |
@@ -459,9 +460,14 @@ Alles steht auf einer Seite, auf [Deutsch](https://bencedarvas23.github.io/EPL-M
 | `.github/workflows/live.yml` | Zeitplan auf GitHub |
 | `live/veroeffentlichen.py` | Releases anlegen und abgleichen (Abschnitt 6) |
 | `live/auswertung.py` | Tipps auswerten (Abschnitt 7) |
-| `live/website.py`, `website/` | Daten für die Website und die Website selbst |
+| `live/website.py`, `website/` | Daten für die Website und die Seite EPL Forecast |
+| `portfolio/` | Startseite und Projekte unter [bence.darvas.ch](https://bence.darvas.ch/) |
+| `website_bauen.py` | Baut aus `portfolio/` und `website/` die ganze Website und prüft sie |
+| `website_pruefen.py` | Vergleicht die veröffentlichte Website mit der gebauten |
+| `wrangler.jsonc`, `cloudflare/` | Einstellungen und kleines Programm für Cloudflare, wo die Website liegt |
 | `stand/spieldaten.csv` | Letzter geprüfter Stand der Spieldaten |
 | `tests/test_automatik.py` | Tests für den Ablauf mit einem nachgebauten GitHub |
+| `tests/test_website_bauen.py` | Tests für den Bau der Website |
 
 - [x] Website bauen und den Ablauf automatisieren
 - [ ] Nach Saisonende den Live-Bericht veröffentlichen

@@ -1,0 +1,22 @@
+# Bilder, Filme und Schriften einen Tag im Browser behalten. Alles andere prüft der Browser bei jedem Aufruf.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+/img/*
+  Cache-Control: public, max-age=86400
+/schrift/*
+  Cache-Control: public, max-age=86400
+/epl/bild/*
+  Cache-Control: public, max-age=86400
+/epl/film/*
+  Cache-Control: public, max-age=86400
+/epl/flug/*
+  Cache-Control: public, max-age=86400
+/epl/lib/*
+  Cache-Control: public, max-age=86400
+/epl/loewe/*
+  Cache-Control: public, max-age=86400
+/epl/schrift/*
+  Cache-Control: public, max-age=86400
+/epl/wappen/*
+  Cache-Control: public, max-age=86400

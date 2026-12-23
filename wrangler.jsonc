@@ -1,0 +1,18 @@
+// Cloudflare-Worker der ganzen Website. Gebaut wird sie mit website_bauen.py.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "bence-website",
+  "main": "cloudflare/worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  // Die eigene Adresse steht absichtlich nicht hier. Sie wird im Cloudflare-Dashboard verbunden,
+  // damit der Schlüssel auf GitHub keine Rechte an der Domain braucht.
+  "assets": {
+    "directory": "dist",
+    "binding": "ASSETS",
+    "html_handling": "none",
+    "not_found_handling": "none",
+    "run_worker_first": ["/epl/film/*.mp4"]
+  }
+}
