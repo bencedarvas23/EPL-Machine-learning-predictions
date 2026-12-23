@@ -3,8 +3,9 @@ name: Live-Prognosen
 
 on:
   schedule:
-    # Stündlich zwischen 08:17 und 19:17 Uhr UTC. Das Programm entscheidet selbst, ob etwas zu tun ist.
-    - cron: "17 8-19 * * *"
+    # Viermal pro Stunde zwischen 08:07 und 19:52 Uhr UTC, weil GitHub einzelne Starte auslässt oder verspätet.
+    # Das Programm entscheidet selbst, ob etwas zu tun ist.
+    - cron: "7,22,37,52 8-19 * * *"
   workflow_dispatch:
   push:
     branches: [main]

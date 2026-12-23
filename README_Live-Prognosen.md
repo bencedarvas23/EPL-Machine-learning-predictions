@@ -448,7 +448,7 @@ Der erste Befehl zeigt den nächsten Zeitraum schon vor dem Stichtag. Diese **Vo
 | Dienstag und Freitag ab 09:00 Uhr | Tipps für den neuen Zeitraum berechnen, veröffentlichen und auf der Website zeigen |
 | Täglich nach den Aktualisierungen der Quelle | Neue Ergebnisse, Elo-Rangliste und Live-Bilanz nachführen |
 
-- **Mehrere Startzeiten.** Geplante Läufe können bei GitHub [verspätet beginnen oder ausfallen](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows). Deshalb startet das Programm von 08:17 bis 19:17 Uhr UTC jede Stunde. Es prüft selbst, ob etwas zu tun ist. Besteht für den Zeitraum schon ein Release, tippt es nicht noch einmal.
+- **Mehrere Startzeiten.** Geplante Läufe können bei GitHub [verspätet beginnen oder ausfallen](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows). Deshalb ist das Programm von 08:07 bis 19:52 Uhr UTC viermal pro Stunde eingeplant. Es prüft selbst, ob etwas zu tun ist. Besteht für den Zeitraum schon ein Release, tippt es nicht noch einmal.
 - **Warnung statt Tipp.** Fehlt ein Ergebnis oder schlägt eine Prüfung fehl, zeigt die Website eine Warnung. Der nächste Lauf versucht es erneut. Fehlt in den letzten drei Stunden vor Ablauf der Frist nur noch ein Ergebnis, gilt die Regel aus [Abschnitt 3](#abschnitt-3).
 - **Regeln vor dem ersten Tipp.** Vor der ersten Runde veröffentlicht das Programm diese Regeln und das Modell als eigenes Release, danach die Tipps.
 - **Sicher bei Abbruch.** Massgebend ist immer das Release. Bricht ein Lauf nach der Veröffentlichung ab, holt der nächste die Dateien von dort zurück und berechnet nichts neu.

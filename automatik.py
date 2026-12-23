@@ -3,7 +3,7 @@
     python automatik.py                  Tipps veröffentlichen, falls fällig, und Website-Daten erneuern
     python automatik.py --nur-website    nur die Daten der Website erneuern, nichts veröffentlichen
 
-GitHub startet dieses Programm stündlich (.github/workflows/live.yml). Vor dem ersten
+GitHub startet dieses Programm mehrmals pro Stunde (.github/workflows/live.yml). Vor dem ersten
 Tipp veröffentlicht es einmalig die Regeln und das Modell. Ist nichts zu tun, ändert ein
 Lauf nichts.
 """
