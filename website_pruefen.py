@@ -3,6 +3,7 @@
     python website_bauen.py
     python website_pruefen.py https://bence.darvas.ch
 """
+import re
 import sys
 import time
 import urllib.error
@@ -11,13 +12,18 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 DIST = Path(__file__).resolve().parent / "dist"
+# Cloudflare fügt auf darvas.ch die eigene Besucherstatistik in jede HTML-Seite ein
+STATISTIK = re.compile(rb'(?:<!-- Cloudflare Pages Analytics -->)?<script[^>]*static\.cloudflareinsights\.com/beacon[^>]*></script>\n?')
 
 
 def hole(adresse, **kopf):
     anfrage = urllib.request.Request(adresse, headers={"User-Agent": "website-pruefung", **kopf})
     try:
         with urllib.request.urlopen(anfrage, timeout=60) as antwort:
-            return antwort.status, antwort.headers, antwort.read()
+            inhalt = antwort.read()
+            if "text/html" in antwort.headers.get("Content-Type", ""):
+                inhalt = STATISTIK.sub(b"", inhalt)
+            return antwort.status, antwort.headers, inhalt
     except urllib.error.HTTPError as fehler:
         return fehler.code, fehler.headers, fehler.read()
 
@@ -46,6 +52,12 @@ def pruefe(basis):
     return len(namen), fehler
 
 
+def leitet_auf_https(basis):
+    """Ob die Adresse ohne «s» zur sicheren Adresse führt."""
+    with urllib.request.urlopen(urllib.request.Request(basis.replace("https://", "http://", 1), headers={"User-Agent": "website-pruefung"}), timeout=60) as antwort:
+        return antwort.url.startswith("https://")
+
+
 def main():
     if len(sys.argv) != 2 or not sys.argv[1].startswith("http"):
         sys.exit(__doc__)
@@ -56,6 +68,8 @@ def main():
         anzahl, fehler = pruefe(basis)
         if not fehler:
             print(f"{basis}: alle {anzahl} Dateien in Ordnung")
+            if not leitet_auf_https(basis):
+                print("::warning::http:// führt nicht automatisch zu https://")
             return
     sys.exit(f"{basis} ist nicht in Ordnung:\n" + "\n".join(fehler))
 

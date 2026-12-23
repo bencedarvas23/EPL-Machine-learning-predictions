@@ -49,3 +49,6 @@ jobs:
           adresse=$(jq -r 'select(.type == "deploy") | .targets[]? | select(test("workers\\.dev"))' "$RUNNER_TEMP/wrangler.json" | head -1)
           echo "::notice::Testadresse: $adresse"
           python3 website_pruefen.py "$adresse"
+      - name: Eigene Adresse prüfen
+        if: env.CLOUDFLARE_API_TOKEN != '' && env.CLOUDFLARE_ACCOUNT_ID != ''
+        run: python3 website_pruefen.py https://bence.darvas.ch
