@@ -1,7 +1,6 @@
 """Tests für Auswertung, Veröffentlichung und Website. GitHub ist hier nachgebaut."""
 import json
 import shutil
-import subprocess
 
 import numpy as np
 import pandas as pd
@@ -12,8 +11,6 @@ from epl import plan
 from epl.daten import lade_spiele
 from live import auswertung, modell as m, quelle, rating, regeln, tipps, veroeffentlichen, website
 from test_live import KEINE, P, london, roh, roh_vorlage  # noqa: F401  (erfundener Spielplan)
-
-NODE = shutil.which("node")
 
 
 class GitHub:
@@ -195,18 +192,15 @@ def test_kennzahlen_wie_in_der_studie():
 
 # --- Website -------------------------------------------------------------------------------
 
-@pytest.mark.skipif(NODE is None, reason="Node.js fehlt")
-def test_simulator_rechnet_wie_das_programm():
-    modell, x = m.lade(), [-400.0, -123.4, 0.0, 33.3, 250.0]
-    programm = f"""import {{ wahrscheinlichkeiten, aenderungen }} from {json.dumps((plan.WURZEL / 'website' / 'rechnen.js').as_uri())};
-        const m = {json.dumps(modell)};
-        console.log(JSON.stringify({x}.map((d) => [wahrscheinlichkeiten(m, d).p, aenderungen(m, d)])));"""
-    lauf = subprocess.run([NODE, "--input-type=module", "-e", programm], capture_output=True, check=True, text=True)
-    js = json.loads(lauf.stdout)
-    assert np.allclose([p for p, _ in js], m.wahrscheinlichkeiten(modell, x), atol=1e-12)
-    spiel = pd.DataFrame([{"heim": "A", "gast": "B", "tore_heim": 0, "tore_gast": 0}])
-    neu = rating.nachfuehren({"A": 1533.3, "B": 1500.0}, spiel, modell["H"], modell["K"])
-    assert js[3][1][1] == pytest.approx(neu["A"] - 1533.3, abs=1e-9)
+def test_website_kennt_alle_teams_und_spieltage():
+    """Wappen und Spieltage liegen fest bei der Website und müssen zum Spielplan der Saison passen."""
+    ordner = plan.WURZEL / "website"
+    spiele = pd.read_csv(plan.WURZEL / "stand" / "spieldaten.csv")
+    spielplan = json.loads((ordner / "spieltage.json").read_text(encoding="utf-8"))
+    assert spielplan["saison"] == m.lade()["saison"]
+    assert set(spiele["heim"] + "|" + spiele["gast"]) == set(spielplan["spiele"])
+    for team in spiele["heim"].unique():
+        assert (ordner / "wappen" / f"{team.lower().replace(' ', '-').replace(chr(39), '')}.webp").exists(), team
 
 
 def test_saisonende(betrieb):

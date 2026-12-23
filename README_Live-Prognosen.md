@@ -435,11 +435,11 @@ Der erste Befehl zeigt den nächsten Zeitraum schon vor dem Stichtag. Diese **Vo
 
 | Bereich | Inhalt |
 |---|---|
-| Kommende Spiele | Veröffentlichte Tipps des laufenden Zeitraums. Vor dem Stichtag steht dort eine Vorschau, die als solche gekennzeichnet ist. Spätere Spiele stehen mit Termin, aber noch ohne Tipp. |
+| Kommende Spiele | Veröffentlichte Tipps des laufenden Zeitraums. Vor dem Stichtag steht dort eine Vorschau, die als solche gekennzeichnet ist. |
 | Elo-Rangliste | Teamstärken aller 20 Vereine nach den letzten beendeten Spielen und ihre Entwicklung seit Saisonbeginn |
-| Spielsimulator | Wahrscheinlichkeiten für zwei frei gewählte Teams. Sie zählen nicht als Live-Tipps und werden nicht ausgewertet. |
 | Live-Bilanz | Alle Live-Tipps mit Ergebnis, die drei Vergleiche und die Spiele ohne Tipp |
-| Methodik | Diese Regeln und die historische Studie |
+
+Alles steht auf einer Seite, auf [Deutsch](https://bencedarvas23.github.io/EPL-Machine-learning-predictions/) und [Englisch](https://bencedarvas23.github.io/EPL-Machine-learning-predictions/en.html). Die Uhrzeiten auf der Website sind Schweizer Zeit. Die Methodik steht in diesem Dokument und im [README der Studie](README.md).
 
 **Automatischer Ablauf.** GitHub startet das Programm nach Zeitplan. Niemand muss dafür einen Computer laufen lassen.
 
