@@ -6,6 +6,11 @@
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
   "preview_urls": false,
+  "observability": { "enabled": true },
+  // Startet die Live-Prognosen auf GitHub, zweimal pro Stunde von 08:05 bis 19:35 Uhr UTC.
+  // Dazu gehört das Secret GITHUB_TOKEN, das nur im Cloudflare-Dashboard steht.
+  "triggers": { "crons": ["5,35 8-19 * * *"] },
+  "vars": { "GITHUB_LAUF": "https://api.github.com/repos/bencedarvas23/EPL-Machine-learning-predictions/actions/workflows/live.yml/dispatches" },
   // Die eigene Adresse steht absichtlich nicht hier. Sie wird im Cloudflare-Dashboard verbunden,
   // damit der Schlüssel auf GitHub keine Rechte an der Domain braucht.
   "assets": {

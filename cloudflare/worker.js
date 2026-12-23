@@ -1,5 +1,5 @@
 // Liefert die fertige Website aus dist/. Cloudflare gibt vorhandene Dateien direkt aus und
-// startet dieses Programm nur für Ordner-Adressen (/, /epl/), unbekannte Adressen und die Filme.
+// startet dieses Programm nur für Ordner-Adressen (/, /epl/), unbekannte Adressen, die Filme und nach Zeitplan.
 import GROESSEN from "./filme.json"; // schreibt website_bauen.py: Grösse jedes Films in Bytes
 
 export default {
@@ -13,6 +13,20 @@ export default {
     const antwort = await env.ASSETS.fetch(new Request(adresse, anfrage));
     if (antwort.status === 404) return nichtGefunden(anfrage, env, adresse);
     return bereich && antwort.status === 200 ? ausschnitt(antwort, bereich, anfrage, GROESSEN[adresse.pathname]) : antwort;
+  },
+
+  // Nach Zeitplan (wrangler.jsonc): startet die Live-Prognosen auf GitHub. GitHub lässt eigene geplante
+  // Starte manchmal aus. Ob etwas zu tun ist, entscheidet automatik.py, mehrfaches Starten schadet nicht.
+  async scheduled(ereignis, env) {
+    if (!env.GITHUB_TOKEN) return console.warn("GITHUB_TOKEN fehlt, kein Start auf GitHub");
+    const antwort = await fetch(env.GITHUB_LAUF, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${env.GITHUB_TOKEN}`, Accept: "application/vnd.github+json", "User-Agent": "bence-website" },
+      body: JSON.stringify({ ref: "main" }),
+      signal: AbortSignal.timeout(20000),
+    });
+    if (!antwort.ok) throw new Error(`GitHub hat den Start abgelehnt: ${antwort.status} ${(await antwort.text()).slice(0, 300)}`);
+    console.log("Live-Prognosen auf GitHub gestartet");
   },
 };
 
