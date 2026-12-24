@@ -163,7 +163,15 @@ body:not(.mit-held) .nhero .vorspann { max-width: 46ch; }
 .station { position: absolute; inset: 0; z-index: 2; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .35s, visibility 0s .35s; }
 .station.an { opacity: 1; visibility: visible; transition: opacity .35s; }
 .station.an > * { pointer-events: auto; }
-.s-start { display: flex; align-items: flex-end; justify-content: center; padding-bottom: 40px; }
+.s-start { display: flex; align-items: flex-end; justify-content: center; padding: 0 16px 40px; }
+/* Der Hauptknopf steht genau in der Mitte, die beiden anderen sind gleich breit */
+.start-knoepfe { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; }
+.start-knoepfe > :last-child { grid-column: -2; }
+.ohne-daten .s-start { padding-bottom: 150px; } /* Platz für den Hinweis oben und den Verlauf der Fusszeile */
+/* Helles Glas ohne Rand, wie der aktive Eintrag der Leiste */
+.s-start .ghost { background: oklch(.9 .02 70 / .2); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: none; transition: background .2s, transform .35s cubic-bezier(.3, 1.4, .5, 1); }
+.s-start .ghost:hover { background: oklch(.9 .02 70 / .32); }
+@media (max-width: 560px) { .start-knoepfe { grid-template-columns: 1fr 1fr; gap: 10px; width: min(100%, 340px); } .start-knoepfe [data-hinab] { order: -1; grid-column: 1 / -1; } .start-knoepfe .ghost { padding-inline: 6px; font-size: 15px; white-space: nowrap; } }
 .s-rasen .tafel-leiste, .s-gross .tafel-leiste { position: absolute; left: 50%; bottom: 28px; translate: -50% 0; width: max-content; max-width: calc(100% - 24px); padding: 5px 8px; border-radius: 999px; background: oklch(.14 .004 60 / .22); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 .s-rasen .tafel-leiste, .s-gross .tafel-leiste { gap: 6px; }
 .s-rasen .tafel-leiste .btn { min-height: 38px; padding: 6px 16px; margin-left: 4px; font-size: 15.5px; }

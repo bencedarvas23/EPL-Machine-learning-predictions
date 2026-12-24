@@ -59,7 +59,12 @@ try { if (sessionStorage.getItem("hoehe") > 60 || /^#(rangliste|bilanz)$/.test(l
   <noscript><p class="wrap">This page needs JavaScript. You can also find the predictions on
   <a href="https://github.com/bencedarvas23/EPL-Machine-learning-predictions/releases">GitHub</a>.</p></noscript>
 
-  <section id="ansicht-spiele"></section>
+  <!-- Steht schon da, bevor die Daten und der Löwe geladen sind. app.js übernimmt die Knöpfe in den Flug. -->
+  <section id="ansicht-spiele"><div class="flug-bild"><div class="station s-start an"><div class="start-knoepfe">
+    <a class="btn ghost" href="EPL_Forecast_Paper.pdf" target="_blank" rel="noopener" aria-label="Research paper, PDF, opens in a new tab">Research Paper</a>
+    <a class="btn" href="#tipps" data-hinab>See the predictions</a>
+    <a class="btn ghost" href="https://github.com/bencedarvas23/EPL-Machine-learning-predictions" target="_blank" rel="noopener" aria-label="GitHub, opens in a new tab">GitHub</a>
+  </div></div></div></section>
   <section id="ansicht-rangliste"></section>
   <section id="ansicht-bilanz"></section>
 </main>

@@ -53,8 +53,10 @@ function bahn(s, i) {
 const ZEICHEN = (art, pfad) => `<svg class="${art}" viewBox="0 0 24 24" aria-hidden="true">${pfad}</svg>`;
 const KNOPF = (was, name, zeichen) => `<button type="button" class="zug" ${was} aria-label="${name}">${zeichen}</button>`;
 const PFEILE = (was) => `${KNOPF(`data-${was}="-1"`, sag("Vorheriges Spiel", "Previous match"), ZEICHEN("strich", '<path d="M15.5 3.5 7 12l8.500 8.500"/>'))}<p></p>${KNOPF(`data-${was}="1"`, sag("Nächstes Spiel", "Next match"), ZEICHEN("strich", '<path d="M8.500 3.500 17 12l-8.500 8.500"/>'))}`;
+// Die Knöpfe des Startbilds stehen in der HTML-Datei, damit sie vor allem anderen erscheinen
+const START = document.querySelector(".s-start").innerHTML;
 const buehne = (titel, filter, knopf) => `<div class="flug-bild"><canvas class="flug-film" aria-hidden="true"></canvas>
-  <div class="station s-start"><a class="btn" href="#tipps" data-hinab>${knopf}</a></div>
+  <div class="station s-start an">${START.replace(/(data-hinab="">)[^<]*/, `$1${knopf}`)}</div>
   <div class="station s-rasen" inert><div class="tafel-leiste">${PFEILE("schritt")}<button type="button" class="zug pause" aria-label="${sag("Automatischen Wechsel anhalten", "Pause rotation")}">${ZEICHEN("halt", '<rect x="6" y="4.5" width="4" height="15" rx="1.6"/><rect x="14" y="4.5" width="4" height="15" rx="1.6"/>')}${ZEICHEN("weiter", '<path d="M8 5.600v12.800a1 1 0 0 0 1.500.860l10.600-6.400a1 1 0 0 0 0-1.720L9.500 4.740A1 1 0 0 0 8 5.600Z"/>')}</button><button type="button" class="btn" data-kabine>${sag("Alle Spiele", "All matches")}</button></div></div>
   <div class="station s-kabine" inert><div class="fhead" id="tipps"><h1>${titel}</h1>${filter}</div><div class="plaetze"></div><span class="hinunter" aria-hidden="true">${ZEICHEN("strich", '<path d="m4.500 8.500 7.500 7.500 7.500-7.500"/>')}</span></div>
   <div class="station s-gross" role="dialog" aria-label="${sag("Spiel gross", "Match close-up")}" inert><div class="tafel-leiste">${PFEILE("nachbar")}${KNOPF("data-zu", sag("Schliessen", "Close"), ZEICHEN("strich", '<path d="m5.500 5.500 13 13m0-13-13 13"/>'))}</div></div>
@@ -289,8 +291,7 @@ const RUHIG = matchMedia("(prefers-reduced-motion: reduce)");
 
 // --- Kommende Spiele ---------------------------------------------------------------------
 
-const held = (knoepfe) => `<div class="held"><div class="row">${knoepfe}</div></div>`;
-const HELD_ENDE = held(`<a class="btn" href="#bilanz">${sag("Zur Live-Bilanz", "See the live record")}</a>`);
+const HELD_ENDE = `<div class="held">${START.replace(/href="#tipps" data-hinab="">[^<]*/, `href="#bilanz">${sag("Zur Live-Bilanz", "See the live record")}`)}</div>`;
 
 function zeigeSpiele({ runde, rangliste }) {
   if (!runde) {
@@ -481,8 +482,9 @@ try {
   console.error(fehler);
   $("warnung").textContent = sag("Die Daten konnten nicht geladen werden. Bitte die Seite neu laden.", "The data couldn’t be loaded. Please reload the page.");
   $("warnung").hidden = false;
+  document.body.classList.add("ohne-daten"); document.querySelector("[data-hinab]")?.remove(); // ohne Daten gibt es keine Tipps, Paper und GitHub bleiben
 }
-document.body.classList.toggle("mit-held", Boolean(document.querySelector(".held, .flug")));
+document.body.classList.toggle("mit-held", Boolean(document.querySelector(".held, .flug, .s-start")));
 document.body.classList.remove("laedt");
 if (!document.querySelector(".flug")) { document.body.classList.remove("mit-flug"); enthuelle(); } else setTimeout(enthuelle, 3000);
 gehe(false);

@@ -12,7 +12,7 @@ from pathlib import Path
 from urllib.parse import unquote, urldefrag, urlsplit
 
 WURZEL = Path(__file__).resolve().parent
-ENDUNGEN = {".html", ".css", ".js", ".json", ".webp", ".png", ".jpg", ".svg", ".ico", ".mp4", ".woff2", ".txt"}
+ENDUNGEN = {".html", ".css", ".js", ".json", ".webp", ".png", ".jpg", ".svg", ".ico", ".mp4", ".woff2", ".txt", ".pdf"}
 GROESSTE_DATEI = 25 * 1024 * 1024          # Grenze von Cloudflare je Datei
 ALTE_ADRESSEN = re.compile(r"netlify|github\.io|raw\.githubusercontent\.com|epl-forecast/", re.I)
 

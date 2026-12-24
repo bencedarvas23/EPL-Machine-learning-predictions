@@ -6,7 +6,7 @@ Das Projekt schätzt vor jedem Spiel die Wahrscheinlichkeit für Heimsieg, Unent
 
 **[Zur Website mit den Tipps für die nächsten Spiele](https://bence.darvas.ch/epl/)**
 
-Weiter zu den [Regeln der Live-Prognosen](README_Live-Prognosen.md) und den [Ergebnissen der Studie](ERGEBNISSE.md).
+Weiter zu den [Regeln der Live-Prognosen](README_Live-Prognosen.md) und den [Ergebnissen der Studie](ERGEBNISSE.md). Eine kurze Zusammenfassung ist das [Paper](website/EPL_Forecast_Paper.pdf) (PDF, Englisch).
 
 > **Versuchsplan v4 · 22. Dezember 2026**  
 > Die historische Studie ist gerechnet. Die Resultate stehen in [ERGEBNISSE.md](ERGEBNISSE.md). Nach einer Codeprüfung wurde der Code verbessert, die Zahlen sind gleich geblieben.  
