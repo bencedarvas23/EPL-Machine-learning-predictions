@@ -31,6 +31,7 @@ jobs:
           node-version: "22"
           cache: npm
       - name: Aktienkurse holen
+        continue-on-error: true
         run: python3 kurse.py
       - name: Website bauen und prüfen
         run: python3 website_bauen.py

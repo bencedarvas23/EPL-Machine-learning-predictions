@@ -26,3 +26,13 @@ def test_zusammenstellung_und_pruefung():
         "asof": "17.12.2026", "s": [["2026-12-15", 274.35, 634.71], ["2026-12-17", 280.0, 640.0]]}
     with pytest.raises(ValueError, match="Aktiensplit"):
         kurse.stelle_zusammen({a: 137.18}, {a: 634.71})
+
+
+def test_fehlender_letzter_tag_bleibt_gespeichert():
+    a, b, c = dt.date(2026, 12, 15), dt.date(2026, 12, 22), dt.date(2026, 12, 23)
+    alt = [["2026-12-15", 274.35, 634.71], ["2026-12-23", 273.95, 657.07]]
+    neu = kurse.stelle_zusammen({a: 274.35, b: 273.45}, {a: 634.71, b: 650.54}, alt)
+    assert neu["asof"] == "23.12.2026"
+    assert neu["s"] == [alt[0], ["2026-12-22", 273.45, 650.54], alt[1]]
+    neu = kurse.stelle_zusammen({a: 274.35, c: 274.0}, {a: 634.71, c: 657.0}, alt)
+    assert neu["s"][-1] == ["2026-12-23", 274.0, 657.0]

@@ -44,20 +44,21 @@ def schlusskurse(roh, jetzt):
     return kurse
 
 
-def stelle_zusammen(aktie, index):
-    tage = sorted(aktie.keys() & index.keys())
-    if not tage or tage[0] != START or abs(aktie[START] / EINSTIEG - 1) > 0.005:
+def stelle_zusammen(aktie, index, gespeichert=()):
+    """Neue Kurse gehen vor. Fehlt ein Tag bei Yahoo (nachts oft der letzte), bleibt der gespeicherte stehen."""
+    if START not in aktie or START not in index or abs(aktie[START] / EINSTIEG - 1) > 0.005:
         raise ValueError("Der Kurs am Tag der Empfehlung stimmt nicht, vielleicht wegen eines Aktiensplits")
-    return {"asof": f"{tage[-1]:%d.%m.%Y}", "s": [[f"{t}", aktie[t], index[t]] for t in tage]}
+    zeilen = {zeile[0]: list(zeile) for zeile in gespeichert}
+    zeilen |= {f"{t}": [f"{t}", aktie[t], index[t]] for t in aktie.keys() & index.keys()}
+    reihe = [zeilen[t] for t in sorted(zeilen)]
+    return {"asof": f"{dt.date.fromisoformat(reihe[-1][0]):%d.%m.%Y}", "s": reihe}
 
 
 def main():
     jetzt = dt.datetime.now(ZEIT)
     try:
-        daten = stelle_zusammen(*(schlusskurse(hole(s), jetzt) for s in (AKTIE, INDEX)))
         alt = json.loads(DATEI.read_text(encoding="utf-8")) if DATEI.exists() else {"s": []}
-        if alt["s"] and daten["s"][-1][0] < alt["s"][-1][0]:
-            raise ValueError("Die Quelle ist älter als der gespeicherte Stand")
+        daten = stelle_zusammen(*(schlusskurse(hole(s), jetzt) for s in (AKTIE, INDEX)), alt["s"])
     except (ValueError, KeyError, TypeError, IndexError) as fehler:
         print(f"::warning::Aktienkurse nicht erneuert: {fehler}")
         sys.exit(1)
