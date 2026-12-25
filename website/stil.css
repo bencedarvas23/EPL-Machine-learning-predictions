@@ -275,8 +275,10 @@ tbody th { font-weight: 500; }
 /* Live-Bilanz: die Gegner des Modells auf Anzeigetafeln */
 #live { position: relative; z-index: 10; background: var(--bg); }
 #live h2 { margin: 0; }
-/* Wahrscheinlichkeit des tatsächlichen Ausgangs */
-#live td strong { color: oklch(.8 .17 150); }
+/* Der tatsächliche Ausgang tritt hervor, die beiden anderen Werte treten zurück */
+#live .gewertet .z ~ .z { color: var(--mute); }
+#live .gewertet strong { font-size: 1.2em; font-weight: 700; line-height: 1; color: var(--ink); -webkit-text-stroke: .5px currentColor; }
+@media (max-width: 520px) { #live .breit :is(th, td) { padding-right: 10px; } #live .breit :is(th, td):last-child { padding-right: 0; } }
 #live .fussnote { margin-top: 14px; font-size: 14px; color: var(--mute); }
 #live details h3, #live .breit + h3 { margin-top: 1.4em; }
 .gegner { list-style: none; margin: 36px 0 28px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 1.8vw, 26px); }

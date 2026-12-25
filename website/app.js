@@ -397,7 +397,7 @@ function zeigeBilanz({ bilanz, modell }) {
   const status = { gewertet: "", offen: sag("offen", "to be played"), verschoben: sag("verschoben", "rescheduled"), "zu spät": sag("zu spät, zählt nicht", "too late, doesn’t count") };
   const zeilen = [...bilanz.tipps].reverse().map((s) => {
     const o = s.tore && s.status === "gewertet" ? ausgang(s.tore) : null;
-    return `<tr><td>${s.anpfiff ? kurz(s.anpfiff) : sag("offen", "TBC")}</td><th scope="row">${paarung(s)}</th><td class="z">${s.tore ? stand(s.tore) : status[s.status]}</td>
+    return `<tr${o === null ? "" : ` class="gewertet"`}><td>${s.anpfiff ? kurz(s.anpfiff) : sag("offen", "TBC")}</td><th scope="row">${paarung(s)}</th><td class="z">${s.tore ? stand(s.tore) : status[s.status]}</td>
       ${s.p.map((p, i) => `<td class="z">${i === o ? `<strong>${prozent(p)}</strong>` : prozent(p)}</td>`).join("")}</tr>`;
   });
   // Zu spät gespeicherte Tipps stehen auch in der Tabelle, zählen aber nicht
@@ -408,7 +408,7 @@ function zeigeBilanz({ bilanz, modell }) {
     ${bilanz.kalibrierung.map((k) => `<tr><th scope="row">${begriff(k.ausgang)}</th><td>${begriff(k.gruppe)}</td><td class="z">${k.spiele}</td><td class="z">${prozent(k.prognose, 1)}</td><td class="z">${prozent(k.beobachtet, 1)}</td></tr>`).join("")}</tbody></table></div>` : "";
   ziel.innerHTML = abschnitt("live", g ? `${sag("Live-Bilanz nach", "Live record after")} ${anzahlSpiele(g.spiele, "Spielen")}` : sag("Live-Bilanz", "Live record"),
     urteil + (bilanz.vorlaeufig ? sag(" Der Stand ist vorläufig, das Gesamturteil folgt nach Saisonende.", " These figures are provisional until the season ends.") : ""), `${gegner(modell.liga_haeufigkeiten, g?.tabelle)}${VORSICHT}${g ? kennzahlen(g) : ""}${bilanz.ohne_unvollstaendige ? `<h3>${sag("Ohne unvollständige Tipps", "Without incomplete predictions")}</h3>${kennzahlen(bilanz.ohne_unvollstaendige)}` : ""}${kal}
-    <details${zeilen.length > 20 ? "" : " open"}><summary><h3>${sag("Alle Live-Tipps", "All live predictions")}</h3></summary><p>${g ? sag("Grün ist die Wahrscheinlichkeit, die der tatsächliche Ausgang erhalten hatte.", "The number in green is the probability the model gave to the actual result.") : sag("Nach jedem Spiel wird die Wahrscheinlichkeit des tatsächlichen Ausgangs grün.", "After each match, the probability the model gave to the actual result turns green.")}</p>
+    <details${zeilen.length > 20 ? "" : " open"}><summary><h3>${sag("Alle Live-Tipps", "All live predictions")}</h3></summary><p>${sag("Fett ist die Wahrscheinlichkeit, die der tatsächliche Ausgang erhalten hatte.", "The number in bold is the probability the model gave to the actual result.")}</p>
     <div class="breit"><table><thead><tr><th scope="col">${sag("Datum", "Date")}</th><th scope="col">${sag("Spiel", "Match")}</th><th scope="col" class="z">${sag("Ergebnis", "Result")}</th>${AUSGAENGE.map((a) => `<th scope="col" class="z">${a}</th>`).join("")}</tr></thead><tbody>${zeilen.join("")}</tbody></table></div>${fussnote}</details>
     ${bilanz.ohne_tipp.length ? `<h3>${sag("Spiele ohne Tipp", "Matches without a prediction")}</h3><div class="breit"><table><thead><tr><th scope="col">${sag("Datum", "Date")}</th><th scope="col">${sag("Spiel", "Match")}</th><th scope="col">${sag("Grund", "Reason")}</th></tr></thead><tbody>
     ${bilanz.ohne_tipp.map((s) => `<tr><td>${kurz(s.anpfiff)}</td><th scope="row">${paarung(s)}</th><td>${sicher(begriff(s.grund))}</td></tr>`).join("")}</tbody></table></div>` : ""}`);
