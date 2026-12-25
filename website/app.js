@@ -223,14 +223,14 @@ async function belebeFlug(ziel, spiele) {
     stelle = RUHIG.matches || Math.abs(rest) < 0.00003 ? soll : stelle + rest * (1 - Math.exp(-dt * 7));
     film.fliege(stelle); stationen(); if (wo === "kabine") lege();
     // Der Löwe fliegt am Betrachter vorbei, dahinter übernimmt der Flug
-    const t = Math.min(1, stelle / 0.07); teil.style.setProperty("--film", Math.min(1, t * 1.6).toFixed(3)); raum?.flieg(t); if (raumEl.classList.toggle("weg", t >= 1) !== verdeckt) { verdeckt = !verdeckt; spieleFilm(); }
+    const t = Math.min(1, stelle / 0.07); teil.style.setProperty("--film", Math.min(1, t * 1.6).toFixed(3)); vorbei = t; raum?.flieg(t); if (raumEl.classList.toggle("weg", t >= 1) !== verdeckt) { verdeckt = !verdeckt; spieleFilm(); }
   }
-  stationen();
+  stationen(); const vonOben = hoehe === null && !bereich() && scrollY <= 4;
   try {
     const antwort = await fetch("flug/kamera.json"); if (!antwort.ok) throw new Error(antwort.status);
     const werte = await antwort.json(); if (werte.nurQuer && innerWidth / innerHeight < 0.85) throw new Error("Hochformat fehlt noch");
     const { flug } = await import("./flug.js");
-    film = await flug({ leinwand: ziel.querySelector(".flug-film"), kamerawerte: werte, beimStart: () => plane(6000), freigabe: hoehe !== null || bereich() || scrollY > 4 ? null : Promise.race([loeweDa, regung]) });
+    film = await flug({ leinwand: ziel.querySelector(".flug-film"), kamerawerte: werte, beimStart: () => plane(6000), freigabe: !vonOben ? null : Promise.race([loeweDa, regung]) });
     film.rand = () => ({ oben: 84, unten: gross.querySelector(".tafel-leiste").offsetHeight + 44 }); film.beiGroesse = () => { const b = ziel.querySelector(".flug-bild"); teil.classList.toggle("schmal", b.clientWidth < 960 || b.clientWidth / b.clientHeight < 1.52); lege(); };
     if (aktuell !== null) waehle(aktuell); belege(); film.beiGroesse(); teil.classList.add("fliegt"); document.body.classList.add("mit-flug");
     springe(); // der Weg des Flugs hat die Seite verlängert
@@ -238,11 +238,11 @@ async function belebeFlug(ziel, spiele) {
     setTimeout(enthuelle, 260);
     new IntersectionObserver(([e]) => film.sichtbar(e.isIntersecting)).observe(ziel.querySelector(".flug-bild"));
     addEventListener("verlassen", () => film.sichtbar(false)); addEventListener("pageshow", (e) => { if (e.persisted) film.sichtbar(true); });
-    lies(); stelle = soll; wo = ""; // auch beim Neuladen mitten auf der Seite gleich an der richtigen Stelle
+    lies(); if (!vonOben || soll > 0.35) stelle = soll; wo = ""; // beim Neuladen mitten auf der Seite gleich an der richtigen Stelle, nach dem ersten Scrollen oben weich los
     requestAnimationFrame(schritt); if (gleichLos) zuStelle((WEG[1] + WEG[2]) / 2);
   } catch (fehler) {
     console.warn("Der Flug ist auf diesem Gerät nicht verfügbar. Die Spiele stehen als Liste darunter.", fehler);
-    enthuelle(); document.body.classList.remove("mit-flug"); teil.classList.add("ohne-flug"); if (gleichLos) ziel.querySelector(".liste").scrollIntoView(); ziel.querySelectorAll(".waehlen").forEach((k) => k.remove());
+    enthuelle(); document.body.classList.remove("mit-flug"); const y = scrollY, h = strecke(); teil.classList.add("ohne-flug"); if (y > 4) scrollTo({ top: Math.max(0, y - h), behavior: "instant" }); if (gleichLos) ziel.querySelector(".liste").scrollIntoView(); ziel.querySelectorAll(".waehlen").forEach((k) => k.remove());
   }
 }
 
@@ -286,7 +286,7 @@ function belebeWappen(ziel) {
 
 // --- Die Bühne: der Löwenkopf vor dem Film von Wembley ------------------------------------
 
-let verdeckt = false; // der Drohnenfilm liegt hinter dem Flug
+let verdeckt = false, vorbei = 0; // der Drohnenfilm liegt hinter dem Flug
 let raum = null; // die 3D-Szene, sobald sie geladen ist
 let loeweSteht; const loeweDa = new Promise((r) => { loeweSteht = r; }), regung = new Promise((r) => { for (const art of ["wheel", "touchstart", "keydown", "pointerdown"]) addEventListener(art, r, { once: true, passive: true }); });
 const RUHIG = matchMedia("(prefers-reduced-motion: reduce)");
@@ -504,6 +504,7 @@ try {
   const { szene } = await import("./szene.js");
   raum = await szene($("raum"), $("loewe"));
   raum.modus(document.body.classList.contains("mit-held") ? "buehne" : "rand");
+  raum.flieg(vorbei); // Beginnt die Seite weiter unten, ist der Löwe schon vorbei und wird nicht gezeichnet
   document.body.classList.add("bereit");
   // Zuerst blendet das Stadion ein, dann erscheint der Löwe
   setTimeout(() => { raum.auftritt(); setTimeout(loeweSteht, RUHIG.matches ? 0 : 1350); }, Math.max(0, 450 - performance.now()));

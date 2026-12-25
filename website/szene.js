@@ -84,7 +84,7 @@ export async function szene(buehne, leinwand) {
 
   return {
     /** Lässt den Löwen erscheinen, auch ein zweites Mal */
-    auftritt() { if (bereit && naehe) return; da = RUHIG.matches ? 1 : 0; ankunft = performance.now() / 1000 + AUFTRITT * 0.55; bereit = true; deckkraft(); bild(performance.now()); },
+    auftritt() { if (bereit && naehe) return; da = RUHIG.matches ? 1 : 0; ankunft = performance.now() / 1000 + AUFTRITT * 0.55; bereit = true; deckkraft(); if (naehe < 1) bild(performance.now()); },
     /** Vorbeiflug: 0 ist die Ausgangslage, bei 1 ist der Löwe am Betrachter vorbei */
     flieg(t) { if (t === naehe) return; naehe = t; deckkraft(); if (RUHIG.matches) bild(performance.now()); },
     modus(neu) { if (neu === modus) return; modus = neu; richte(); if (RUHIG.matches) bild(performance.now()); },
