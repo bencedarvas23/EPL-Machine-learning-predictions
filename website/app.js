@@ -69,7 +69,7 @@ const WEG = [0.02, 0.4, 0.53, 0.94];
 const KABINE = 0.945;
 const TAKT = 3000, HALTEN = 10000;
 async function belebeFlug(ziel, spiele) {
-  const teil = ziel.querySelector(".flug"), weg = ziel.querySelector(".flug-weg"), [start, rasen, kabine, gross] = ["start", "rasen", "kabine", "gross"].map((n) => ziel.querySelector(`.s-${n}`));
+  const teil = ziel.querySelector(".flug"), weg = ziel.querySelector(".flug-weg"), liste = ziel.querySelector(".liste"), [start, rasen, kabine, gross] = ["start", "rasen", "kabine", "gross"].map((n) => ziel.querySelector(`.s-${n}`));
   const plaetze = ziel.querySelector(".plaetze"), pause = ziel.querySelector(".pause"), raumEl = $("raum");
   const fuerTafel = (s) => ({ ...s, bilder: [wappenDatei(s.heim), wappenDatei(s.gast)], datum: kurz(s.anpfiff), zeit: s.tore ? stand(s.tore) : uhr(s.anpfiff), eingetreten: s.tore ? ausgang(s.tore) : null });
   const karten = [...ziel.querySelectorAll(".bahn")], mitTipp = spiele.map((s, i) => i).filter((i) => spiele[i].p);
@@ -200,9 +200,11 @@ async function belebeFlug(ziel, spiele) {
   }
   // Vor der hellen Kabine wird die Schrift der Leiste dunkel, solange das Kabinenbild hinter ihr steht
   function toene() {
-    const unten = teil.getBoundingClientRect().bottom / innerHeight, liste = teil.classList.contains("schmal");
-    document.body.classList.toggle("hell", stelle > 0.885 && offen === null && !liste && unten > 0.74);
-    document.body.classList.toggle("ueber-text", unten <= 0.74 || (liste && stelle > 0.885)); // Text, der unter der Leiste durchläuft, wird unscharf
+    // Sobald die Liste kommt, wird die Kabine dunkel und ihre Überschrift geht in die der Liste über
+    const schmal = teil.classList.contains("schmal"), sichtbar = teil.classList.contains("fliegt") && offen === null ? (innerHeight - liste.getBoundingClientRect().top) / innerHeight : 0;
+    teil.classList.toggle("mit-liste", sichtbar > 0.12);
+    document.body.classList.toggle("hell", stelle > 0.885 && offen === null && !schmal && sichtbar < 0.13);
+    document.body.classList.toggle("ueber-text", schmal ? stelle > 0.885 : liste.getBoundingClientRect().top < 84 && teil.classList.contains("fliegt")); // Text, der unter der Leiste durchläuft, wird unscharf
   }
   addEventListener("scroll", toene, { passive: true });
   function lies() {
@@ -210,7 +212,7 @@ async function belebeFlug(ziel, spiele) {
     soll = p < WEG[0] ? 0 : p < WEG[1] ? (L * (p - WEG[0])) / (WEG[1] - WEG[0]) : p < WEG[2] ? L : p < WEG[3] ? L + ((1 - L) * (p - WEG[2])) / (WEG[3] - WEG[2]) : 1;
     if (RUHIG.matches) soll = soll < L / 2 ? 0 : soll < (1 + L) / 2 ? L : 1; // ohne Flug: direkt von Station zu Station
     if (offen !== null && soll < 0.93) schliesse(false);
-    // Am Handy schiebt sich die Liste vor die Kabine
+    // Die Liste schiebt sich vor die Kabine
     teil.style.setProperty("--decke", Math.min(1, Math.max(0, (p - 1) * strecke() / innerHeight + 0.1)).toFixed(3));
   }
   function schritt(jetzt) {

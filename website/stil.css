@@ -185,13 +185,18 @@ body:not(.mit-held) .nhero .vorspann { max-width: 46ch; }
 .plaetze [data-platz]:disabled { cursor: default; }
 .plaetze [data-platz]:focus-visible { outline: 3px solid var(--on); outline-offset: 5px; }
 .plaetze .mehr { position: absolute; left: 50%; bottom: 84px; translate: -50% 0; pointer-events: auto; background: oklch(.14 .004 60 / .82); }
-.flug-bild::after { content: ""; position: absolute; inset: 0; z-index: 3; background: linear-gradient(transparent 35%, var(--bg) 96%); opacity: min(1, calc((var(--decke) - .1) * 4)); pointer-events: none; }
+/* Nach der Kabine schiebt sich die Liste aller Tafeln davor, der Raum dahinter wird dunkel */
+.flug-bild::after { content: ""; position: absolute; inset: 0; z-index: 3; background: linear-gradient(oklch(.14 .004 60 / .92) 45%, var(--bg)); opacity: min(1, calc((var(--decke) - .1) * 3)); pointer-events: none; }
+.s-kabine .fhead { transition: opacity .25s; }
+.mit-liste .s-kabine .fhead, .mit-liste .hinunter { opacity: 0 !important; }
+.mit-liste .station.an > .fhead, .mit-liste .station.an .plaetze [data-platz] { pointer-events: none; }
 .schmal .flug-bild::after { background: var(--bg); opacity: calc(var(--decke) * .72); }
 .nah .flug-bild::after { opacity: 0; }
 .liste { position: relative; z-index: 3; display: none; padding: 24px 0 40px; transition: opacity .3s; }
 .ohne-flug .flug-bild { position: relative; }
-.ohne-flug .liste, .schmal .liste { display: block; }
+.ohne-flug .liste, .fliegt .liste { display: block; }
 .schmal .s-kabine .fhead { display: none; }
+.liste .seg { background: oklch(.14 .004 60 / .82); border-color: transparent; }
 .nah .liste { opacity: 0; pointer-events: none; }
 .hinweis { position: relative; z-index: 10; background: var(--bg); padding: 28px 0 12px; }
 .hinweis .note { margin: 0; }
@@ -305,7 +310,7 @@ footer p { margin: 0 auto 6px; max-width: 100ch; text-align: center; text-wrap: 
   .bar { height: 66.4px; }
   .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@media (max-width: 1080px) { .bahnen { grid-template-columns: repeat(auto-fill, minmax(min(100%, 190px), 1fr)); } }
+@media (max-width: 959px) { .bahnen { grid-template-columns: repeat(auto-fill, minmax(min(100%, 190px), 1fr)); } }
 @media (max-width: 520px) { .bahnen { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .bahn { padding: 5px; } .name { font-size: 14px; } .klein { font-size: 11.5px; } }
 @media (max-width: 720px) {
   .wand { margin-inline: -8px; padding: 12px 10px; border-width: 6px; border-radius: 16px; }
