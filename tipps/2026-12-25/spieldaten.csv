@@ -1,0 +1,381 @@
+spiel,anpfiff,heim,gast,tore_heim,tore_gast,beendet
+26-27-prem-arsenal-vs-coventry-city,2026-08-21T19:00:00Z,Arsenal,Coventry,3,0,True
+26-27-prem-hull-city-vs-manchester-united,2026-08-22T11:30:00Z,Hull,Man United,2,0,True
+26-27-prem-everton-vs-crystal-palace,2026-08-22T14:00:00Z,Everton,Crystal Palace,2,0,True
+26-27-prem-ipswich-town-vs-sunderland,2026-08-22T14:00:00Z,Ipswich,Sunderland,2,1,True
+26-27-prem-nottingham-forest-vs-leeds-united,2026-08-22T14:00:00Z,Nott'm Forest,Leeds,0,1,True
+26-27-prem-brentford-vs-tottenham-hotspur,2026-08-22T16:30:00Z,Brentford,Tottenham,3,0,True
+26-27-prem-brighton-hove-albion-vs-aston-villa,2026-08-23T13:00:00Z,Brighton,Aston Villa,4,0,True
+26-27-prem-manchester-city-vs-afc-bournemouth,2026-08-23T13:00:00Z,Man City,Bournemouth,2,1,True
+26-27-prem-newcastle-united-vs-liverpool,2026-08-23T15:30:00Z,Newcastle,Liverpool,2,2,True
+26-27-prem-fulham-vs-chelsea,2026-08-24T19:00:00Z,Fulham,Chelsea,2,3,True
+26-27-prem-crystal-palace-vs-manchester-city,2026-08-28T19:00:00Z,Crystal Palace,Man City,1,4,True
+26-27-prem-liverpool-vs-nottingham-forest,2026-08-29T11:30:00Z,Liverpool,Nott'm Forest,2,2,True
+26-27-prem-afc-bournemouth-vs-everton,2026-08-29T14:00:00Z,Bournemouth,Everton,1,1,True
+26-27-prem-coventry-city-vs-hull-city,2026-08-29T14:00:00Z,Coventry,Hull,0,1,True
+26-27-prem-tottenham-hotspur-vs-newcastle-united,2026-08-29T16:30:00Z,Tottenham,Newcastle,0,2,True
+26-27-prem-chelsea-vs-brighton-hove-albion,2026-08-30T13:00:00Z,Chelsea,Brighton,4,3,True
+26-27-prem-leeds-united-vs-brentford,2026-08-30T13:00:00Z,Leeds,Brentford,1,1,True
+26-27-prem-sunderland-vs-fulham,2026-08-30T13:00:00Z,Sunderland,Fulham,1,0,True
+26-27-prem-manchester-united-vs-ipswich-town,2026-08-30T15:30:00Z,Man United,Ipswich,5,2,True
+26-27-prem-aston-villa-vs-arsenal,2026-08-31T19:00:00Z,Aston Villa,Arsenal,0,1,True
+26-27-prem-ipswich-town-vs-liverpool,2026-09-04T19:00:00Z,Ipswich,Liverpool,0,2,True
+26-27-prem-newcastle-united-vs-afc-bournemouth,2026-09-05T11:30:00Z,Newcastle,Bournemouth,2,2,True
+26-27-prem-brentford-vs-sunderland,2026-09-05T14:00:00Z,Brentford,Sunderland,1,1,True
+26-27-prem-brighton-hove-albion-vs-leeds-united,2026-09-05T14:00:00Z,Brighton,Leeds,1,1,True
+26-27-prem-fulham-vs-crystal-palace,2026-09-05T14:00:00Z,Fulham,Crystal Palace,2,3,True
+26-27-prem-manchester-city-vs-coventry-city,2026-09-05T14:00:00Z,Man City,Coventry,1,0,True
+26-27-prem-nottingham-forest-vs-tottenham-hotspur,2026-09-05T14:00:00Z,Nott'm Forest,Tottenham,0,0,True
+26-27-prem-hull-city-vs-aston-villa,2026-09-05T16:30:00Z,Hull,Aston Villa,0,0,True
+26-27-prem-everton-vs-manchester-united,2026-09-06T13:00:00Z,Everton,Man United,2,2,True
+26-27-prem-arsenal-vs-chelsea,2026-09-06T15:30:00Z,Arsenal,Chelsea,2,1,True
+26-27-prem-aston-villa-vs-nottingham-forest,2026-09-12T14:00:00Z,Aston Villa,Nott'm Forest,1,2,True
+26-27-prem-afc-bournemouth-vs-brentford,2026-09-12T14:00:00Z,Bournemouth,Brentford,2,2,True
+26-27-prem-chelsea-vs-hull-city,2026-09-12T14:00:00Z,Chelsea,Hull,2,2,True
+26-27-prem-crystal-palace-vs-ipswich-town,2026-09-12T14:00:00Z,Crystal Palace,Ipswich,2,3,True
+26-27-prem-liverpool-vs-fulham,2026-09-12T14:00:00Z,Liverpool,Fulham,0,0,True
+26-27-prem-tottenham-hotspur-vs-everton,2026-09-12T16:30:00Z,Tottenham,Everton,0,0,True
+26-27-prem-sunderland-vs-arsenal,2026-09-12T19:00:00Z,Sunderland,Arsenal,0,2,True
+26-27-prem-coventry-city-vs-brighton-hove-albion,2026-09-13T13:00:00Z,Coventry,Brighton,0,5,True
+26-27-prem-manchester-united-vs-manchester-city,2026-09-13T15:30:00Z,Man United,Man City,0,1,True
+26-27-prem-leeds-united-vs-newcastle-united,2026-09-14T19:00:00Z,Leeds,Newcastle,4,1,True
+26-27-prem-brentford-vs-chelsea,2026-09-18T19:00:00Z,Brentford,Chelsea,3,0,True
+26-27-prem-tottenham-hotspur-vs-aston-villa,2026-09-19T11:30:00Z,Tottenham,Aston Villa,2,3,True
+26-27-prem-brighton-hove-albion-vs-arsenal,2026-09-19T14:00:00Z,Brighton,Arsenal,3,0,True
+26-27-prem-everton-vs-ipswich-town,2026-09-19T14:00:00Z,Everton,Ipswich,1,0,True
+26-27-prem-newcastle-united-vs-hull-city,2026-09-19T14:00:00Z,Newcastle,Hull,2,1,True
+26-27-prem-nottingham-forest-vs-coventry-city,2026-09-19T16:30:00Z,Nott'm Forest,Coventry,0,1,True
+26-27-prem-afc-bournemouth-vs-liverpool,2026-09-20T13:00:00Z,Bournemouth,Liverpool,0,1,True
+26-27-prem-leeds-united-vs-crystal-palace,2026-09-20T13:00:00Z,Leeds,Crystal Palace,0,0,True
+26-27-prem-manchester-city-vs-sunderland,2026-09-20T13:00:00Z,Man City,Sunderland,5,3,True
+26-27-prem-fulham-vs-manchester-united,2026-09-20T15:30:00Z,Fulham,Man United,1,1,True
+26-27-prem-arsenal-vs-leeds-united,2026-10-10T11:30:00Z,Arsenal,Leeds,2,1,True
+26-27-prem-aston-villa-vs-brentford,2026-10-10T14:00:00Z,Aston Villa,Brentford,2,2,True
+26-27-prem-chelsea-vs-afc-bournemouth,2026-10-10T14:00:00Z,Chelsea,Bournemouth,5,1,True
+26-27-prem-ipswich-town-vs-fulham,2026-10-10T14:00:00Z,Ipswich,Fulham,2,1,True
+26-27-prem-sunderland-vs-brighton-hove-albion,2026-10-10T14:00:00Z,Sunderland,Brighton,0,2,True
+26-27-prem-manchester-united-vs-tottenham-hotspur,2026-10-10T16:30:00Z,Man United,Tottenham,1,1,True
+26-27-prem-crystal-palace-vs-nottingham-forest,2026-10-11T13:00:00Z,Crystal Palace,Nott'm Forest,3,1,True
+26-27-prem-hull-city-vs-everton,2026-10-11T13:00:00Z,Hull,Everton,2,2,True
+26-27-prem-liverpool-vs-manchester-city,2026-10-11T15:30:00Z,Liverpool,Man City,0,3,True
+26-27-prem-coventry-city-vs-newcastle-united,2026-10-12T19:00:00Z,Coventry,Newcastle,4,1,True
+26-27-prem-everton-vs-chelsea,2026-10-17T11:30:00Z,Everton,Chelsea,0,2,True
+26-27-prem-brentford-vs-liverpool,2026-10-17T14:00:00Z,Brentford,Liverpool,1,2,True
+26-27-prem-fulham-vs-hull-city,2026-10-17T14:00:00Z,Fulham,Hull,1,0,True
+26-27-prem-manchester-city-vs-ipswich-town,2026-10-17T14:00:00Z,Man City,Ipswich,3,2,True
+26-27-prem-newcastle-united-vs-aston-villa,2026-10-17T16:30:00Z,Newcastle,Aston Villa,0,1,True
+26-27-prem-afc-bournemouth-vs-sunderland,2026-10-18T13:00:00Z,Bournemouth,Sunderland,2,0,True
+26-27-prem-brighton-hove-albion-vs-crystal-palace,2026-10-18T13:00:00Z,Brighton,Crystal Palace,5,0,True
+26-27-prem-leeds-united-vs-manchester-united,2026-10-18T13:00:00Z,Leeds,Man United,1,1,True
+26-27-prem-nottingham-forest-vs-arsenal,2026-10-18T15:30:00Z,Nott'm Forest,Arsenal,0,1,True
+26-27-prem-tottenham-hotspur-vs-coventry-city,2026-10-19T19:00:00Z,Tottenham,Coventry,3,1,True
+26-27-prem-ipswich-town-vs-nottingham-forest,2026-10-23T19:00:00Z,Ipswich,Nott'm Forest,1,1,True
+26-27-prem-aston-villa-vs-manchester-city,2026-10-24T11:30:00Z,Aston Villa,Man City,2,1,True
+26-27-prem-arsenal-vs-everton,2026-10-24T14:00:00Z,Arsenal,Everton,2,0,True
+26-27-prem-coventry-city-vs-fulham,2026-10-24T14:00:00Z,Coventry,Fulham,0,1,True
+26-27-prem-chelsea-vs-tottenham-hotspur,2026-10-24T16:30:00Z,Chelsea,Tottenham,0,2,True
+26-27-prem-crystal-palace-vs-newcastle-united,2026-10-25T14:00:00Z,Crystal Palace,Newcastle,0,2,True
+26-27-prem-hull-city-vs-brentford,2026-10-25T14:00:00Z,Hull,Brentford,1,1,True
+26-27-prem-liverpool-vs-brighton-hove-albion,2026-10-25T14:00:00Z,Liverpool,Brighton,2,0,True
+26-27-prem-manchester-united-vs-afc-bournemouth,2026-10-25T14:00:00Z,Man United,Bournemouth,0,3,True
+26-27-prem-sunderland-vs-leeds-united,2026-10-25T16:30:00Z,Sunderland,Leeds,0,0,True
+26-27-prem-chelsea-vs-manchester-united,2026-10-31T12:30:00Z,Chelsea,Man United,2,0,True
+26-27-prem-afc-bournemouth-vs-leeds-united,2026-10-31T15:00:00Z,Bournemouth,Leeds,2,0,True
+26-27-prem-brentford-vs-nottingham-forest,2026-10-31T15:00:00Z,Brentford,Nott'm Forest,2,0,True
+26-27-prem-coventry-city-vs-sunderland,2026-10-31T15:00:00Z,Coventry,Sunderland,3,1,True
+26-27-prem-hull-city-vs-ipswich-town,2026-10-31T15:00:00Z,Hull,Ipswich,2,2,True
+26-27-prem-manchester-city-vs-brighton-hove-albion,2026-10-31T15:00:00Z,Man City,Brighton,0,1,True
+26-27-prem-tottenham-hotspur-vs-crystal-palace,2026-10-31T17:30:00Z,Tottenham,Crystal Palace,2,0,True
+26-27-prem-aston-villa-vs-fulham,2026-10-31T20:00:00Z,Aston Villa,Fulham,1,1,True
+26-27-prem-liverpool-vs-arsenal,2026-11-01T16:30:00Z,Liverpool,Arsenal,0,1,True
+26-27-prem-newcastle-united-vs-everton,2026-11-02T20:00:00Z,Newcastle,Everton,0,1,True
+26-27-prem-everton-vs-coventry-city,2026-11-06T20:00:00Z,Everton,Coventry,3,1,True
+26-27-prem-leeds-united-vs-tottenham-hotspur,2026-11-07T12:30:00Z,Leeds,Tottenham,1,0,True
+26-27-prem-arsenal-vs-hull-city,2026-11-07T15:00:00Z,Arsenal,Hull,1,0,True
+26-27-prem-fulham-vs-newcastle-united,2026-11-07T15:00:00Z,Fulham,Newcastle,1,1,True
+26-27-prem-nottingham-forest-vs-manchester-city,2026-11-07T17:30:00Z,Nott'm Forest,Man City,3,1,True
+26-27-prem-brighton-hove-albion-vs-brentford,2026-11-08T14:00:00Z,Brighton,Brentford,2,0,True
+26-27-prem-crystal-palace-vs-liverpool,2026-11-08T14:00:00Z,Crystal Palace,Liverpool,1,3,True
+26-27-prem-ipswich-town-vs-afc-bournemouth,2026-11-08T14:00:00Z,Ipswich,Bournemouth,1,2,True
+26-27-prem-sunderland-vs-chelsea,2026-11-08T14:00:00Z,Sunderland,Chelsea,1,0,True
+26-27-prem-manchester-united-vs-aston-villa,2026-11-08T16:30:00Z,Man United,Aston Villa,4,4,True
+26-27-prem-manchester-city-vs-fulham,2026-11-21T12:30:00Z,Man City,Fulham,1,1,True
+26-27-prem-aston-villa-vs-sunderland,2026-11-21T15:00:00Z,Aston Villa,Sunderland,0,0,True
+26-27-prem-afc-bournemouth-vs-nottingham-forest,2026-11-21T15:00:00Z,Bournemouth,Nott'm Forest,2,0,True
+26-27-prem-chelsea-vs-leeds-united,2026-11-21T15:00:00Z,Chelsea,Leeds,1,4,True
+26-27-prem-coventry-city-vs-crystal-palace,2026-11-21T15:00:00Z,Coventry,Crystal Palace,3,2,True
+26-27-prem-tottenham-hotspur-vs-ipswich-town,2026-11-21T15:00:00Z,Tottenham,Ipswich,2,0,True
+26-27-prem-newcastle-united-vs-arsenal,2026-11-21T17:30:00Z,Newcastle,Arsenal,2,2,True
+26-27-prem-hull-city-vs-brighton-hove-albion,2026-11-22T14:00:00Z,Hull,Brighton,2,0,True
+26-27-prem-liverpool-vs-manchester-united,2026-11-22T16:30:00Z,Liverpool,Man United,4,0,True
+26-27-prem-brentford-vs-everton,2026-11-23T20:00:00Z,Brentford,Everton,4,0,True
+26-27-prem-nottingham-forest-vs-chelsea,2026-11-27T20:00:00Z,Nott'm Forest,Chelsea,3,2,True
+26-27-prem-leeds-united-vs-coventry-city,2026-11-28T15:00:00Z,Leeds,Coventry,3,0,True
+26-27-prem-manchester-united-vs-brentford,2026-11-28T15:00:00Z,Man United,Brentford,0,4,True
+26-27-prem-ipswich-town-vs-aston-villa,2026-11-28T17:30:00Z,Ipswich,Aston Villa,2,2,True
+26-27-prem-everton-vs-liverpool,2026-11-29T12:00:00Z,Everton,Liverpool,1,1,True
+26-27-prem-brighton-hove-albion-vs-newcastle-united,2026-11-29T14:05:00Z,Brighton,Newcastle,0,1,True
+26-27-prem-crystal-palace-vs-hull-city,2026-11-29T14:05:00Z,Crystal Palace,Hull,2,3,True
+26-27-prem-fulham-vs-afc-bournemouth,2026-11-29T14:05:00Z,Fulham,Bournemouth,1,2,True
+26-27-prem-sunderland-vs-tottenham-hotspur,2026-11-29T14:05:00Z,Sunderland,Tottenham,0,2,True
+26-27-prem-arsenal-vs-manchester-city,2026-11-29T16:30:00Z,Arsenal,Man City,2,2,True
+26-27-prem-coventry-city-vs-ipswich-town,2026-12-01T20:00:00Z,Coventry,Ipswich,2,0,True
+26-27-prem-chelsea-vs-crystal-palace,2026-12-02T19:30:00Z,Chelsea,Crystal Palace,2,1,True
+26-27-prem-hull-city-vs-nottingham-forest,2026-12-02T19:30:00Z,Hull,Nott'm Forest,1,1,True
+26-27-prem-liverpool-vs-sunderland,2026-12-02T19:30:00Z,Liverpool,Sunderland,2,1,True
+26-27-prem-manchester-city-vs-leeds-united,2026-12-02T19:30:00Z,Man City,Leeds,2,0,True
+26-27-prem-aston-villa-vs-everton,2026-12-02T20:15:00Z,Aston Villa,Everton,2,1,True
+26-27-prem-afc-bournemouth-vs-brighton-hove-albion,2026-12-02T20:15:00Z,Bournemouth,Brighton,0,0,True
+26-27-prem-brentford-vs-arsenal,2026-12-02T20:15:00Z,Brentford,Arsenal,1,1,True
+26-27-prem-newcastle-united-vs-manchester-united,2026-12-02T20:15:00Z,Newcastle,Man United,2,1,True
+26-27-prem-tottenham-hotspur-vs-fulham,2026-12-03T20:00:00Z,Tottenham,Fulham,1,1,True
+26-27-prem-chelsea-vs-liverpool,2026-12-05T12:30:00Z,Chelsea,Liverpool,3,0,True
+26-27-prem-aston-villa-vs-crystal-palace,2026-12-05T15:00:00Z,Aston Villa,Crystal Palace,3,3,True
+26-27-prem-afc-bournemouth-vs-hull-city,2026-12-05T15:00:00Z,Bournemouth,Hull,0,2,True
+26-27-prem-leeds-united-vs-ipswich-town,2026-12-05T15:00:00Z,Leeds,Ipswich,2,1,True
+26-27-prem-manchester-united-vs-coventry-city,2026-12-05T16:35:00Z,Man United,Coventry,3,1,True
+26-27-prem-nottingham-forest-vs-brighton-hove-albion,2026-12-05T17:30:00Z,Nott'm Forest,Brighton,0,0,True
+26-27-prem-brentford-vs-manchester-city,2026-12-05T20:00:00Z,Brentford,Man City,1,1,True
+26-27-prem-everton-vs-fulham,2026-12-06T14:00:00Z,Everton,Fulham,2,2,True
+26-27-prem-newcastle-united-vs-sunderland,2026-12-06T14:00:00Z,Newcastle,Sunderland,0,1,True
+26-27-prem-tottenham-hotspur-vs-arsenal,2026-12-06T16:30:00Z,Tottenham,Arsenal,1,1,True
+26-27-prem-fulham-vs-brentford,2026-12-12T15:00:00Z,Fulham,Brentford,0,2,True
+26-27-prem-ipswich-town-vs-newcastle-united,2026-12-12T15:00:00Z,Ipswich,Newcastle,0,3,True
+26-27-prem-liverpool-vs-leeds-united,2026-12-12T15:00:00Z,Liverpool,Leeds,0,0,True
+26-27-prem-manchester-city-vs-chelsea,2026-12-12T17:30:00Z,Man City,Chelsea,3,3,True
+26-27-prem-arsenal-vs-afc-bournemouth,2026-12-13T14:00:00Z,Arsenal,Bournemouth,4,1,True
+26-27-prem-brighton-hove-albion-vs-everton,2026-12-13T14:00:00Z,Brighton,Everton,2,1,True
+26-27-prem-sunderland-vs-nottingham-forest,2026-12-13T14:00:00Z,Sunderland,Nott'm Forest,2,2,True
+26-27-prem-coventry-city-vs-aston-villa,2026-12-13T16:30:00Z,Coventry,Aston Villa,0,6,True
+26-27-prem-crystal-palace-vs-manchester-united,2026-12-13T19:00:00Z,Crystal Palace,Man United,2,1,True
+26-27-prem-hull-city-vs-tottenham-hotspur,2026-12-14T20:00:00Z,Hull,Tottenham,2,0,True
+26-27-prem-brentford-vs-newcastle-united,2026-12-19T12:30:00Z,Brentford,Newcastle,1,4,True
+26-27-prem-afc-bournemouth-vs-coventry-city,2026-12-19T15:00:00Z,Bournemouth,Coventry,1,1,True
+26-27-prem-leeds-united-vs-fulham,2026-12-19T15:00:00Z,Leeds,Fulham,3,0,True
+26-27-prem-manchester-city-vs-hull-city,2026-12-19T15:00:00Z,Man City,Hull,2,1,True
+26-27-prem-liverpool-vs-tottenham-hotspur,2026-12-19T17:30:00Z,Liverpool,Tottenham,2,1,True
+26-27-prem-brighton-hove-albion-vs-ipswich-town,2026-12-20T14:00:00Z,Brighton,Ipswich,4,0,True
+26-27-prem-nottingham-forest-vs-everton,2026-12-20T14:00:00Z,Nott'm Forest,Everton,2,1,True
+26-27-prem-sunderland-vs-crystal-palace,2026-12-20T14:00:00Z,Sunderland,Crystal Palace,2,2,True
+26-27-prem-arsenal-vs-manchester-united,2026-12-20T16:30:00Z,Arsenal,Man United,3,2,True
+26-27-prem-chelsea-vs-aston-villa,2026-12-21T20:00:00Z,Chelsea,Aston Villa,0,2,True
+26-27-prem-aston-villa-vs-leeds-united,2026-12-26T12:30:00Z,Aston Villa,Leeds,,,False
+26-27-prem-everton-vs-sunderland,2026-12-26T15:00:00Z,Everton,Sunderland,,,False
+26-27-prem-fulham-vs-brighton-hove-albion,2026-12-26T15:00:00Z,Fulham,Brighton,,,False
+26-27-prem-ipswich-town-vs-brentford,2026-12-26T15:00:00Z,Ipswich,Brentford,,,False
+26-27-prem-tottenham-hotspur-vs-afc-bournemouth,2026-12-26T15:00:00Z,Tottenham,Bournemouth,,,False
+26-27-prem-hull-city-vs-liverpool,2026-12-26T17:30:00Z,Hull,Liverpool,,,False
+26-27-prem-newcastle-united-vs-manchester-city,2026-12-26T20:00:00Z,Newcastle,Man City,,,False
+26-27-prem-coventry-city-vs-chelsea,2026-12-27T14:00:00Z,Coventry,Chelsea,,,False
+26-27-prem-manchester-united-vs-nottingham-forest,2026-12-27T16:30:00Z,Man United,Nott'm Forest,,,False
+26-27-prem-crystal-palace-vs-arsenal,2026-12-27T19:00:00Z,Crystal Palace,Arsenal,,,False
+26-27-prem-hull-city-vs-leeds-united,2026-12-29T19:30:00Z,Hull,Leeds,,,False
+26-27-prem-tottenham-hotspur-vs-brighton-hove-albion,2026-12-29T19:30:00Z,Tottenham,Brighton,,,False
+26-27-prem-everton-vs-manchester-city,2026-12-29T20:15:00Z,Everton,Man City,,,False
+26-27-prem-coventry-city-vs-brentford,2026-12-30T19:30:00Z,Coventry,Brentford,,,False
+26-27-prem-crystal-palace-vs-afc-bournemouth,2026-12-30T19:30:00Z,Crystal Palace,Bournemouth,,,False
+26-27-prem-fulham-vs-arsenal,2026-12-30T19:30:00Z,Fulham,Arsenal,,,False
+26-27-prem-manchester-united-vs-sunderland,2026-12-30T19:30:00Z,Man United,Sunderland,,,False
+26-27-prem-newcastle-united-vs-nottingham-forest,2026-12-30T19:30:00Z,Newcastle,Nott'm Forest,,,False
+26-27-prem-aston-villa-vs-liverpool,2026-12-30T20:15:00Z,Aston Villa,Liverpool,,,False
+26-27-prem-ipswich-town-vs-chelsea,2026-12-30T20:15:00Z,Ipswich,Chelsea,,,False
+26-27-prem-leeds-united-vs-everton,2027-01-01T20:00:00Z,Leeds,Everton,,,False
+26-27-prem-brighton-hove-albion-vs-manchester-united,2027-01-02T12:30:00Z,Brighton,Man United,,,False
+26-27-prem-arsenal-vs-ipswich-town,2027-01-02T15:00:00Z,Arsenal,Ipswich,,,False
+26-27-prem-brentford-vs-crystal-palace,2027-01-02T15:00:00Z,Brentford,Crystal Palace,,,False
+26-27-prem-liverpool-vs-coventry-city,2027-01-02T15:00:00Z,Liverpool,Coventry,,,False
+26-27-prem-nottingham-forest-vs-fulham,2027-01-02T15:00:00Z,Nott'm Forest,Fulham,,,False
+26-27-prem-sunderland-vs-hull-city,2027-01-02T15:00:00Z,Sunderland,Hull,,,False
+26-27-prem-afc-bournemouth-vs-aston-villa,2027-01-02T17:30:00Z,Bournemouth,Aston Villa,,,False
+26-27-prem-chelsea-vs-newcastle-united,2027-01-03T14:00:00Z,Chelsea,Newcastle,,,False
+26-27-prem-manchester-city-vs-tottenham-hotspur,2027-01-03T16:30:00Z,Man City,Tottenham,,,False
+26-27-prem-arsenal-vs-brentford,2027-01-05T19:30:00Z,Arsenal,Brentford,,,False
+26-27-prem-brighton-hove-albion-vs-afc-bournemouth,2027-01-05T19:30:00Z,Brighton,Bournemouth,,,False
+26-27-prem-everton-vs-aston-villa,2027-01-05T19:30:00Z,Everton,Aston Villa,,,False
+26-27-prem-nottingham-forest-vs-hull-city,2027-01-05T19:30:00Z,Nott'm Forest,Hull,,,False
+26-27-prem-sunderland-vs-liverpool,2027-01-05T20:15:00Z,Sunderland,Liverpool,,,False
+26-27-prem-crystal-palace-vs-chelsea,2027-01-06T19:30:00Z,Crystal Palace,Chelsea,,,False
+26-27-prem-fulham-vs-tottenham-hotspur,2027-01-06T19:30:00Z,Fulham,Tottenham,,,False
+26-27-prem-ipswich-town-vs-coventry-city,2027-01-06T19:30:00Z,Ipswich,Coventry,,,False
+26-27-prem-leeds-united-vs-manchester-city,2027-01-06T20:15:00Z,Leeds,Man City,,,False
+26-27-prem-manchester-united-vs-newcastle-united,2027-01-07T20:00:00Z,Man United,Newcastle,,,False
+26-27-prem-coventry-city-vs-everton,2027-01-16T12:30:00Z,Coventry,Everton,,,False
+26-27-prem-chelsea-vs-sunderland,2027-01-16T15:00:00Z,Chelsea,Sunderland,,,False
+26-27-prem-hull-city-vs-arsenal,2027-01-16T15:00:00Z,Hull,Arsenal,,,False
+26-27-prem-liverpool-vs-crystal-palace,2027-01-16T15:00:00Z,Liverpool,Crystal Palace,,,False
+26-27-prem-manchester-city-vs-nottingham-forest,2027-01-16T15:00:00Z,Man City,Nott'm Forest,,,False
+26-27-prem-newcastle-united-vs-fulham,2027-01-16T15:00:00Z,Newcastle,Fulham,,,False
+26-27-prem-aston-villa-vs-manchester-united,2027-01-16T17:30:00Z,Aston Villa,Man United,,,False
+26-27-prem-afc-bournemouth-vs-ipswich-town,2027-01-17T14:00:00Z,Bournemouth,Ipswich,,,False
+26-27-prem-tottenham-hotspur-vs-leeds-united,2027-01-17T16:30:00Z,Tottenham,Leeds,,,False
+26-27-prem-brentford-vs-brighton-hove-albion,2027-01-18T20:00:00Z,Brentford,Brighton,,,False
+26-27-prem-fulham-vs-aston-villa,2027-01-23T15:00:00Z,Fulham,Aston Villa,,,False
+26-27-prem-ipswich-town-vs-hull-city,2027-01-23T15:00:00Z,Ipswich,Hull,,,False
+26-27-prem-arsenal-vs-newcastle-united,2027-01-23T17:30:00Z,Arsenal,Newcastle,,,False
+26-27-prem-brighton-hove-albion-vs-manchester-city,2027-01-23T20:00:00Z,Brighton,Man City,,,False
+26-27-prem-crystal-palace-vs-tottenham-hotspur,2027-01-24T14:00:00Z,Crystal Palace,Tottenham,,,False
+26-27-prem-everton-vs-brentford,2027-01-24T14:00:00Z,Everton,Brentford,,,False
+26-27-prem-nottingham-forest-vs-afc-bournemouth,2027-01-24T14:00:00Z,Nott'm Forest,Bournemouth,,,False
+26-27-prem-sunderland-vs-coventry-city,2027-01-24T14:00:00Z,Sunderland,Coventry,,,False
+26-27-prem-manchester-united-vs-liverpool,2027-01-24T16:30:00Z,Man United,Liverpool,,,False
+26-27-prem-leeds-united-vs-chelsea,2027-01-25T20:00:00Z,Leeds,Chelsea,,,False
+26-27-prem-liverpool-vs-everton,2027-01-30T12:30:00Z,Liverpool,Everton,,,False
+26-27-prem-aston-villa-vs-ipswich-town,2027-01-30T15:00:00Z,Aston Villa,Ipswich,,,False
+26-27-prem-newcastle-united-vs-brighton-hove-albion,2027-01-30T15:00:00Z,Newcastle,Brighton,,,False
+26-27-prem-chelsea-vs-nottingham-forest,2027-01-30T17:30:00Z,Chelsea,Nott'm Forest,,,False
+26-27-prem-afc-bournemouth-vs-fulham,2027-01-31T14:00:00Z,Bournemouth,Fulham,,,False
+26-27-prem-coventry-city-vs-leeds-united,2027-01-31T14:00:00Z,Coventry,Leeds,,,False
+26-27-prem-hull-city-vs-crystal-palace,2027-01-31T14:00:00Z,Hull,Crystal Palace,,,False
+26-27-prem-tottenham-hotspur-vs-sunderland,2027-01-31T14:00:00Z,Tottenham,Sunderland,,,False
+26-27-prem-manchester-city-vs-arsenal,2027-01-31T16:30:00Z,Man City,Arsenal,,,False
+26-27-prem-brentford-vs-manchester-united,2027-02-01T20:00:00Z,Brentford,Man United,,,False
+26-27-prem-leeds-united-vs-afc-bournemouth,2027-02-05T20:00:00Z,Leeds,Bournemouth,,,False
+26-27-prem-ipswich-town-vs-tottenham-hotspur,2027-02-06T12:30:00Z,Ipswich,Tottenham,,,False
+26-27-prem-brighton-hove-albion-vs-hull-city,2027-02-06T15:00:00Z,Brighton,Hull,,,False
+26-27-prem-crystal-palace-vs-coventry-city,2027-02-06T15:00:00Z,Crystal Palace,Coventry,,,False
+26-27-prem-nottingham-forest-vs-brentford,2027-02-06T15:00:00Z,Nott'm Forest,Brentford,,,False
+26-27-prem-sunderland-vs-aston-villa,2027-02-06T15:00:00Z,Sunderland,Aston Villa,,,False
+26-27-prem-manchester-united-vs-chelsea,2027-02-06T17:30:00Z,Man United,Chelsea,,,False
+26-27-prem-everton-vs-newcastle-united,2027-02-07T14:00:00Z,Everton,Newcastle,,,False
+26-27-prem-fulham-vs-manchester-city,2027-02-07T14:00:00Z,Fulham,Man City,,,False
+26-27-prem-arsenal-vs-liverpool,2027-02-07T16:30:00Z,Arsenal,Liverpool,,,False
+26-27-prem-aston-villa-vs-afc-bournemouth,2027-02-09T19:30:00Z,Aston Villa,Bournemouth,,,False
+26-27-prem-crystal-palace-vs-brentford,2027-02-09T19:30:00Z,Crystal Palace,Brentford,,,False
+26-27-prem-hull-city-vs-sunderland,2027-02-09T19:30:00Z,Hull,Sunderland,,,False
+26-27-prem-manchester-united-vs-brighton-hove-albion,2027-02-09T20:15:00Z,Man United,Brighton,,,False
+26-27-prem-coventry-city-vs-liverpool,2027-02-10T19:30:00Z,Coventry,Liverpool,,,False
+26-27-prem-everton-vs-leeds-united,2027-02-10T19:30:00Z,Everton,Leeds,,,False
+26-27-prem-fulham-vs-nottingham-forest,2027-02-10T19:30:00Z,Fulham,Nott'm Forest,,,False
+26-27-prem-newcastle-united-vs-chelsea,2027-02-10T19:30:00Z,Newcastle,Chelsea,,,False
+26-27-prem-tottenham-hotspur-vs-manchester-city,2027-02-10T20:15:00Z,Tottenham,Man City,,,False
+26-27-prem-ipswich-town-vs-arsenal,2027-02-11T20:00:00Z,Ipswich,Arsenal,,,False
+26-27-prem-arsenal-vs-fulham,2027-02-20T12:30:00Z,Arsenal,Fulham,,,False
+26-27-prem-afc-bournemouth-vs-crystal-palace,2027-02-20T15:00:00Z,Bournemouth,Crystal Palace,,,False
+26-27-prem-brentford-vs-coventry-city,2027-02-20T15:00:00Z,Brentford,Coventry,,,False
+26-27-prem-chelsea-vs-ipswich-town,2027-02-20T15:00:00Z,Chelsea,Ipswich,,,False
+26-27-prem-leeds-united-vs-aston-villa,2027-02-20T15:00:00Z,Leeds,Aston Villa,,,False
+26-27-prem-sunderland-vs-everton,2027-02-20T15:00:00Z,Sunderland,Everton,,,False
+26-27-prem-manchester-city-vs-newcastle-united,2027-02-20T17:30:00Z,Man City,Newcastle,,,False
+26-27-prem-liverpool-vs-hull-city,2027-02-21T14:00:00Z,Liverpool,Hull,,,False
+26-27-prem-nottingham-forest-vs-manchester-united,2027-02-21T16:30:00Z,Nott'm Forest,Man United,,,False
+26-27-prem-brighton-hove-albion-vs-tottenham-hotspur,2027-02-22T20:00:00Z,Brighton,Tottenham,,,False
+26-27-prem-fulham-vs-leeds-united,2027-02-26T20:00:00Z,Fulham,Leeds,,,False
+26-27-prem-hull-city-vs-manchester-city,2027-02-27T12:30:00Z,Hull,Man City,,,False
+26-27-prem-coventry-city-vs-afc-bournemouth,2027-02-27T15:00:00Z,Coventry,Bournemouth,,,False
+26-27-prem-crystal-palace-vs-sunderland,2027-02-27T15:00:00Z,Crystal Palace,Sunderland,,,False
+26-27-prem-everton-vs-nottingham-forest,2027-02-27T15:00:00Z,Everton,Nott'm Forest,,,False
+26-27-prem-ipswich-town-vs-brighton-hove-albion,2027-02-27T15:00:00Z,Ipswich,Brighton,,,False
+26-27-prem-newcastle-united-vs-brentford,2027-02-27T15:00:00Z,Newcastle,Brentford,,,False
+26-27-prem-tottenham-hotspur-vs-liverpool,2027-02-27T17:30:00Z,Tottenham,Liverpool,,,False
+26-27-prem-aston-villa-vs-chelsea,2027-02-28T14:00:00Z,Aston Villa,Chelsea,,,False
+26-27-prem-manchester-united-vs-arsenal,2027-02-28T16:30:00Z,Man United,Arsenal,,,False
+26-27-prem-arsenal-vs-crystal-palace,2027-03-03T20:00:00Z,Arsenal,Crystal Palace,,,False
+26-27-prem-afc-bournemouth-vs-tottenham-hotspur,2027-03-03T20:00:00Z,Bournemouth,Tottenham,,,False
+26-27-prem-brentford-vs-ipswich-town,2027-03-03T20:00:00Z,Brentford,Ipswich,,,False
+26-27-prem-brighton-hove-albion-vs-fulham,2027-03-03T20:00:00Z,Brighton,Fulham,,,False
+26-27-prem-chelsea-vs-coventry-city,2027-03-03T20:00:00Z,Chelsea,Coventry,,,False
+26-27-prem-leeds-united-vs-hull-city,2027-03-03T20:00:00Z,Leeds,Hull,,,False
+26-27-prem-liverpool-vs-aston-villa,2027-03-03T20:00:00Z,Liverpool,Aston Villa,,,False
+26-27-prem-manchester-city-vs-everton,2027-03-03T20:00:00Z,Man City,Everton,,,False
+26-27-prem-nottingham-forest-vs-newcastle-united,2027-03-03T20:00:00Z,Nott'm Forest,Newcastle,,,False
+26-27-prem-sunderland-vs-manchester-united,2027-03-03T20:00:00Z,Sunderland,Man United,,,False
+26-27-prem-aston-villa-vs-hull-city,2027-03-13T15:00:00Z,Aston Villa,Hull,,,False
+26-27-prem-afc-bournemouth-vs-newcastle-united,2027-03-13T15:00:00Z,Bournemouth,Newcastle,,,False
+26-27-prem-chelsea-vs-arsenal,2027-03-13T15:00:00Z,Chelsea,Arsenal,,,False
+26-27-prem-coventry-city-vs-manchester-city,2027-03-13T15:00:00Z,Coventry,Man City,,,False
+26-27-prem-crystal-palace-vs-fulham,2027-03-13T15:00:00Z,Crystal Palace,Fulham,,,False
+26-27-prem-leeds-united-vs-brighton-hove-albion,2027-03-13T15:00:00Z,Leeds,Brighton,,,False
+26-27-prem-liverpool-vs-ipswich-town,2027-03-13T15:00:00Z,Liverpool,Ipswich,,,False
+26-27-prem-manchester-united-vs-everton,2027-03-13T15:00:00Z,Man United,Everton,,,False
+26-27-prem-sunderland-vs-brentford,2027-03-13T15:00:00Z,Sunderland,Brentford,,,False
+26-27-prem-tottenham-hotspur-vs-nottingham-forest,2027-03-13T15:00:00Z,Tottenham,Nott'm Forest,,,False
+26-27-prem-arsenal-vs-sunderland,2027-03-20T15:00:00Z,Arsenal,Sunderland,,,False
+26-27-prem-brentford-vs-afc-bournemouth,2027-03-20T15:00:00Z,Brentford,Bournemouth,,,False
+26-27-prem-brighton-hove-albion-vs-coventry-city,2027-03-20T15:00:00Z,Brighton,Coventry,,,False
+26-27-prem-everton-vs-tottenham-hotspur,2027-03-20T15:00:00Z,Everton,Tottenham,,,False
+26-27-prem-fulham-vs-liverpool,2027-03-20T15:00:00Z,Fulham,Liverpool,,,False
+26-27-prem-hull-city-vs-chelsea,2027-03-20T15:00:00Z,Hull,Chelsea,,,False
+26-27-prem-ipswich-town-vs-crystal-palace,2027-03-20T15:00:00Z,Ipswich,Crystal Palace,,,False
+26-27-prem-manchester-city-vs-manchester-united,2027-03-20T15:00:00Z,Man City,Man United,,,False
+26-27-prem-newcastle-united-vs-leeds-united,2027-03-20T15:00:00Z,Newcastle,Leeds,,,False
+26-27-prem-nottingham-forest-vs-aston-villa,2027-03-20T15:00:00Z,Nott'm Forest,Aston Villa,,,False
+26-27-prem-aston-villa-vs-brighton-hove-albion,2027-04-10T14:00:00Z,Aston Villa,Brighton,,,False
+26-27-prem-afc-bournemouth-vs-manchester-city,2027-04-10T14:00:00Z,Bournemouth,Man City,,,False
+26-27-prem-chelsea-vs-fulham,2027-04-10T14:00:00Z,Chelsea,Fulham,,,False
+26-27-prem-coventry-city-vs-arsenal,2027-04-10T14:00:00Z,Coventry,Arsenal,,,False
+26-27-prem-crystal-palace-vs-everton,2027-04-10T14:00:00Z,Crystal Palace,Everton,,,False
+26-27-prem-leeds-united-vs-nottingham-forest,2027-04-10T14:00:00Z,Leeds,Nott'm Forest,,,False
+26-27-prem-liverpool-vs-newcastle-united,2027-04-10T14:00:00Z,Liverpool,Newcastle,,,False
+26-27-prem-manchester-united-vs-hull-city,2027-04-10T14:00:00Z,Man United,Hull,,,False
+26-27-prem-sunderland-vs-ipswich-town,2027-04-10T14:00:00Z,Sunderland,Ipswich,,,False
+26-27-prem-tottenham-hotspur-vs-brentford,2027-04-10T14:00:00Z,Tottenham,Brentford,,,False
+26-27-prem-arsenal-vs-aston-villa,2027-04-17T14:00:00Z,Arsenal,Aston Villa,,,False
+26-27-prem-brentford-vs-leeds-united,2027-04-17T14:00:00Z,Brentford,Leeds,,,False
+26-27-prem-brighton-hove-albion-vs-chelsea,2027-04-17T14:00:00Z,Brighton,Chelsea,,,False
+26-27-prem-everton-vs-afc-bournemouth,2027-04-17T14:00:00Z,Everton,Bournemouth,,,False
+26-27-prem-fulham-vs-sunderland,2027-04-17T14:00:00Z,Fulham,Sunderland,,,False
+26-27-prem-hull-city-vs-coventry-city,2027-04-17T14:00:00Z,Hull,Coventry,,,False
+26-27-prem-ipswich-town-vs-manchester-united,2027-04-17T14:00:00Z,Ipswich,Man United,,,False
+26-27-prem-manchester-city-vs-crystal-palace,2027-04-17T14:00:00Z,Man City,Crystal Palace,,,False
+26-27-prem-newcastle-united-vs-tottenham-hotspur,2027-04-17T14:00:00Z,Newcastle,Tottenham,,,False
+26-27-prem-nottingham-forest-vs-liverpool,2027-04-17T14:00:00Z,Nott'm Forest,Liverpool,,,False
+26-27-prem-aston-villa-vs-coventry-city,2027-04-24T14:00:00Z,Aston Villa,Coventry,,,False
+26-27-prem-afc-bournemouth-vs-arsenal,2027-04-24T14:00:00Z,Bournemouth,Arsenal,,,False
+26-27-prem-brentford-vs-fulham,2027-04-24T14:00:00Z,Brentford,Fulham,,,False
+26-27-prem-chelsea-vs-manchester-city,2027-04-24T14:00:00Z,Chelsea,Man City,,,False
+26-27-prem-everton-vs-brighton-hove-albion,2027-04-24T14:00:00Z,Everton,Brighton,,,False
+26-27-prem-leeds-united-vs-liverpool,2027-04-24T14:00:00Z,Leeds,Liverpool,,,False
+26-27-prem-manchester-united-vs-crystal-palace,2027-04-24T14:00:00Z,Man United,Crystal Palace,,,False
+26-27-prem-newcastle-united-vs-ipswich-town,2027-04-24T14:00:00Z,Newcastle,Ipswich,,,False
+26-27-prem-nottingham-forest-vs-sunderland,2027-04-24T14:00:00Z,Nott'm Forest,Sunderland,,,False
+26-27-prem-tottenham-hotspur-vs-hull-city,2027-04-24T14:00:00Z,Tottenham,Hull,,,False
+26-27-prem-arsenal-vs-tottenham-hotspur,2027-05-01T14:00:00Z,Arsenal,Tottenham,,,False
+26-27-prem-brighton-hove-albion-vs-nottingham-forest,2027-05-01T14:00:00Z,Brighton,Nott'm Forest,,,False
+26-27-prem-coventry-city-vs-manchester-united,2027-05-01T14:00:00Z,Coventry,Man United,,,False
+26-27-prem-crystal-palace-vs-aston-villa,2027-05-01T14:00:00Z,Crystal Palace,Aston Villa,,,False
+26-27-prem-fulham-vs-everton,2027-05-01T14:00:00Z,Fulham,Everton,,,False
+26-27-prem-hull-city-vs-afc-bournemouth,2027-05-01T14:00:00Z,Hull,Bournemouth,,,False
+26-27-prem-ipswich-town-vs-leeds-united,2027-05-01T14:00:00Z,Ipswich,Leeds,,,False
+26-27-prem-liverpool-vs-chelsea,2027-05-01T14:00:00Z,Liverpool,Chelsea,,,False
+26-27-prem-manchester-city-vs-brentford,2027-05-01T14:00:00Z,Man City,Brentford,,,False
+26-27-prem-sunderland-vs-newcastle-united,2027-05-01T14:00:00Z,Sunderland,Newcastle,,,False
+26-27-prem-afc-bournemouth-vs-manchester-united,2027-05-08T14:00:00Z,Bournemouth,Man United,,,False
+26-27-prem-brentford-vs-aston-villa,2027-05-08T14:00:00Z,Brentford,Aston Villa,,,False
+26-27-prem-brighton-hove-albion-vs-sunderland,2027-05-08T14:00:00Z,Brighton,Sunderland,,,False
+26-27-prem-everton-vs-hull-city,2027-05-08T14:00:00Z,Everton,Hull,,,False
+26-27-prem-fulham-vs-ipswich-town,2027-05-08T14:00:00Z,Fulham,Ipswich,,,False
+26-27-prem-leeds-united-vs-arsenal,2027-05-08T14:00:00Z,Leeds,Arsenal,,,False
+26-27-prem-manchester-city-vs-liverpool,2027-05-08T14:00:00Z,Man City,Liverpool,,,False
+26-27-prem-newcastle-united-vs-coventry-city,2027-05-08T14:00:00Z,Newcastle,Coventry,,,False
+26-27-prem-nottingham-forest-vs-crystal-palace,2027-05-08T14:00:00Z,Nott'm Forest,Crystal Palace,,,False
+26-27-prem-tottenham-hotspur-vs-chelsea,2027-05-08T14:00:00Z,Tottenham,Chelsea,,,False
+26-27-prem-arsenal-vs-nottingham-forest,2027-05-15T14:00:00Z,Arsenal,Nott'm Forest,,,False
+26-27-prem-aston-villa-vs-newcastle-united,2027-05-15T14:00:00Z,Aston Villa,Newcastle,,,False
+26-27-prem-chelsea-vs-everton,2027-05-15T14:00:00Z,Chelsea,Everton,,,False
+26-27-prem-coventry-city-vs-tottenham-hotspur,2027-05-15T14:00:00Z,Coventry,Tottenham,,,False
+26-27-prem-crystal-palace-vs-brighton-hove-albion,2027-05-15T14:00:00Z,Crystal Palace,Brighton,,,False
+26-27-prem-hull-city-vs-fulham,2027-05-15T14:00:00Z,Hull,Fulham,,,False
+26-27-prem-ipswich-town-vs-manchester-city,2027-05-15T14:00:00Z,Ipswich,Man City,,,False
+26-27-prem-liverpool-vs-brentford,2027-05-15T14:00:00Z,Liverpool,Brentford,,,False
+26-27-prem-manchester-united-vs-leeds-united,2027-05-15T14:00:00Z,Man United,Leeds,,,False
+26-27-prem-sunderland-vs-afc-bournemouth,2027-05-15T14:00:00Z,Sunderland,Bournemouth,,,False
+26-27-prem-afc-bournemouth-vs-chelsea,2027-05-23T14:00:00Z,Bournemouth,Chelsea,,,False
+26-27-prem-brentford-vs-hull-city,2027-05-23T14:00:00Z,Brentford,Hull,,,False
+26-27-prem-brighton-hove-albion-vs-liverpool,2027-05-23T14:00:00Z,Brighton,Liverpool,,,False
+26-27-prem-everton-vs-arsenal,2027-05-23T14:00:00Z,Everton,Arsenal,,,False
+26-27-prem-fulham-vs-coventry-city,2027-05-23T14:00:00Z,Fulham,Coventry,,,False
+26-27-prem-leeds-united-vs-sunderland,2027-05-23T14:00:00Z,Leeds,Sunderland,,,False
+26-27-prem-manchester-city-vs-aston-villa,2027-05-23T14:00:00Z,Man City,Aston Villa,,,False
+26-27-prem-newcastle-united-vs-crystal-palace,2027-05-23T14:00:00Z,Newcastle,Crystal Palace,,,False
+26-27-prem-nottingham-forest-vs-ipswich-town,2027-05-23T14:00:00Z,Nott'm Forest,Ipswich,,,False
+26-27-prem-tottenham-hotspur-vs-manchester-united,2027-05-23T14:00:00Z,Tottenham,Man United,,,False
+26-27-prem-arsenal-vs-brighton-hove-albion,2027-05-30T15:00:00Z,Arsenal,Brighton,,,False
+26-27-prem-aston-villa-vs-tottenham-hotspur,2027-05-30T15:00:00Z,Aston Villa,Tottenham,,,False
+26-27-prem-chelsea-vs-brentford,2027-05-30T15:00:00Z,Chelsea,Brentford,,,False
+26-27-prem-coventry-city-vs-nottingham-forest,2027-05-30T15:00:00Z,Coventry,Nott'm Forest,,,False
+26-27-prem-crystal-palace-vs-leeds-united,2027-05-30T15:00:00Z,Crystal Palace,Leeds,,,False
+26-27-prem-hull-city-vs-newcastle-united,2027-05-30T15:00:00Z,Hull,Newcastle,,,False
+26-27-prem-ipswich-town-vs-everton,2027-05-30T15:00:00Z,Ipswich,Everton,,,False
+26-27-prem-liverpool-vs-afc-bournemouth,2027-05-30T15:00:00Z,Liverpool,Bournemouth,,,False
+26-27-prem-manchester-united-vs-fulham,2027-05-30T15:00:00Z,Man United,Fulham,,,False
+26-27-prem-sunderland-vs-manchester-city,2027-05-30T15:00:00Z,Sunderland,Man City,,,False
