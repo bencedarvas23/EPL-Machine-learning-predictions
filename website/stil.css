@@ -277,7 +277,7 @@ tbody th { font-weight: 500; }
 #live h2 { margin: 0; }
 /* Der Tipp tritt hervor, die beiden anderen Werte treten zurück */
 .tipps tbody .z ~ .z { color: var(--mute); }
-.tipps strong { font-size: 1.2em; font-weight: 700; line-height: 1; color: var(--ink); -webkit-text-stroke: .5px currentColor; }
+.tipps strong { font-weight: 600; color: var(--ink); }
 @media (max-width: 520px) { #live .breit :is(th, td) { padding-right: 10px; } #live .breit :is(th, td):last-child { padding-right: 0; } }
 #live .fussnote { margin-top: 14px; font-size: 14px; color: var(--mute); }
 #live details h3, #live .breit + h3 { margin-top: 1.4em; }
