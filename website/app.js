@@ -367,16 +367,17 @@ function kennzahlen(k) {
     </tbody></table></div>`;
 }
 
-// Die drei Gegner des Modells auf Anzeigetafeln. Vor dem ersten Ergebnis stehen dort ihre festen Prognosen, danach die Trefferquoten.
-const RATEN = [1 / 3, 1 / 3, 1 / 3];
-function gegner(liga, tabelle) {
-  const zahlen = (werte) => werte.map(([wert, was, art]) => `<div class="${art ?? ""}"><b>${wert.replace(/\s*%/, "<small>%</small>")}</b><span>${was}</span></div>`).join("");
-  const elo = tabelle?.find((z) => z.name === "Elo-Modell");
-  const tafel = (name, satz, p, zeile) => `<li class="bahn"><div class="anzeige"><h3>${name}</h3><div class="ziffern${zeile ? " zwei" : ""}">${zeile
-    ? zahlen([[prozent(elo.treffer), begriff("Elo-Modell"), elo.log_loss < zeile.log_loss ? "vorn" : ""], [prozent(zeile.treffer), name, elo.log_loss > zeile.log_loss ? "vorn" : ""]])
-    : zahlen(sag(["Heim", "Remis", "Gast"], ["Home", "Draw", "Away"]).map((was, i) => [p ? prozent(p[i]) : "–", was]))}</div><p>${zeile ? sag(`Trefferquote. Log Loss ${zahl(elo.log_loss, 3)} gegen ${zahl(zeile.log_loss, 3)}`, `Hit rate. Log loss ${zahl(elo.log_loss, 3)} against ${zahl(zeile.log_loss, 3)}`) : satz}</p></div></li>`;
-  const hole = (name) => elo && tabelle.find((z) => z.name === name);
-  return `<ul class="gegner">${tafel(sag("Blindes Raten", "Pure guesswork"), sag("Jeder Ausgang gleich wahrscheinlich", "Every outcome equally likely"), RATEN, hole("Gleichverteilung"))}${tafel(sag("Liga-Schnitt", "League average"), sag("So endeten die letzten 25 Saisons", "How matches ended over the last 25 seasons"), liga, hole("Liga-Häufigkeiten"))}${tafel(sag("Buchmacher", "Bookmakers"), sag("Folgt später", "Coming later"), null, null)}</ul>`;
+// Das Modell gegen den Liga-Schnitt. Vor dem ersten Ergebnis steht dort der abgeschlossene Test (ergebnisse/3_kennzahlen.csv), danach die laufende Saison.
+const TEST = { spiele: 760, tabelle: [{ name: "Elo-Modell", log_loss: 1.0168, treffer: 0.4987 }, { name: "Liga-Häufigkeiten", log_loss: 1.0834, treffer: 0.4171 }] };
+function duell(live) {
+  const { spiele, tabelle } = live ?? TEST;
+  const [elo, liga] = ["Elo-Modell", "Liga-Häufigkeiten"].map((name) => tabelle.find((z) => z.name === name));
+  // Bei wenigen Spielen täuschen Nachkommastellen eine Genauigkeit vor
+  const seite = (z, name, vorn) => `<div${vorn ? ` class="vorn"` : ""}><b>${prozent(z.treffer, spiele < 100 ? 0 : 1).replace(/\s*%/, "<small>%</small>")}</b><span>${name}</span></div>`;
+  const titel = live ? sag(`Trefferquote nach ${anzahlSpiele(spiele, "Spielen")}`, `Hit rate after ${anzahlSpiele(spiele)}`) : sag("Trefferquote im Test", "Hit rate in the test");
+  const satz = live ? sag(`Log Loss ${zahl(elo.log_loss, 3)} gegen ${zahl(liga.log_loss, 3)}, tiefer ist besser`, `Log loss ${zahl(elo.log_loss, 3)} against ${zahl(liga.log_loss, 3)}, lower is better`)
+    : sag("760 Spiele aus den Saisons 2024/25 und 2025/26", "760 matches from the 2024/25 and 2025/26 seasons");
+  return `<div class="bahn duell"><div class="anzeige"><h3>${titel}</h3><div class="ziffern">${seite(elo, begriff("Elo-Modell"), elo.treffer > liga.treffer)}<i>${sag("gegen", "vs")}</i>${seite(liga, sag("Liga-Schnitt", "League average"), liga.treffer > elo.treffer)}</div><p>${satz}</p></div></div>`;
 }
 const VORSICHT = `<p class="note">${sag("Das Gesamturteil fällt erst nach Saisonende. Eine einzelne Runde sagt fast nichts: Bei zehn Spielen schwankt die Trefferquote um bis zu 31 Prozentpunkte nach oben oder unten.",
   "The overall verdict has to wait until the season ends. A single round tells you almost nothing: over ten matches, the hit rate can swing by up to 31 percentage points either way.")}</p>`;
@@ -384,7 +385,7 @@ const VORSICHT = `<p class="note">${sag("Das Gesamturteil fällt erst nach Saiso
 function zeigeBilanz({ bilanz, modell }) {
   const ziel = $("ansicht-bilanz");
   if (!bilanz) {
-    ziel.innerHTML = abschnitt("live", sag("Live-Bilanz", "Live record"), sag("Noch ist kein Tipp gewertet. Sobald die ersten Spiele beendet sind, muss das Elo-Modell diese drei Gegner schlagen.", "No predictions have been scored yet. Once the first matches finish, the Elo model has to beat these three opponents."), gegner(modell.liga_haeufigkeiten) + VORSICHT);
+    ziel.innerHTML = abschnitt("live", sag("Live-Bilanz", "Live record"), sag("Noch ist kein Tipp gewertet. Sobald die ersten Spiele beendet sind, muss das Elo-Modell den Liga-Schnitt schlagen.", "No predictions have been scored yet. Once the first matches finish, the Elo model has to beat the league average."), duell() + VORSICHT);
     return;
   }
   const g = bilanz.gesamt;
@@ -407,7 +408,7 @@ function zeigeBilanz({ bilanz, modell }) {
     <div class="breit"><table><thead><tr>${sag(["Ausgang", "Prognose", "Spiele", "Mittlere Prognose", "Eingetreten"], ["Outcome", "Prediction", "Matches", "Average prediction", "Came true"]).map((t, i) => `<th scope="col"${i > 1 ? ` class="z"` : ""}>${t}</th>`).join("")}</tr></thead><tbody>
     ${bilanz.kalibrierung.map((k) => `<tr><th scope="row">${begriff(k.ausgang)}</th><td>${begriff(k.gruppe)}</td><td class="z">${k.spiele}</td><td class="z">${prozent(k.prognose, 1)}</td><td class="z">${prozent(k.beobachtet, 1)}</td></tr>`).join("")}</tbody></table></div>` : "";
   ziel.innerHTML = abschnitt("live", g ? `${sag("Live-Bilanz nach", "Live record after")} ${anzahlSpiele(g.spiele, "Spielen")}` : sag("Live-Bilanz", "Live record"),
-    urteil + (bilanz.vorlaeufig ? sag(" Der Stand ist vorläufig, das Gesamturteil folgt nach Saisonende.", " These figures are provisional until the season ends.") : ""), `${gegner(modell.liga_haeufigkeiten, g?.tabelle)}${VORSICHT}${g ? kennzahlen(g) : ""}${bilanz.ohne_unvollstaendige ? `<h3>${sag("Ohne unvollständige Tipps", "Without incomplete predictions")}</h3>${kennzahlen(bilanz.ohne_unvollstaendige)}` : ""}${kal}
+    urteil + (bilanz.vorlaeufig ? sag(" Der Stand ist vorläufig, das Gesamturteil folgt nach Saisonende.", " These figures are provisional until the season ends.") : ""), `${duell(g)}${VORSICHT}${g ? kennzahlen(g) : ""}${bilanz.ohne_unvollstaendige ? `<h3>${sag("Ohne unvollständige Tipps", "Without incomplete predictions")}</h3>${kennzahlen(bilanz.ohne_unvollstaendige)}` : ""}${kal}
     <details${zeilen.length > 20 ? "" : " open"}><summary><h3>${sag("Alle Live-Tipps", "All live predictions")}</h3></summary><p>${sag("Fett ist der Tipp, also der Ausgang mit der höchsten Wahrscheinlichkeit.", "The number in bold is the prediction, the outcome with the highest probability.")}</p>
     <div class="breit"><table class="tipps"><thead><tr><th scope="col">${sag("Datum", "Date")}</th><th scope="col">${sag("Spiel", "Match")}</th><th scope="col" class="z">${sag("Ergebnis", "Result")}</th>${AUSGAENGE.map((a) => `<th scope="col" class="z">${a}</th>`).join("")}</tr></thead><tbody>${zeilen.join("")}</tbody></table></div>${fussnote}</details>
     ${bilanz.ohne_tipp.length ? `<h3>${sag("Spiele ohne Tipp", "Matches without a prediction")}</h3><div class="breit"><table><thead><tr><th scope="col">${sag("Datum", "Date")}</th><th scope="col">${sag("Spiel", "Match")}</th><th scope="col">${sag("Grund", "Reason")}</th></tr></thead><tbody>
