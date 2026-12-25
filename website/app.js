@@ -204,7 +204,7 @@ async function belebeFlug(ziel, spiele) {
     const schmal = teil.classList.contains("schmal"), sichtbar = teil.classList.contains("fliegt") && offen === null ? (innerHeight - liste.getBoundingClientRect().top) / innerHeight : 0;
     teil.classList.toggle("mit-liste", sichtbar > 0.12);
     document.body.classList.toggle("hell", stelle > 0.885 && offen === null && !schmal && sichtbar < 0.13);
-    document.body.classList.toggle("ueber-text", schmal ? stelle > 0.885 : liste.getBoundingClientRect().top < 84 && teil.classList.contains("fliegt")); // Text, der unter der Leiste durchläuft, wird unscharf
+    document.body.classList.toggle("ueber-text", schmal ? stelle > 0.885 : liste.getBoundingClientRect().top < 84); // Text, der unter der Leiste durchläuft, wird unscharf
   }
   addEventListener("scroll", toene, { passive: true });
   function lies() {
