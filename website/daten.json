@@ -25,7 +25,7 @@
   ]
  },
  "runde": {
-  "art": "vorschau",
+  "art": "live",
   "stichtag": "2026-12-25",
   "ab": "2026-12-25T09:00:00Z",
   "frist": "2026-12-26T11:30:00Z",
@@ -151,8 +151,11 @@
     ]
    }
   ],
-  "release": null,
-  "vermerk": null
+  "release": {
+   "adresse": "https://github.com/bencedarvas23/EPL-Machine-learning-predictions/releases/tag/tipps-001-2026-12-25",
+   "zeit": "2026-12-25T09:06:05Z"
+  },
+  "vermerk": "vollständig"
  },
  "spaeter": [
   {
@@ -1729,6 +1732,154 @@
    }
   ]
  },
- "bilanz": null,
- "erstellt": "2026-12-22T23:00:01Z"
+ "bilanz": {
+  "vorlaeufig": true,
+  "gesamt": null,
+  "ohne_unvollstaendige": null,
+  "kalibrierung": null,
+  "tipps": [
+   {
+    "anpfiff": "2026-12-26T12:30:00Z",
+    "heim": "Aston Villa",
+    "gast": "Leeds",
+    "p": [
+     0.613677,
+     0.234671,
+     0.151653
+    ],
+    "tore": null,
+    "status": "offen",
+    "vermerk": "vollständig",
+    "adresse": "https://github.com/bencedarvas23/EPL-Machine-learning-predictions/releases/tag/tipps-001-2026-12-25"
+   },
+   {
+    "anpfiff": "2026-12-26T15:00:00Z",
+    "heim": "Everton",
+    "gast": "Sunderland",
+    "p": [
+     0.545936,
+     0.253762,
+     0.200302
+    ],
+    "tore": null,
+    "status": "offen",
+    "vermerk": "vollständig",
+    "adresse": "https://github.com/bencedarvas23/EPL-Machine-learning-predictions/releases/tag/tipps-001-2026-12-25"
+   },
+   {
+    "anpfiff": "2026-12-26T15:00:00Z",
+    "heim": "Fulham",
+    "gast": "Brighton",
+    "p": [
+     0.335446,
+     0.275334,
+     0.38922
+    ],
+    "tore": null,
+    "status": "offen",
+    "vermerk": "vollständig",
+    "adresse": "https://github.com/bencedarvas23/EPL-Machine-learning-predictions/releases/tag/tipps-001-2026-12-25"
+   },
+   {
+    "anpfiff": "2026-12-26T15:00:00Z",
+    "heim": "Ipswich",
+    "gast": "Brentford",
+    "p": [
+     0.239249,
+     0.26222,
+     0.498531
+    ],
+    "tore": null,
+    "status": "offen",
+    "vermerk": "vollständig",
+    "adresse": "https://github.com/bencedarvas23/EPL-Machine-learning-predictions/releases/tag/tipps-001-2026-12-25"
+   },
+   {
+    "anpfiff": "2026-12-26T15:00:00Z",
+    "heim": "Tottenham",
+    "gast": "Bournemouth",
+    "p": [
+     0.350991,
+     0.275899,
+     0.37311
+    ],
+    "tore": null,
+    "status": "offen",
+    "vermerk": "vollständig",
+    "adresse": "https://github.com/bencedarvas23/EPL-Machine-learning-predictions/releases/tag/tipps-001-2026-12-25"
+   },
+   {
+    "anpfiff": "2026-12-26T17:30:00Z",
+    "heim": "Hull",
+    "gast": "Liverpool",
+    "p": [
+     0.203815,
+     0.25239,
+     0.543795
+    ],
+    "tore": null,
+    "status": "offen",
+    "vermerk": "vollständig",
+    "adresse": "https://github.com/bencedarvas23/EPL-Machine-learning-predictions/releases/tag/tipps-001-2026-12-25"
+   },
+   {
+    "anpfiff": "2026-12-26T20:00:00Z",
+    "heim": "Newcastle",
+    "gast": "Man City",
+    "p": [
+     0.247386,
+     0.264049,
+     0.488565
+    ],
+    "tore": null,
+    "status": "offen",
+    "vermerk": "vollständig",
+    "adresse": "https://github.com/bencedarvas23/EPL-Machine-learning-predictions/releases/tag/tipps-001-2026-12-25"
+   },
+   {
+    "anpfiff": "2026-12-27T14:00:00Z",
+    "heim": "Coventry",
+    "gast": "Chelsea",
+    "p": [
+     0.254146,
+     0.265457,
+     0.480397
+    ],
+    "tore": null,
+    "status": "offen",
+    "vermerk": "vollständig",
+    "adresse": "https://github.com/bencedarvas23/EPL-Machine-learning-predictions/releases/tag/tipps-001-2026-12-25"
+   },
+   {
+    "anpfiff": "2026-12-27T16:30:00Z",
+    "heim": "Man United",
+    "gast": "Nott'm Forest",
+    "p": [
+     0.511409,
+     0.261315,
+     0.227277
+    ],
+    "tore": null,
+    "status": "offen",
+    "vermerk": "vollständig",
+    "adresse": "https://github.com/bencedarvas23/EPL-Machine-learning-predictions/releases/tag/tipps-001-2026-12-25"
+   },
+   {
+    "anpfiff": "2026-12-27T19:00:00Z",
+    "heim": "Crystal Palace",
+    "gast": "Arsenal",
+    "p": [
+     0.139266,
+     0.224862,
+     0.635872
+    ],
+    "tore": null,
+    "status": "offen",
+    "vermerk": "vollständig",
+    "adresse": "https://github.com/bencedarvas23/EPL-Machine-learning-predictions/releases/tag/tipps-001-2026-12-25"
+   }
+  ],
+  "ohne_tipp": []
+ },
+ "erstellt": "2026-12-25T09:05:51Z"
 }
