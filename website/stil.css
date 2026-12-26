@@ -51,6 +51,7 @@ html { overflow-y: scroll; }
 #tabs a[aria-current] { animation: ausdunkel .2s .3s backwards; }
 #tabs a:not([aria-current]), .lang a { animation: ausmatt .6s backwards; }
 #raum { animation: einblenden .5s backwards; }
+.steht #raum { animation: none; }
 @keyframes blasser { from { opacity: 1; } }
 @keyframes ausdunkel { from { color: var(--on); text-shadow: none; } }
 @keyframes ausmatt { from { color: var(--mute); text-shadow: none; } }
@@ -83,13 +84,14 @@ body:not(.hell) .lang a:hover { color: var(--acc); }
 .mit-flug #raum { position: fixed; }
 #raum.weg { visibility: hidden; }
 #raum > * { position: absolute; inset: 0; width: 100%; height: 100%; }
-#film { object-fit: cover; object-position: 50% 60%; }
+#film, #standbild { object-fit: cover; object-position: 50% 60%; }
 #raum::after { content: ""; position: absolute; inset: 0; background: linear-gradient(oklch(.14 .004 60 / .5), transparent 8rem, transparent 72%, var(--bg) 100%); }
 #loewe { z-index: 1; opacity: 0; }
 /* In den anderen Bereichen liegt beides rechts neben der Schlagzeile, wie die Grafiken der Hauptseite */
 body:not(.mit-held) #raum { left: auto; width: 57%; height: 30rem; min-height: 0; -webkit-mask: linear-gradient(90deg, transparent, #000 48%), linear-gradient(#000 72%, transparent); -webkit-mask-composite: source-in; mask: linear-gradient(90deg, transparent, #000 48%), linear-gradient(#000 72%, transparent); mask-composite: intersect; }
 body:not(.mit-held) .nhero { min-height: 30rem; padding-top: calc(var(--kopf) + clamp(48px, 7vw, 88px)); }
 body:not(.mit-held) #film { opacity: .75; }
+body:not(.mit-held) #standbild { display: none; }
 main { position: relative; z-index: 10; }
 .held { display: flex; align-items: flex-end; justify-content: center; min-height: 100vh; min-height: max(32rem, 100svh); padding: 0 16px 40px; }
 
@@ -187,11 +189,12 @@ body:not(.mit-held) .nhero .vorspann { max-width: 46ch; }
 .plaetze [data-platz]:focus-visible { outline: 3px solid var(--on); outline-offset: 5px; }
 .plaetze .mehr { position: absolute; left: 50%; bottom: 84px; translate: -50% 0; pointer-events: auto; background: oklch(.14 .004 60 / .82); }
 /* Nach der Kabine schiebt sich die Liste aller Tafeln davor, der Raum dahinter wird dunkel */
-.flug-bild::after { content: ""; position: absolute; inset: 0; z-index: 3; background: linear-gradient(oklch(.14 .004 60 / .92) 45%, var(--bg)); opacity: min(1, calc((var(--decke) - .1) * 3)); pointer-events: none; }
+/* Ohne die 0 läge die dunkle Decke voll über dem Startbild, bis app.js und die Daten da sind */
+.flug-bild::after { content: ""; position: absolute; inset: 0; z-index: 3; background: linear-gradient(oklch(.14 .004 60 / .92) 45%, var(--bg)); opacity: min(1, calc((var(--decke, 0) - .1) * 3)); pointer-events: none; }
 .s-kabine .fhead { transition: opacity .25s; }
 .mit-liste .s-kabine .fhead, .mit-liste .hinunter { opacity: 0 !important; }
 .mit-liste .station.an > .fhead, .mit-liste .station.an .plaetze [data-platz] { pointer-events: none; }
-.schmal .flug-bild::after { background: var(--bg); opacity: calc(var(--decke) * .72); }
+.schmal .flug-bild::after { background: var(--bg); opacity: calc(var(--decke, 0) * .72); }
 .nah .flug-bild::after { opacity: 0; }
 .liste { position: relative; z-index: 3; padding: 24px 0 40px; transition: opacity .3s; }
 .ohne-flug .flug-bild { position: relative; }
@@ -307,7 +310,7 @@ footer p { margin: 0 auto 6px; max-width: 100ch; text-align: center; text-wrap: 
   #raum { height: 66vh; height: 66svh; min-height: 27rem; }
   .ohne-flug .flug-bild { height: 66vh; height: 66svh; min-height: 27rem; }
   .mit-flug #raum { height: 100vh; height: 100svh; }
-  #film { object-position: 48% 50%; }
+  #film, #standbild { object-position: 48% 50%; }
   .held { min-height: 27rem; min-height: max(27rem, 66svh); padding-bottom: 24px; }
   .held .btn { padding-inline: 18px; }
   body:not(.mit-held) #raum { left: 0; width: 100%; height: 27rem; opacity: .4; -webkit-mask: linear-gradient(#000 45%, transparent); mask: linear-gradient(#000 45%, transparent); }

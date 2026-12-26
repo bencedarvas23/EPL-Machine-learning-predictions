@@ -11,6 +11,7 @@
 <link rel="icon" href="../favicon.ico?v=6" sizes="16x16 32x32 48x48">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=6">
 <link rel="prefetch" href="../en.html">
+<link rel="preload" href="film/wembley.jpg" as="image" fetchpriority="high">
 <link rel="preload" href="schrift/sofia-sans-condensed.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="schrift/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="schrift/plex-mono.woff2" as="font" type="font/woff2" crossorigin>
@@ -25,6 +26,8 @@
 <script>
 // Geht es nicht oben los (Wechsel der Sprache, #bilanz), bleibt das Startbild verdeckt, bis die Stelle erreicht ist
 try { if (sessionStorage.getItem("hoehe") > 60 || /^#(rangliste|bilanz)$/.test(location.hash)) document.documentElement.classList.add("springt"); } catch (e) {}
+// Vom Portfolio her steht das Stadion schon da, dann blendet es hier nicht nochmals ein
+try { if (sessionStorage.getItem("stadion")) document.documentElement.classList.add("steht"); sessionStorage.removeItem("stadion"); } catch (e) {}
 </script>
 <link rel="stylesheet" href="stil.css">
 <noscript><style>.laedt footer { display: block; } .laedt main { min-height: 0; padding-top: 100px; }</style></noscript>
@@ -32,6 +35,7 @@ try { if (sessionStorage.getItem("hoehe") > 60 || /^#(rangliste|bilanz)$/.test(l
 </head>
 <body class="mit-held mit-flug laedt">
 <div id="raum" aria-hidden="true">
+  <img id="standbild" src="film/wembley.jpg" alt="" decoding="sync" fetchpriority="high">
   <video id="film" muted loop playsinline preload="auto" poster="film/wembley.jpg"><source src="film/wembley-klein.mp4" type="video/mp4" media="(max-width: 60rem)"><source src="film/wembley.mp4" type="video/mp4"></video>
   <canvas id="loewe"></canvas>
 </div>

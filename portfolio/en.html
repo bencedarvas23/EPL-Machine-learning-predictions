@@ -251,11 +251,16 @@ table.res{min-width:600px}
 .lang a:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
 /* Übergang zur Unterseite EPL Forecast und zurück: Das Beige gleitet hinüber, der Inhalt blendet aus und ein */
 html{overflow-y:scroll}
-main,footer{transition:opacity .42s}header{transition:border-color .42s}
-.geht main,.geht footer{opacity:0}.frueh main,.frueh footer{opacity:0;transition:none;animation:none!important}.geht header{border-color:transparent}
+main,footer{transition:opacity .42s}header{transition:border-color .42s,background .42s}
+.geht main,.geht footer{opacity:0}.frueh main,.frueh footer{opacity:0;transition:none;animation:none!important}.geht header{border-color:transparent;background:transparent}
+/* Startbild der EPL-Seite: erscheint schon beim Klick und steht dort an derselben Stelle (#raum in epl/stil.css), so wird es dazwischen nicht dunkel */
+.stadion{position:fixed;top:0;left:0;right:0;height:100vh;height:100svh;min-height:32rem;z-index:4;overflow:hidden;pointer-events:none;animation:einblenden .42s}
+.stadion img{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.stadion::after{content:"";position:absolute;inset:0;background:linear-gradient(oklch(.14 .004 60 / .5),transparent 8rem,transparent 72%,var(--bg) 100%)}
+@media(max-width:60rem){.stadion{min-height:27rem}.stadion img{object-position:48% 50%}}
 .kommt main,.kommt footer{animation:einblenden .45s backwards}.kommt header{animation:rand .45s backwards}
 @keyframes einblenden{from{opacity:0}}@keyframes rand{from{border-color:transparent}}
-@media(prefers-reduced-motion:reduce){main,footer,header{transition:none}.kommt main,.kommt footer,.kommt header{animation:none}}
+@media(prefers-reduced-motion:reduce){main,footer,header{transition:none}.stadion{animation:none}.kommt main,.kommt footer,.kommt header{animation:none}}
 /* Mittlere Fenster: Die sechs Einträge rücken zusammen, damit sie nicht in DE/EN laufen */
 @media(min-width:821px) and (max-width:1120px){.bar{grid-template-columns:auto minmax(0,1fr) auto;gap:12px}#tabs{justify-self:center;max-width:100%}#tabs a,.pill .in span{padding-inline:9px}}
 @media(max-width:820px){.bar{grid-template-columns:auto minmax(0,1fr) auto}.hr .loc{display:none}.lang a{padding:0 6px;min-height:40px}}
@@ -1172,6 +1177,8 @@ main,footer{transition:opacity .42s}header{transition:border-color .42s}
   const movePill=()=>{const a=document.querySelector('#tabs a[aria-current=page]');if(!a)return;pill.style.width=a.offsetWidth+'px';pill.style.transform=`translateX(${a.offsetLeft}px)`;pill.firstElementChild.style.transform=`translateX(${-a.offsetLeft}px)`};
   // Beim Laden steht das Beige sofort richtig, erst danach gleitet es
   pill.style.transition='none';setTimeout(()=>{pill.style.transition=''},400);
+  const stadion=new Image();stadion.alt='';
+  addEventListener('load',()=>{stadion.src='epl/film/wembley.jpg';stadion.decode().catch(()=>{})});
   // EPL Forecast ist eine eigene Seite: Das Beige gleitet wie bei den anderen Einträgen hinüber, dann wechselt die Seite
   for(const a of document.querySelectorAll('a[href="epl/en.html"]'))a.addEventListener('click',ev=>{
     if(reduce||ev.button||ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey)return;
@@ -1179,9 +1186,11 @@ main,footer{transition:opacity .42s}header{transition:border-color .42s}
     const n=document.getElementById('tabs'),t=n.querySelector('a[href="epl/en.html"]');
     for(const b of n.querySelectorAll('a'))b===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');
     pill.style.transition='';movePill();n.scrollTo({left:t.offsetLeft-(n.clientWidth-t.offsetWidth)/2,behavior:'smooth'});
-    document.documentElement.classList.remove('kommt');document.documentElement.classList.add('geht');setTimeout(()=>{location.href=a.href},440);
+    document.documentElement.classList.remove('kommt');document.documentElement.classList.add('geht');
+    if(stadion.complete&&stadion.naturalWidth){const d=document.createElement('div');d.className='stadion';d.append(stadion);document.body.append(d);try{sessionStorage.setItem('stadion','1')}catch(e){}}
+    setTimeout(()=>{location.href=a.href},440);
   });
-  addEventListener('pageshow',ev=>{if(ev.persisted){document.documentElement.classList.remove('geht');pill.style.transition='none';show();pill.getBoundingClientRect();pill.style.transition=''}});
+  addEventListener('pageshow',ev=>{if(ev.persisted){document.querySelector('.stadion')?.remove();document.documentElement.classList.remove('geht');pill.style.transition='none';show();pill.getBoundingClientRect();pill.style.transition=''}});
   const roN=new ResizeObserver(movePill);roN.observe(document.getElementById('tabs'));
   document.fonts&&document.fonts.ready.then(movePill);
   const show=()=>{
