@@ -55,8 +55,10 @@ const KNOPF = (was, name, zeichen) => `<button type="button" class="zug" ${was} 
 const PFEILE = (was) => `${KNOPF(`data-${was}="-1"`, sag("Vorheriges Spiel", "Previous match"), ZEICHEN("strich", '<path d="M15.5 3.5 7 12l8.500 8.500"/>'))}<p></p>${KNOPF(`data-${was}="1"`, sag("Nächstes Spiel", "Next match"), ZEICHEN("strich", '<path d="M8.500 3.500 17 12l-8.500 8.500"/>'))}`;
 // Die Knöpfe des Startbilds stehen in der HTML-Datei, damit sie vor allem anderen erscheinen
 const START = document.querySelector(".s-start").innerHTML;
+// Die Knöpfe werden mit den Daten neu gesetzt. Sie blenden dort weiter ein, wo sie gerade stehen, statt von vorn zu beginnen.
+const knopfZeit = () => Math.round(document.querySelector(".s-start .btn")?.getAnimations().find((a) => a.animationName)?.currentTime ?? 9999);
 const buehne = (titel, filter, knopf) => `<div class="flug-bild"><canvas class="flug-film" aria-hidden="true"></canvas>
-  <div class="station s-start an">${START.replace(/(data-hinab="">)[^<]*/, `$1${knopf}`)}</div>
+  <div class="station s-start an" style="--schon: ${knopfZeit()}ms">${START.replace(/(data-hinab="">)[^<]*/, `$1${knopf}`)}</div>
   <div class="station s-rasen" inert><div class="tafel-leiste">${PFEILE("schritt")}<button type="button" class="zug pause" aria-label="${sag("Automatischen Wechsel anhalten", "Pause rotation")}">${ZEICHEN("halt", '<rect x="6" y="4.5" width="4" height="15" rx="1.6"/><rect x="14" y="4.5" width="4" height="15" rx="1.6"/>')}${ZEICHEN("weiter", '<path d="M8 5.600v12.800a1 1 0 0 0 1.500.860l10.600-6.400a1 1 0 0 0 0-1.720L9.500 4.740A1 1 0 0 0 8 5.600Z"/>')}</button><button type="button" class="btn" data-kabine>${sag("Alle Spiele", "All matches")}</button></div></div>
   <div class="station s-kabine" inert><div class="fhead" id="tipps"><h1>${titel}</h1>${filter}</div><div class="plaetze"></div><span class="hinunter" aria-hidden="true">${ZEICHEN("strich", '<path d="m4.500 8.500 7.500 7.500 7.500-7.500"/>')}</span></div>
   <div class="station s-gross" role="dialog" aria-label="${sag("Spiel gross", "Match close-up")}" inert><div class="tafel-leiste">${PFEILE("nachbar")}${KNOPF("data-zu", sag("Schliessen", "Close"), ZEICHEN("strich", '<path d="m5.500 5.500 13 13m0-13-13 13"/>'))}</div></div>
