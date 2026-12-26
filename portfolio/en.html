@@ -1179,6 +1179,14 @@ main,footer{transition:opacity .42s}header{transition:border-color .42s,backgrou
   pill.style.transition='none';setTimeout(()=>{pill.style.transition=''},400);
   const stadion=new Image();stadion.alt='';
   addEventListener('load',()=>{stadion.src='epl/film/wembley.jpg';stadion.decode().catch(()=>{})});
+  // Chrome und Edge bauen die EPL-Seite schon im Hintergrund auf, dann ist sie beim Klick sofort da. Andere Browser laden nur die Dateien vor.
+  const vorbereiten=()=>{
+    if(!HTMLScriptElement.supports?.('speculationrules'))return;
+    document.getElementById('vorbereitet')?.remove();
+    setTimeout(()=>{const s=document.createElement('script');s.type='speculationrules';s.id='vorbereitet';s.textContent='{"prerender":[{"urls":["epl/en.html"],"eagerness":"immediate"}]}';document.head.append(s)},100)};
+  addEventListener('load',()=>setTimeout(vorbereiten,1200));
+  setInterval(()=>{if(!document.hidden)vorbereiten()},20*60*1000); // damit die Tipps aktuell bleiben
+  addEventListener('pageshow',ev=>{if(ev.persisted)setTimeout(vorbereiten,1200)});
   // EPL Forecast ist eine eigene Seite: Das Beige gleitet wie bei den anderen Einträgen hinüber, dann wechselt die Seite
   for(const a of document.querySelectorAll('a[href="epl/en.html"]'))a.addEventListener('click',ev=>{
     if(reduce||ev.button||ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey)return;

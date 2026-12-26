@@ -12,6 +12,12 @@
 <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=6">
 <link rel="prefetch" href="../en.html">
 <link rel="preload" href="film/wembley.jpg" as="image" fetchpriority="high">
+<link rel="modulepreload" href="led.js">
+<link rel="modulepreload" href="elo.js">
+<link rel="modulepreload" href="sprache.js">
+<link rel="modulepreload" href="szene.js">
+<link rel="modulepreload" href="wappen.js">
+<link rel="modulepreload" href="lib/three.module.min.js">
 <link rel="preload" href="schrift/sofia-sans-condensed.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="schrift/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="schrift/plex-mono.woff2" as="font" type="font/woff2" crossorigin>
@@ -27,7 +33,9 @@
 // Geht es nicht oben los (Wechsel der Sprache, #bilanz), bleibt das Startbild verdeckt, bis die Stelle erreicht ist
 try { if (sessionStorage.getItem("hoehe") > 60 || /^#(rangliste|bilanz)$/.test(location.hash)) document.documentElement.classList.add("springt"); } catch (e) {}
 // Vom Portfolio her steht das Stadion schon da, dann blendet es hier nicht nochmals ein
-try { if (sessionStorage.getItem("stadion")) document.documentElement.classList.add("steht"); sessionStorage.removeItem("stadion"); } catch (e) {}
+try { if (document.prerendering || sessionStorage.getItem("stadion")) document.documentElement.classList.add("steht"); sessionStorage.removeItem("stadion"); } catch (e) {}
+// Chrome und Edge bereiten diese Seite schon im Portfolio vor. Bis sie zu sehen ist, warten alle Bewegungen.
+if (document.prerendering) { document.documentElement.classList.add("wartet"); document.addEventListener("prerenderingchange", function () { document.documentElement.classList.remove("wartet"); try { sessionStorage.removeItem("stadion"); } catch (e) {} }, { once: true }); }
 </script>
 <link rel="stylesheet" href="stil.css">
 <noscript><style>.laedt footer { display: block; } .laedt main { min-height: 0; padding-top: 100px; }</style></noscript>

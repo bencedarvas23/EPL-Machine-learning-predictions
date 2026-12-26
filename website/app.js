@@ -56,7 +56,10 @@ const PFEILE = (was) => `${KNOPF(`data-${was}="-1"`, sag("Vorheriges Spiel", "Pr
 // Die Knöpfe des Startbilds stehen in der HTML-Datei, damit sie vor allem anderen erscheinen
 const START = document.querySelector(".s-start").innerHTML;
 // Die Knöpfe werden mit den Daten neu gesetzt. Sie blenden dort weiter ein, wo sie gerade stehen, statt von vorn zu beginnen.
-const knopfZeit = () => Math.round(document.querySelector(".s-start .btn")?.getAnimations().find((a) => a.animationName)?.currentTime ?? 9999);
+const knopfZeit = () => {
+  const knopf = document.querySelector(".s-start .btn"), lauf = knopf?.getAnimations().find((a) => a.animationName);
+  return lauf ? Math.round(lauf.currentTime ?? 0) + (parseFloat(getComputedStyle(knopf).getPropertyValue("--schon")) || 0) : 9999;
+};
 const buehne = (titel, filter, knopf) => `<div class="flug-bild"><canvas class="flug-film" aria-hidden="true"></canvas>
   <div class="station s-start an" style="--schon: ${knopfZeit()}ms">${START.replace(/(data-hinab="">)[^<]*/, `$1${knopf}`)}</div>
   <div class="station s-rasen" inert><div class="tafel-leiste">${PFEILE("schritt")}<button type="button" class="zug pause" aria-label="${sag("Automatischen Wechsel anhalten", "Pause rotation")}">${ZEICHEN("halt", '<rect x="6" y="4.5" width="4" height="15" rx="1.6"/><rect x="14" y="4.5" width="4" height="15" rx="1.6"/>')}${ZEICHEN("weiter", '<path d="M8 5.600v12.800a1 1 0 0 0 1.500.860l10.600-6.400a1 1 0 0 0 0-1.720L9.500 4.740A1 1 0 0 0 8 5.600Z"/>')}</button><button type="button" class="btn" data-kabine>${sag("Alle Spiele", "All matches")}</button></div></div>
@@ -229,7 +232,7 @@ async function belebeFlug(ziel, spiele) {
   }
   stationen(); const vonOben = hoehe === null && !bereich() && scrollY <= 4;
   try {
-    const antwort = await fetch("flug/kamera.json"); if (!antwort.ok) throw new Error(antwort.status);
+    await zuSehen; const antwort = await fetch("flug/kamera.json"); if (!antwort.ok) throw new Error(antwort.status);
     const werte = await antwort.json(); if (werte.nurQuer && innerWidth / innerHeight < 0.85) throw new Error("Hochformat fehlt noch");
     const { flug } = await import("./flug.js");
     film = await flug({ leinwand: ziel.querySelector(".flug-film"), kamerawerte: werte, beimStart: () => plane(6000), freigabe: !vonOben ? null : Promise.race([loeweDa, regung]) });
@@ -292,6 +295,8 @@ let verdeckt = false, vorbei = 0; // der Drohnenfilm liegt hinter dem Flug
 let raum = null; // die 3D-Szene, sobald sie geladen ist
 let loeweSteht; const loeweDa = new Promise((r) => { loeweSteht = r; }), regung = new Promise((r) => { for (const art of ["wheel", "touchstart", "keydown", "pointerdown"]) addEventListener(art, r, { once: true, passive: true }); });
 const RUHIG = matchMedia("(prefers-reduced-motion: reduce)");
+// Chrome und Edge bereiten die Seite schon im Portfolio vor (portfolio/index.html). Film, Löwe und Flug warten, bis sie wirklich zu sehen ist.
+const zuSehen = document.prerendering ? new Promise((r) => document.addEventListener("prerenderingchange", r, { once: true })) : Promise.resolve();
 
 // --- Kommende Spiele ---------------------------------------------------------------------
 
@@ -426,10 +431,10 @@ async function ladeJson(adresse, wartezeit = 6000) {
   return antwort.json();
 }
 async function holeDaten() {
-  const daten = await ladeJson("daten.json", 30000);
+  const spielplan = ladeJson("spieltage.json").catch(() => null), daten = await ladeJson("daten.json", 30000);
   // Nummer des Spieltags nach dem offiziellen Spielplan der Saison
   if (daten.runde) {
-    const plan = await ladeJson("spieltage.json").catch(() => null);
+    const plan = await spielplan;
     if (plan?.saison === daten.saison) daten.runde.spiele.forEach((s) => { s.spieltag ??= plan.spiele[`${s.heim}|${s.gast}`]; });
   }
   return daten;
@@ -473,6 +478,8 @@ function gehe(fokus) {
   if (bereich() || hoehe !== null) springe(); else if (fokus) scrollTo({ top: 0, behavior: "instant" });
 }
 
+// Der Löwe lädt neben den Daten her
+const szeneDa = import("./szene.js").then(({ szene }) => szene($("raum"), $("loewe"))); szeneDa.catch(() => {});
 try {
   const daten = await holeDaten();
   [zeigeSpiele, zeigeRangliste, zeigeBilanz].forEach((f) => f(daten));
@@ -494,17 +501,17 @@ for (const art of ["wheel", "touchstart", "keydown", "pointerdown"]) addEventLis
 let imBild = true;
 function spieleFilm() { const film = $("film"); if (imBild && !verdeckt && !RUHIG.matches) film.play().catch(() => {}); else film.pause(); }
 new IntersectionObserver(([e]) => { imBild = e.isIntersecting; spieleFilm(); }).observe($("film"));
-RUHIG.addEventListener("change", spieleFilm);
+RUHIG.addEventListener("change", spieleFilm); zuSehen.then(spieleFilm);
 
 // Die 3D-Szene kommt zuletzt. Ohne WebGL bleibt die Seite vollständig nutzbar.
 try {
-  const { szene } = await import("./szene.js");
-  raum = await szene($("raum"), $("loewe"));
+  raum = await szeneDa;
   raum.modus(document.body.classList.contains("mit-held") ? "buehne" : "rand");
   raum.flieg(vorbei); // Beginnt die Seite weiter unten, ist der Löwe schon vorbei und wird nicht gezeichnet
   document.body.classList.add("bereit");
-  // Zuerst blendet das Stadion ein, dann erscheint der Löwe
-  setTimeout(() => { raum.auftritt(); setTimeout(loeweSteht, RUHIG.matches ? 0 : 1350); }, Math.max(0, 450 - performance.now()));
+  // Zuerst das Stadion, dann die Knöpfe, dann der Löwe. Vom Portfolio her steht das Stadion schon da, dann geht es gleich los.
+  await zuSehen; const nach = wurzel.classList.contains("steht") ? 250 : 450, offen = performance.now() - (performance.getEntriesByType("navigation")[0]?.activationStart ?? 0);
+  setTimeout(() => { raum.auftritt(); setTimeout(loeweSteht, RUHIG.matches ? 0 : 1350); }, Math.max(0, nach - offen, nach - knopfZeit()));
   addEventListener("pageshow", (e) => { if (e.persisted) raum.auftritt(); });
 } catch (fehler) {
   loeweSteht();
