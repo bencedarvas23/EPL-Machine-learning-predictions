@@ -158,6 +158,30 @@ def test_widerspruch_zwischen_den_dateien(roh):
         quelle.bereite_auf(pd.concat([roh, anders]), KEINE)
 
 
+def test_zwischenstaende_laufender_spiele_stoeren_nicht(roh):
+    laufend = roh.copy()
+    laufend.loc[12, ["home_score", "away_score"]] = [1.0, 0.0]          # nur eine Datei kennt den Zwischenstand
+    spiele = quelle.bereite_auf(pd.concat([roh, laufend]), KEINE)
+    assert len(spiele) == 380 and spiele.loc[~spiele["beendet"], ["tore_heim", "tore_gast"]].isna().all(axis=None)
+
+
+def test_kurzer_ausfall_der_quelle(monkeypatch):
+    fehler = quelle.urllib.error.HTTPError("https://example.org", 503, "Backend.max_conn reached", None, None)
+    antworten, pausen = [fehler] * 5 + [quelle.io.BytesIO(b"daten")], []
+
+    def oeffne(adresse, timeout):
+        antwort = antworten.pop(0)
+        if isinstance(antwort, Exception):
+            raise antwort
+        return antwort
+    monkeypatch.setattr(quelle.urllib.request, "urlopen", oeffne)
+    monkeypatch.setattr(quelle.time, "sleep", pausen.append)
+    assert quelle._lade("https://example.org") == b"daten" and sum(pausen) == 62
+    antworten[:] = [fehler] * 6
+    with pytest.raises(quelle.DatenFehler, match="nicht erreichbar"):
+        quelle._lade("https://example.org")
+
+
 def test_beendet_vor_anpfiff(roh):
     with pytest.raises(quelle.DatenFehler, match="noch nicht begonnen"):
         quelle.pruefe_zeit(quelle.bereite_auf(roh, KEINE), london("2026-08-22 12:00"))

@@ -423,16 +423,8 @@ async function ladeJson(adresse, wartezeit = 6000) {
   if (!antwort.ok) throw new Error(antwort.status);
   return antwort.json();
 }
-// Die Warnungen aus den Daten sind deutsch
-function warnungstext(text) {
-  if (!EN) return text;
-  const fehlt = /^Es fehlen noch Ergebnisse: (.+)\. Die Tipps/.exec(text);
-  if (fehlt) return `Some results are still missing: ${fehlt[1].replaceAll(" gegen ", " v ")}. The predictions will appear once they’re in.`;
-  return text.startsWith("Die Spieldaten konnten nicht erneuert") ? "The match data couldn’t be updated. New predictions will appear once the check passes again." : `Notice (in German): ${text}`;
-}
 async function holeDaten() {
   const daten = await ladeJson("daten.json", 30000);
-  if (daten.warnung) daten.warnung = warnungstext(daten.warnung);
   // Nummer des Spieltags nach dem offiziellen Spielplan der Saison
   if (daten.runde) {
     const plan = await ladeJson("spieltage.json").catch(() => null);
@@ -482,8 +474,7 @@ function gehe(fokus) {
 try {
   const daten = await holeDaten();
   [zeigeSpiele, zeigeRangliste, zeigeBilanz].forEach((f) => f(daten));
-  $("warnung").textContent = daten.warnung ?? "";
-  $("warnung").hidden = !daten.warnung;
+  // daten.warnung ist für den Betrieb gedacht (Protokoll auf GitHub) und erscheint nicht auf der Seite.
 } catch (fehler) {
   console.error(fehler);
   $("warnung").textContent = sag("Die Daten konnten nicht geladen werden. Bitte die Seite neu laden.", "The data couldn’t be loaded. Please reload the page.");

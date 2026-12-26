@@ -22,7 +22,8 @@ def _verlange(bedingung, meldung):
         raise DatenFehler(f"Datenprüfung fehlgeschlagen: {meldung}")
 
 
-def _lade(adresse, versuche=4):
+def _lade(adresse, versuche=6):
+    """Lädt eine Datei. Kurze Ausfälle der Quelle überbrückt das Programm bis zu einer Minute."""
     for versuch in range(versuche):
         try:
             with urllib.request.urlopen(adresse, timeout=30) as antwort:
@@ -30,7 +31,7 @@ def _lade(adresse, versuche=4):
         except (urllib.error.URLError, TimeoutError) as fehler:
             if versuch == versuche - 1:
                 raise DatenFehler(f"Die Datenquelle ist nicht erreichbar: {adresse} ({fehler})")
-            time.sleep(2 ** versuch)
+            time.sleep(2 ** (versuch + 1))
 
 
 def hole():
@@ -48,14 +49,18 @@ def bereite_auf(roh, korrekturen=None):
     Spielplan und Ergebnisdateien enthalten dieselben Spiele. Sagen sie nicht
     dasselbe, bricht das Programm ab.
     """
-    roh = roh[SPALTEN].drop_duplicates()
+    roh = roh[SPALTEN].copy()
+    wahrheit = roh["finished"].astype(str).str.lower()
+    _verlange(wahrheit.isin(["true", "false"]).all(), "Unklar, ob ein Spiel beendet ist.")
+    # Zwischenstände laufender Spiele interessieren nicht und können je nach Datei verschieden sein.
+    roh["finished"] = wahrheit == "true"
+    roh.loc[~roh["finished"], ["home_score", "away_score"]] = float("nan")
+    roh = roh.drop_duplicates()
     doppelt = roh.loc[roh["match_id"].duplicated(), "match_id"].unique()
     _verlange(len(doppelt) == 0, f"Widersprüchliche Angaben zu {', '.join(map(str, doppelt))}.")
     for spalte in ("home_team", "away_team"):
         unbekannt = set(roh[spalte]) - set(regeln.VEREINE)
         _verlange(not unbekannt, f"Unbekannte Vereinsnummer {sorted(unbekannt, key=str)}.")
-    wahrheit = roh["finished"].astype(str).str.lower()
-    _verlange(wahrheit.isin(["true", "false"]).all(), "Unklar, ob ein Spiel beendet ist.")
 
     spiele = pd.DataFrame({
         "spiel": roh["match_id"],
@@ -63,9 +68,7 @@ def bereite_auf(roh, korrekturen=None):
         "heim": roh["home_team"].map(regeln.VEREINE),
         "gast": roh["away_team"].map(regeln.VEREINE),
         "tore_heim": roh["home_score"], "tore_gast": roh["away_score"],
-        "beendet": wahrheit == "true"})
-    # Zwischenstände laufender Spiele interessieren nicht.
-    spiele.loc[~spiele["beendet"], ["tore_heim", "tore_gast"]] = float("nan")
+        "beendet": roh["finished"]})
     korrigiere(spiele, pd.read_csv(regeln.KORREKTUREN) if korrekturen is None else korrekturen)
     pruefe(spiele)
     return spiele.sort_values(["anpfiff", "heim"], kind="stable").reset_index(drop=True)
