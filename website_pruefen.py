@@ -45,7 +45,7 @@ def pruefe(basis):
             fehler.append(f"{adresse}: Status {status} oder falsche Seite")
     if (status := hole(basis + "/gibt-es-nicht")[0]) != 404:
         fehler.append(f"Unbekannte Adresse: Status {status} statt 404")
-    film = "epl/film/wembley.mp4"
+    film = "epl/film/stadion.mp4"
     status, kopf, inhalt = hole(f"{basis}/{film}", Range="bytes=1000-1999")
     if status != 206 or inhalt != (DIST / film).read_bytes()[1000:2000] or not kopf.get("Content-Range"):
         fehler.append(f"Film: Ausschnitte funktionieren nicht (Status {status}), Safari spielt ihn dann nicht ab")

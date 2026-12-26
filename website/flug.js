@@ -61,11 +61,12 @@ function bildfolge(anzahl, wichtig, melde, tiefen) {
 
 // Lichtstimmung über den vorgerechneten Bildern: nachgeschärft, Lampen mit Lichthof, im Stadion Abend statt Mittag,
 // in der Kabine helles Licht. Das weisse Flutlicht vom Dach erhellt Ränge und Rasen, die grosse Tafel gibt einen Hauch der Vereinsfarben dazu.
-const LICHT = `uniform sampler2D bild; uniform vec4 lage,ort; uniform vec2 punkt; uniform vec3 links,rechts; uniform float hell,abend,kabine,schein,flut,seite; varying vec2 v;
+const LICHT = `uniform sampler2D bild; uniform vec4 lage,ort; uniform vec2 punkt; uniform vec3 links,rechts; uniform float hell,abend,kabine,schein,flut,seite,anfang; varying vec2 v;
   float grau(vec3 c){ return dot(c,vec3(.3,.59,.11)); }
   void main(){ vec2 q=lage.xy+v*lage.zw; vec3 c=textureLod(bild,q,0.).rgb;
     vec3 um=(textureLod(bild,q+vec2(punkt.x,0.),0.).rgb+textureLod(bild,q-vec2(punkt.x,0.),0.).rgb+textureLod(bild,q+vec2(0.,punkt.y),0.).rgb+textureLod(bild,q-vec2(0.,punkt.y),0.).rgb)*.25;
     c=max(vec3(0.),c+(c-um)*.7);
+    c=max(vec3(0.),c-anfang*vec3(.08,.04,.068)*mix(1.15,.4,smoothstep(0.,.8,v.y))*(1.-grau(c))); // weniger Dunst, wie im Film davor
     vec3 weit=textureLod(bild,q,3.).rgb*.5+textureLod(bild,q,4.6).rgb*.5; vec3 hof=weit*smoothstep(.55,1.,grau(weit));
     vec2 m=(v-.5)*vec2(min(seite,1.6)/1.6,1.); float rand=dot(m,m);
     float rot=smoothstep(.12,.4,c.r-max(c.g,c.b)*1.35), gruen=smoothstep(.02,.14,c.g-max(c.r,c.b)), blau=smoothstep(.05,.2,c.b-max(c.r*.95,c.g)), warm=smoothstep(.03,.12,c.r-c.b)*smoothstep(.42,.6,c.g)*(1.-rot)*(1.-gruen)*smoothstep(ort.y+ort.w*.62,ort.y+ort.w*.46,v.y);
@@ -94,7 +95,7 @@ export async function flug({ leinwand, kamerawerte, beimStart, freigabe }) {
   // Das Filmbild füllt die Fläche wie object-fit: cover
   const textur = new THREE.Texture(); textur.magFilter = THREE.LinearFilter; textur.minFilter = THREE.LinearMipmapLinearFilter; textur.generateMipmaps = true; textur.flipY = false;
   const u = { bild: { value: textur }, lage: { value: new THREE.Vector4(0, 0, 1, 1) }, hell: { value: 1 }, punkt: { value: new THREE.Vector2(1 / 1280, 1 / 720) }, abend: { value: 0 }, kabine: { value: 0 }, seite: { value: 1 },
-    ort: { value: new THREE.Vector4(0.5, 0.5, 0.1, 0.1) }, links: { value: new THREE.Color() }, rechts: { value: new THREE.Color() }, schein: { value: 0 }, flut: { value: 0 } };
+    ort: { value: new THREE.Vector4(0.5, 0.5, 0.1, 0.1) }, links: { value: new THREE.Color() }, rechts: { value: new THREE.Color() }, schein: { value: 0 }, flut: { value: 0 }, anfang: { value: 0 } };
   const grund = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ uniforms: u, depthTest: false, depthWrite: false,
     vertexShader: "varying vec2 v; void main(){ v=vec2(uv.x,1.-uv.y); gl_Position=vec4(position.xy,1.,1.); }", fragmentShader: LICHT }));
   grund.frustumCulled = false; grund.renderOrder = -10; raum.add(grund);
@@ -220,6 +221,9 @@ export async function flug({ leinwand, kamerawerte, beimStart, freigabe }) {
       tafeln.forEach((o) => { if (o !== t) o.netz.visible = false; }); u.hell.value = 1;
       zeigeHintergrund(lage, x, y, z, e, t); return true;
     }
+    // Der Film davor schaut etwas tiefer: Am Anfang rückt das Bild so heran, dass das Stadion beim Überblenden stehen bleibt
+    u.anfang.value = 1 - stufe(5, 26, k);
+    if (format === "quer") { const z = 1 - 1 / (1 + 0.03 * u.anfang.value); lage[0] += (z * lage[2]) / 2; lage[1] += z * lage[3]; lage[2] *= 1 - z; lage[3] *= 1 - z; }
     u.lage.value.set(...lage); u.hell.value = 1; renderer.clear(); renderer.render(raum, kamera);
     return true;
   }

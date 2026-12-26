@@ -6,7 +6,7 @@
 <link rel="prefetch" href="epl/en.html">
 <link rel="prefetch" href="epl/stil.css">
 <link rel="prefetch" href="epl/app.js">
-<link rel="prefetch" href="epl/film/wembley.jpg">
+<link rel="prefetch" href="epl/film/stadion.jpg">
 <link rel="prefetch" href="epl/szene.js">
 <link rel="prefetch" href="epl/wappen.js">
 <link rel="prefetch" href="epl/flug.js">
@@ -1178,7 +1178,7 @@ main,footer{transition:opacity .42s}header{transition:border-color .42s,backgrou
   // Beim Laden steht das Beige sofort richtig, erst danach gleitet es
   pill.style.transition='none';setTimeout(()=>{pill.style.transition=''},400);
   const stadion=new Image();stadion.alt='';
-  addEventListener('load',()=>{stadion.src='epl/film/wembley.jpg';stadion.decode().catch(()=>{})});
+  addEventListener('load',()=>{stadion.src='epl/film/stadion.jpg';stadion.decode().catch(()=>{})});
   // Chrome und Edge bauen die EPL-Seite schon im Hintergrund auf, dann ist sie beim Klick sofort da. Andere Browser laden nur die Dateien vor.
   const vorbereiten=()=>{
     if(!HTMLScriptElement.supports?.('speculationrules'))return;
