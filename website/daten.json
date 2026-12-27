@@ -1,5 +1,5 @@
 {
- "warnung": null,
+ "warnung": "Die Spieldaten konnten nicht erneuert werden. Neue Tipps erscheinen erst, wenn die Prüfung wieder gelingt.",
  "letztes_spiel": "2026-12-26T20:00:00Z",
  "saison": "2026/27",
  "modell": {
@@ -2039,5 +2039,5 @@
   ],
   "ohne_tipp": []
  },
- "erstellt": "2026-12-27T10:35:46Z"
+ "erstellt": "2026-12-27T13:35:39Z"
 }
