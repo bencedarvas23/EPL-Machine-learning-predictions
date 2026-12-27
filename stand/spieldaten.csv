@@ -164,8 +164,8 @@ spiel,anpfiff,heim,gast,tore_heim,tore_gast,beendet
 26-27-prem-fulham-vs-brighton-hove-albion,2026-12-26T15:00:00Z,Fulham,Brighton,0,4,True
 26-27-prem-ipswich-town-vs-brentford,2026-12-26T15:00:00Z,Ipswich,Brentford,0,0,True
 26-27-prem-tottenham-hotspur-vs-afc-bournemouth,2026-12-26T15:00:00Z,Tottenham,Bournemouth,1,0,True
-26-27-prem-hull-city-vs-liverpool,2026-12-26T17:30:00Z,Hull,Liverpool,,,False
-26-27-prem-newcastle-united-vs-manchester-city,2026-12-26T20:00:00Z,Newcastle,Man City,,,False
+26-27-prem-hull-city-vs-liverpool,2026-12-26T17:30:00Z,Hull,Liverpool,1,1,True
+26-27-prem-newcastle-united-vs-manchester-city,2026-12-26T20:00:00Z,Newcastle,Man City,1,2,True
 26-27-prem-coventry-city-vs-chelsea,2026-12-27T14:00:00Z,Coventry,Chelsea,,,False
 26-27-prem-manchester-united-vs-nottingham-forest,2026-12-27T16:30:00Z,Man United,Nott'm Forest,,,False
 26-27-prem-crystal-palace-vs-arsenal,2026-12-27T19:00:00Z,Crystal Palace,Arsenal,,,False
