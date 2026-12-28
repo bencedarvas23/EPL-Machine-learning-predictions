@@ -1,6 +1,6 @@
 {
  "warnung": null,
- "letztes_spiel": "2026-12-26T20:00:00Z",
+ "letztes_spiel": "2026-12-27T19:00:00Z",
  "saison": "2026/27",
  "modell": {
   "version": "elo-2026-27-v1",
@@ -25,210 +25,136 @@
   ]
  },
  "runde": {
-  "art": "live",
-  "stichtag": "2026-12-25",
-  "ab": "2026-12-25T09:00:00Z",
-  "frist": "2026-12-26T11:30:00Z",
+  "art": "vorschau",
+  "stichtag": "2026-12-29",
+  "ab": "2026-12-29T09:00:00Z",
+  "frist": "2026-12-29T18:30:00Z",
   "spiele": [
    {
-    "anpfiff": "2026-12-26T12:30:00Z",
-    "heim": "Aston Villa",
-    "gast": "Leeds",
-    "tore": [
-     2,
-     0
-    ],
-    "differenz": 122.7,
-    "p": [
-     0.613677,
-     0.234671,
-     0.151653
-    ]
-   },
-   {
-    "anpfiff": "2026-12-26T15:00:00Z",
-    "heim": "Everton",
-    "gast": "Sunderland",
-    "tore": [
-     0,
-     2
-    ],
-    "differenz": 68.2,
-    "p": [
-     0.545936,
-     0.253762,
-     0.200302
-    ]
-   },
-   {
-    "anpfiff": "2026-12-26T15:00:00Z",
-    "heim": "Fulham",
-    "gast": "Brighton",
-    "tore": [
-     0,
-     4
-    ],
-    "differenz": -90.4,
-    "p": [
-     0.335446,
-     0.275334,
-     0.38922
-    ]
-   },
-   {
-    "anpfiff": "2026-12-26T15:00:00Z",
-    "heim": "Ipswich",
-    "gast": "Brentford",
-    "tore": [
-     0,
-     0
-    ],
-    "differenz": -171.1,
-    "p": [
-     0.239249,
-     0.26222,
-     0.498531
-    ]
-   },
-   {
-    "anpfiff": "2026-12-26T15:00:00Z",
-    "heim": "Tottenham",
-    "gast": "Bournemouth",
-    "tore": [
-     1,
-     0
-    ],
-    "differenz": -78.4,
-    "p": [
-     0.350991,
-     0.275899,
-     0.37311
-    ]
-   },
-   {
-    "anpfiff": "2026-12-26T17:30:00Z",
+    "anpfiff": "2026-12-29T19:30:00Z",
     "heim": "Hull",
-    "gast": "Liverpool",
-    "tore": [
-     1,
-     1
-    ],
-    "differenz": -205.2,
+    "gast": "Leeds",
+    "tore": null,
+    "differenz": -31.0,
     "p": [
-     0.203815,
-     0.25239,
-     0.543795
+     0.41374,
+     0.274425,
+     0.311835
     ]
    },
    {
-    "anpfiff": "2026-12-26T20:00:00Z",
-    "heim": "Newcastle",
+    "anpfiff": "2026-12-29T19:30:00Z",
+    "heim": "Tottenham",
+    "gast": "Brighton",
+    "tore": null,
+    "differenz": -100.3,
+    "p": [
+     0.322901,
+     0.274589,
+     0.40251
+    ]
+   },
+   {
+    "anpfiff": "2026-12-29T20:15:00Z",
+    "heim": "Everton",
     "gast": "Man City",
-    "tore": [
-     1,
-     2
-    ],
-    "differenz": -163.7,
+    "tore": null,
+    "differenz": -230.6,
     "p": [
-     0.247386,
-     0.264049,
-     0.488565
+     0.179749,
+     0.243767,
+     0.576484
     ]
    },
    {
-    "anpfiff": "2026-12-27T14:00:00Z",
+    "anpfiff": "2026-12-30T19:30:00Z",
     "heim": "Coventry",
-    "gast": "Chelsea",
+    "gast": "Brentford",
     "tore": null,
-    "differenz": -157.7,
+    "differenz": -164.4,
     "p": [
-     0.254146,
-     0.265457,
-     0.480397
+     0.246676,
+     0.263896,
+     0.489429
     ]
    },
    {
-    "anpfiff": "2026-12-27T16:30:00Z",
-    "heim": "Man United",
-    "gast": "Nott'm Forest",
-    "tore": null,
-    "differenz": 41.8,
-    "p": [
-     0.511409,
-     0.261315,
-     0.227277
-    ]
-   },
-   {
-    "anpfiff": "2026-12-27T19:00:00Z",
+    "anpfiff": "2026-12-30T19:30:00Z",
     "heim": "Crystal Palace",
+    "gast": "Bournemouth",
+    "tore": null,
+    "differenz": -75.3,
+    "p": [
+     0.355031,
+     0.275983,
+     0.368987
+    ]
+   },
+   {
+    "anpfiff": "2026-12-30T19:30:00Z",
+    "heim": "Fulham",
     "gast": "Arsenal",
     "tore": null,
-    "differenz": -279.2,
+    "differenz": -266.1,
     "p": [
-     0.139266,
-     0.224862,
-     0.635872
+     0.149456,
+     0.230213,
+     0.620331
+    ]
+   },
+   {
+    "anpfiff": "2026-12-30T19:30:00Z",
+    "heim": "Man United",
+    "gast": "Sunderland",
+    "tore": null,
+    "differenz": 101.7,
+    "p": [
+     0.5882,
+     0.242512,
+     0.169288
+    ]
+   },
+   {
+    "anpfiff": "2026-12-30T19:30:00Z",
+    "heim": "Newcastle",
+    "gast": "Nott'm Forest",
+    "tore": null,
+    "differenz": 50.9,
+    "p": [
+     0.523399,
+     0.25886,
+     0.217741
+    ]
+   },
+   {
+    "anpfiff": "2026-12-30T20:15:00Z",
+    "heim": "Aston Villa",
+    "gast": "Liverpool",
+    "tore": null,
+    "differenz": -40.3,
+    "p": [
+     0.401316,
+     0.275174,
+     0.32351
+    ]
+   },
+   {
+    "anpfiff": "2026-12-30T20:15:00Z",
+    "heim": "Ipswich",
+    "gast": "Chelsea",
+    "tore": null,
+    "differenz": -173.5,
+    "p": [
+     0.236632,
+     0.261599,
+     0.501768
     ]
    }
   ],
-  "release": {
-   "adresse": "https://github.com/bencedarvas23/EPL-Machine-learning-predictions/releases/tag/tipps-001-2026-12-25",
-   "zeit": "2026-12-25T09:06:05Z"
-  },
-  "vermerk": "vollständig"
+  "release": null,
+  "vermerk": null
  },
  "spaeter": [
-  {
-   "anpfiff": "2026-12-29T19:30:00Z",
-   "heim": "Hull",
-   "gast": "Leeds"
-  },
-  {
-   "anpfiff": "2026-12-29T19:30:00Z",
-   "heim": "Tottenham",
-   "gast": "Brighton"
-  },
-  {
-   "anpfiff": "2026-12-29T20:15:00Z",
-   "heim": "Everton",
-   "gast": "Man City"
-  },
-  {
-   "anpfiff": "2026-12-30T19:30:00Z",
-   "heim": "Coventry",
-   "gast": "Brentford"
-  },
-  {
-   "anpfiff": "2026-12-30T19:30:00Z",
-   "heim": "Crystal Palace",
-   "gast": "Bournemouth"
-  },
-  {
-   "anpfiff": "2026-12-30T19:30:00Z",
-   "heim": "Fulham",
-   "gast": "Arsenal"
-  },
-  {
-   "anpfiff": "2026-12-30T19:30:00Z",
-   "heim": "Man United",
-   "gast": "Sunderland"
-  },
-  {
-   "anpfiff": "2026-12-30T19:30:00Z",
-   "heim": "Newcastle",
-   "gast": "Nott'm Forest"
-  },
-  {
-   "anpfiff": "2026-12-30T20:15:00Z",
-   "heim": "Aston Villa",
-   "gast": "Liverpool"
-  },
-  {
-   "anpfiff": "2026-12-30T20:15:00Z",
-   "heim": "Ipswich",
-   "gast": "Chelsea"
-  },
   {
    "anpfiff": "2027-01-01T20:00:00Z",
    "heim": "Leeds",
@@ -1249,14 +1175,14 @@
    "2026-12-06",
    "2026-12-14",
    "2026-12-21",
-   "2026-12-26"
+   "2026-12-27"
   ],
   "teams": [
    {
     "team": "Arsenal",
-    "rating": 1717.4909,
-    "aenderung": 14.8498,
-    "spiele": 16,
+    "rating": 1713.8487,
+    "aenderung": 11.2076,
+    "spiele": 17,
     "verlauf": [
      1702.6411,
      1703.7747,
@@ -1275,7 +1201,7 @@
      1712.6532,
      1715.1968,
      1717.4909,
-     1717.4909
+     1713.8487
     ]
    },
    {
@@ -1383,6 +1309,32 @@
     ]
    },
    {
+    "team": "Chelsea",
+    "rating": 1526.3448,
+    "aenderung": -5.038,
+    "spiele": 17,
+    "verlauf": [
+     1531.3828,
+     1539.855,
+     1545.0682,
+     1542.3283,
+     1537.6539,
+     1531.4674,
+     1536.6396,
+     1545.1572,
+     1533.5921,
+     1539.3027,
+     1530.6486,
+     1519.1961,
+     1512.3601,
+     1516.3169,
+     1524.2109,
+     1528.949,
+     1520.1839,
+     1526.3448
+    ]
+   },
+   {
     "team": "Brentford",
     "rating": 1520.7016,
     "aenderung": 19.52,
@@ -1406,32 +1358,6 @@
      1532.2375,
      1522.3193,
      1520.7016
-    ]
-   },
-   {
-    "team": "Chelsea",
-    "rating": 1520.1839,
-    "aenderung": -11.1989,
-    "spiele": 16,
-    "verlauf": [
-     1531.3828,
-     1539.855,
-     1545.0682,
-     1542.3283,
-     1537.6539,
-     1531.4674,
-     1536.6396,
-     1545.1572,
-     1533.5921,
-     1539.3027,
-     1530.6486,
-     1519.1961,
-     1512.3601,
-     1516.3169,
-     1524.2109,
-     1528.949,
-     1520.1839,
-     1520.1839
     ]
    },
    {
@@ -1461,6 +1387,32 @@
     ]
    },
    {
+    "team": "Man United",
+    "rating": 1515.2341,
+    "aenderung": -58.3129,
+    "spiele": 17,
+    "verlauf": [
+     1573.547,
+     1563.6337,
+     1566.0167,
+     1566.3241,
+     1559.7748,
+     1559.704,
+     1555.2962,
+     1554.3666,
+     1544.0716,
+     1538.3609,
+     1536.9054,
+     1533.0241,
+     1523.0742,
+     1517.322,
+     1520.2459,
+     1512.8379,
+     1510.5438,
+     1515.2341
+    ]
+   },
+   {
     "team": "Newcastle",
     "rating": 1514.9548,
     "aenderung": 2.1366,
@@ -1487,36 +1439,10 @@
     ]
    },
    {
-    "team": "Man United",
-    "rating": 1510.5438,
-    "aenderung": -63.0032,
-    "spiele": 16,
-    "verlauf": [
-     1573.547,
-     1563.6337,
-     1566.0167,
-     1566.3241,
-     1559.7748,
-     1559.704,
-     1555.2962,
-     1554.3666,
-     1544.0716,
-     1538.3609,
-     1536.9054,
-     1533.0241,
-     1523.0742,
-     1517.322,
-     1520.2459,
-     1512.8379,
-     1510.5438,
-     1510.5438
-    ]
-   },
-   {
     "team": "Nott'm Forest",
-    "rating": 1468.7256,
-    "aenderung": -3.0744,
-    "spiele": 16,
+    "rating": 1464.0353,
+    "aenderung": -7.7647,
+    "spiele": 17,
     "verlauf": [
      1471.8,
      1460.8978,
@@ -1535,7 +1461,7 @@
      1462.135,
      1462.9468,
      1468.7256,
-     1468.7256
+     1464.0353
     ]
    },
    {
@@ -1644,9 +1570,9 @@
    },
    {
     "team": "Crystal Palace",
-    "rating": 1438.2411,
-    "aenderung": -39.5961,
-    "spiele": 16,
+    "rating": 1441.8832,
+    "aenderung": -35.954,
+    "spiele": 17,
     "verlauf": [
      1477.8372,
      1472.3197,
@@ -1665,7 +1591,7 @@
      1429.5052,
      1436.9133,
      1438.2411,
-     1438.2411
+     1441.8832
     ]
    },
    {
@@ -1722,9 +1648,9 @@
    },
    {
     "team": "Coventry",
-    "rating": 1362.4787,
-    "aenderung": -0.1552,
-    "spiele": 16,
+    "rating": 1356.3178,
+    "aenderung": -6.3161,
+    "spiele": 17,
     "verlauf": [
      1362.6339,
      1361.5003,
@@ -1743,7 +1669,7 @@
      1363.011,
      1357.6397,
      1362.4787,
-     1362.4787
+     1356.3178
     ]
    },
    {
@@ -1777,37 +1703,44 @@
  "bilanz": {
   "vorlaeufig": true,
   "gesamt": {
-   "spiele": 7,
+   "spiele": 10,
    "tabelle": [
     {
      "name": "Elo-Modell",
-     "log_loss": 1.07406500456463,
-     "brier": 0.6522793869843316,
-     "treffer": 0.42857142857142855
+     "log_loss": 1.041445389954289,
+     "brier": 0.6354230333350848,
+     "treffer": 0.5
     },
     {
      "name": "Liga-Häufigkeiten",
-     "log_loss": 1.1439518986504436,
-     "brier": 0.700682827067669,
-     "treffer": 0.2857142857142857
+     "log_loss": 1.140457196324172,
+     "brier": 0.697573052631579,
+     "treffer": 0.3
     },
     {
      "name": "Gleichverteilung",
-     "log_loss": 1.0986122886681098,
-     "brier": 0.6666666666666669,
-     "treffer": 0.3333333333333333
+     "log_loss": 1.0986122886681096,
+     "brier": 0.6666666666666667,
+     "treffer": 0.33333333333333337
     }
    ],
-   "differenz": -0.06988689408581342,
+   "differenz": -0.09901180636988276,
    "intervall": null
   },
   "ohne_unvollstaendige": null,
   "kalibrierung": [
    {
     "ausgang": "Heimsieg",
+    "gruppe": "10 bis 20 %",
+    "spiele": 1,
+    "prognose": 0.13926607486585346,
+    "beobachtet": 0.0
+   },
+   {
+    "ausgang": "Heimsieg",
     "gruppe": "20 bis 30 %",
-    "spiele": 3,
-    "prognose": 0.2301500455032995,
+    "spiele": 4,
+    "prognose": 0.2361489709141919,
     "beobachtet": 0.0
    },
    {
@@ -1820,9 +1753,9 @@
    {
     "ausgang": "Heimsieg",
     "gruppe": "50 bis 60 %",
-    "spiele": 1,
-    "prognose": 0.5459361707938183,
-    "beobachtet": 0.0
+    "spiele": 2,
+    "prognose": 0.5286723828956146,
+    "beobachtet": 0.5
    },
    {
     "ausgang": "Heimsieg",
@@ -1834,9 +1767,9 @@
    {
     "ausgang": "Unentschieden",
     "gruppe": "20 bis 30 %",
-    "spiele": 7,
-    "prognose": 0.25976058711928623,
-    "beobachtet": 0.2857142857142857
+    "spiele": 10,
+    "prognose": 0.2569957820639278,
+    "beobachtet": 0.3
    },
    {
     "ausgang": "Auswärtssieg",
@@ -1848,9 +1781,9 @@
    {
     "ausgang": "Auswärtssieg",
     "gruppe": "20 bis 30 %",
-    "spiele": 1,
-    "prognose": 0.20030206153351165,
-    "beobachtet": 1.0
+    "spiele": 2,
+    "prognose": 0.21378929511154016,
+    "beobachtet": 0.5
    },
    {
     "ausgang": "Auswärtssieg",
@@ -1862,15 +1795,22 @@
    {
     "ausgang": "Auswärtssieg",
     "gruppe": "40 bis 50 %",
-    "spiele": 2,
-    "prognose": 0.4935481329609518,
-    "beobachtet": 0.5
+    "spiele": 3,
+    "prognose": 0.4891644339350217,
+    "beobachtet": 0.6666666666666666
    },
    {
     "ausgang": "Auswärtssieg",
     "gruppe": "50 bis 60 %",
     "spiele": 1,
     "prognose": 0.5437946723851719,
+    "beobachtet": 0.0
+   },
+   {
+    "ausgang": "Auswärtssieg",
+    "gruppe": "60 bis 70 %",
+    "spiele": 1,
+    "prognose": 0.6358723076128618,
     "beobachtet": 0.0
    }
   ],
@@ -2003,8 +1943,11 @@
      0.265457,
      0.480397
     ],
-    "tore": null,
-    "status": "offen",
+    "tore": [
+     1,
+     3
+    ],
+    "status": "gewertet",
     "vermerk": "vollständig",
     "adresse": "https://github.com/bencedarvas23/EPL-Machine-learning-predictions/releases/tag/tipps-001-2026-12-25"
    },
@@ -2017,8 +1960,11 @@
      0.261315,
      0.227277
     ],
-    "tore": null,
-    "status": "offen",
+    "tore": [
+     2,
+     0
+    ],
+    "status": "gewertet",
     "vermerk": "vollständig",
     "adresse": "https://github.com/bencedarvas23/EPL-Machine-learning-predictions/releases/tag/tipps-001-2026-12-25"
    },
@@ -2031,13 +1977,16 @@
      0.224862,
      0.635872
     ],
-    "tore": null,
-    "status": "offen",
+    "tore": [
+     1,
+     1
+    ],
+    "status": "gewertet",
     "vermerk": "vollständig",
     "adresse": "https://github.com/bencedarvas23/EPL-Machine-learning-predictions/releases/tag/tipps-001-2026-12-25"
    }
   ],
   "ohne_tipp": []
  },
- "erstellt": "2026-12-27T18:35:58Z"
+ "erstellt": "2026-12-28T08:05:48Z"
 }
