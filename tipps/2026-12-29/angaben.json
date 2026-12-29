@@ -1,0 +1,17 @@
+{
+  "stichtag": "2026-12-29T00:00:00+00:00 (Europe/London)",
+  "berechnet_am": "2026-12-29T09:20:55Z",
+  "frist": "2026-12-29T18:30:00Z",
+  "spiele": 10,
+  "vermerk": "vollständig",
+  "fehlende_ergebnisse": [],
+  "geaenderte_ergebnisse": [],
+  "korrekturen": [],
+  "modellversion": "elo-2026-27-v1",
+  "kennung_modell": "ea977de7950fefc5eea959e814a6299ad68c317e9374907ca64d620175c7aa3f",
+  "kennung_festlegung": "e03a6f20b9829bddfc5e9e7a388768ad55dcd96c13ff68427f7adef699a710ee",
+  "programm_sha256": "0d2ebd5422b66ff9f5d0bca3f1da47875110e14eadf1f9a00657f67c42e4555c",
+  "tipps_sha256": "df978df409d8e1da47d6d90253ed3fb90d03fbe094a449063029717f65ba6d7f",
+  "spieldaten_sha256": "7e1ce93b68779a2a567b32c52a4bb84295c289f732bb19eb5cb870cc9f131742",
+  "quelle": "https://github.com/olbauday/FPL-Core-Insights"
+}
