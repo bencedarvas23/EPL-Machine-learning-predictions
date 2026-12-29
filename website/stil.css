@@ -272,7 +272,7 @@ tbody th { font-weight: 500; }
 .elo-bild li.an :is(i, em) { color: var(--ink); }
 .elo-bild b { font: 800 19px/1 "Sofia Sans Condensed", "Arial Narrow", sans-serif; white-space: nowrap; }
 .elo-bild button strong { font-weight: 600; font-variant-numeric: tabular-nums; }
-.elo-wappen { width: 34px; height: 34px; margin: 0 -2px; background: 50% 0 / 2100% 100% no-repeat; }
+.elo-wappen { width: 34px; height: 34px; margin: 0 -2px; background: 50% 50% / contain no-repeat; }
 .elo-vorhang { transform-origin: 0 0; transform: scaleX(0); transition: transform 1.9s cubic-bezier(.45, 0, .2, 1); }
 .elo-enden { opacity: 0; transition: opacity .6s 1.6s; }
 .elo-pokal { opacity: 0; transform: translateY(-26px) scale(.6); transition: opacity .3s 1.75s, transform .7s 1.75s cubic-bezier(.3, 1.6, .5, 1); }

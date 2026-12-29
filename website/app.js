@@ -40,6 +40,8 @@ const stand = (tore) => tore.join(sag(":", "–"));
 const WAPPEN = new Set(["arsenal", "aston-villa", "bournemouth", "brentford", "brighton", "chelsea", "coventry", "crystal-palace", "everton", "fulham",
   "hull", "ipswich", "leeds", "liverpool", "man-city", "man-united", "newcastle", "nottm-forest", "sunderland", "tottenham"]);
 const wappenDatei = (name) => { const d = name.toLowerCase().replace(/[^a-z ]/g, "").replace(/ +/g, "-"); return WAPPEN.has(d) ? `wappen/${d}.webp` : null; };
+// Fertig verkleinerte Wappen für die Rangliste. Der Browser rechnet die grossen Bilder sonst unscharf herunter.
+const kleinesWappen = (datei) => `image-set(${[34, 68, 102].map((px, i) => `url(${datei.replace("wappen/", "wappen/klein/").replace(".webp", `-${px}.webp`)}) ${i + 1}x`).join(",")})`;
 const wappen = (name, seite) => { const d = wappenDatei(name); return d ? `<span class="wappen ${seite}" data-datei="${d}" aria-hidden="true"></span>` : ""; };
 
 function bahn(s, i) {
@@ -353,7 +355,7 @@ function zeigeRangliste({ rangliste, letztes_spiel }) {
   ziel.innerHTML = `<div class="band elo" id="elo"><div class="wrap"><h2>${sag(`${sicher(teams[0].team)} führt die Elo-Rangliste an`, `${sicher(teams[0].team)} lead the Elo rankings`)}</h2>
     <p class="vorspann">${sag(`Stand nach allen Spielen bis ${tag(letztes_spiel)}. Ein Durchschnittsteam hat rund 1’500 Punkte.`, `After all matches up to ${tag(letztes_spiel)}. An average team has about 1,500 points.`)}</p>
     <figure class="wand"><figcaption class="elo-text"></figcaption><div class="elo-bild"><ol>${teams.map((t, i) => `<li><button type="button" aria-label="${sicher(`${sag("Rang", "Rank")} ${i + 1}: ${t.team}, ${zahl(t.rating)} ${sag("Punkte", "points")}, ${zahl(t.aenderung, 0, true)} ${sag("seit Saisonstart", "since the start of the season")}`)}">
-      <i>${i + 1}</i><span class="elo-wappen"${wappenDatei(t.team) ? ` style="background-image:url(${wappenDatei(t.team)})"` : ""}></span><b>${sicher(t.team)}</b><strong>${zahl(t.rating)}</strong><em>${zahl(t.aenderung, 0, true)}</em></button></li>`).join("")}</ol></div></figure></div></div>`;
+      <i>${i + 1}</i><span class="elo-wappen"${wappenDatei(t.team) ? ` data-datei="${wappenDatei(t.team)}" style="background-image:${kleinesWappen(wappenDatei(t.team))}"` : ""}></span><b>${sicher(t.team)}</b><strong>${zahl(t.rating)}</strong><em>${zahl(t.aenderung, 0, true)}</em></button></li>`).join("")}</ol></div></figure></div></div>`;
   eloGrafik(ziel.querySelector("figure"), rangliste, { zahl, datum });
 }
 

@@ -77,7 +77,7 @@ export function eloGrafik(figur, { teams, tage }, { zahl, datum }) {
     zeiger.setAttribute("x1", px); zeiger.setAttribute("x2", px); marke.setAttribute("cx", px); marke.setAttribute("cy", py);
     wert.setAttribute("x", Math.min(Math.max(px, 24), plotEnde - 20)); wert.setAttribute("y", py - 16); wert.textContent = zahl(t.verlauf[i]);
     const wann = i === 0 ? sag("vor dem ersten Spiel der Saison", "before the first match of the season") : amEnde ? `${zahl(t.aenderung, 0, true)} ${sag("seit Saisonstart", "since the start of the season")}` : `${sag("nach den Spielen bis", "after matches up to")} ${datum(tage[i], { day: "numeric", month: "long" })}`;
-    text.innerHTML = "<i></i><strong></strong> <b></b> <span></span>"; const [w, a, b, c] = text.children; w.style.backgroundImage = zeilen[n].querySelector(".elo-wappen").style.backgroundImage; a.textContent = t.team; b.textContent = `${zahl(t.verlauf[i])} ${sag("Punkte", "points")}`; c.textContent = wann;
+    text.innerHTML = "<i></i><strong></strong> <b></b> <span></span>"; const [w, a, b, c] = text.children; const datei = zeilen[n].querySelector(".elo-wappen").dataset.datei; if (datei) w.style.backgroundImage = `url(${datei})`; a.textContent = t.team; b.textContent = `${zahl(t.verlauf[i])} ${sag("Punkte", "points")}`; c.textContent = wann;
   }
 
   function waehle(n) { gewaehlt = n; zeilen.forEach((z, k) => z.querySelector("button").setAttribute("aria-pressed", k === n)); zeige(n, letzter); }

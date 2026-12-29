@@ -34,30 +34,31 @@ export function walzen(g, wert, x, y, px, ton, t, halt, platz, kraft = 1, ruhig 
 
 // Die kompakte Tafel eines Spiels. Wappen und kleine Schrift liegen als normales HTML vor dem Bildschirm, Uhrzeit und Zahlen leuchten.
 // Sie läuft einmal durch, sobald sie ins Bild kommt, und steht danach still.
-// Gezeichnet wird zuerst ein kleines Bild mit einem Bildpunkt je Leuchtdiode, daraus entstehen Punkte und Lichtschein.
+// Das Licht im Hintergrund besteht aus Leuchtdioden. Die Schrift liegt in der vollen Auflösung des Bildschirms darüber,
+// sonst wäre sie auf Monitoren ohne feine Auflösung unscharf.
 const HALT = [0.9, 1.7, 1.3];
 const leer = (b, h) => Object.assign(document.createElement("canvas"), { width: b, height: h });
 export function kleineTafel(leinwand, { heim, gast, p, zeit, eingetreten = null }) {
   const aus = leinwand.getContext("2d"), schirm = leinwand.parentElement, hoechste = p ? Math.max(...p) : 1, farben = [farbe(heim), GOLD, farbe(gast)];
-  let breite = 0, hoch = 0, raster = 0, mass, klein, g, dunst, punkte, start = null, fertig = RUHIG.matches;
+  let breite = 0, hoch = 0, raster = 0, mass, grund, schein, klein, g, dunst, punkte, feine, start = null, fertig = RUHIG.matches;
 
   // Licht in der Vereinsfarbe, das von aussen hereinfällt. Es reicht umso weiter, je grösser die Chance ist.
   function licht(i, t) {
     const links = i === 0, weit = breite * (0.24 + 0.4 * (p?.[i] ?? 0.2)) * klemme(t / 0.7), x0 = links ? 0 : breite, x1 = links ? weit : breite - weit;
-    const v = g.createLinearGradient(x0, 0, x1, 0), kraft = p?.[i] === hoechste ? 0.8 : 0.45, s = hoch * 0.3;
+    const v = schein.createLinearGradient(x0, 0, x1, 0), kraft = p?.[i] === hoechste ? 0.8 : 0.45, s = hoch * 0.3;
     v.addColorStop(0, farben[i]); v.addColorStop(1, `${farben[i]}00`);
-    g.globalAlpha = kraft * 0.62; g.fillStyle = v; g.fillRect(0, 0, breite, hoch);
+    schein.globalAlpha = kraft * 0.62; schein.fillStyle = v; schein.fillRect(0, 0, breite, hoch);
     // schräge Streifen wie auf der grossen Tafel
-    g.globalAlpha = kraft * 0.3;
-    for (let x = -hoch * 0.6; x < breite; x += s) { g.beginPath(); g.moveTo(x, hoch); g.lineTo(x + s * 0.45, hoch); g.lineTo(x + s * 0.45 + hoch * 0.55, 0); g.lineTo(x + hoch * 0.55, 0); g.fill(); }
-    if (eingetreten === i) { g.globalAlpha = 1; g.fillRect(0, hoch - 2, breite, 2); }
-    g.globalAlpha = 1;
+    schein.globalAlpha = kraft * 0.3;
+    for (let x = -hoch * 0.6; x < breite; x += s) { schein.beginPath(); schein.moveTo(x, hoch); schein.lineTo(x + s * 0.45, hoch); schein.lineTo(x + s * 0.45 + hoch * 0.55, 0); schein.lineTo(x + hoch * 0.55, 0); schein.fill(); }
+    if (eingetreten === i) { schein.globalAlpha = 1; schein.fillRect(0, hoch - 2, breite, 2); }
+    schein.globalAlpha = 1;
   }
 
   function male(t) {
     if (!breite) return;
     const { m, q, seite, mitte, unten, uhr } = mass, W = leinwand.width, H = leinwand.height;
-    g.globalAlpha = 1; g.fillStyle = "#000"; g.fillRect(0, 0, breite, hoch);
+    schein.globalAlpha = 1; schein.fillStyle = "#000"; schein.fillRect(0, 0, breite, hoch); g.clearRect(0, 0, breite, hoch);
     licht(0, t); licht(2, t);
     g.textAlign = "center"; g.textBaseline = "alphabetic"; g.globalAlpha = klemme((t - 0.1) / 0.5); g.fillStyle = "#fff"; g.font = schrift(uhr.px);
     const w = g.measureText(zeit).width; if (w > 2 * mitte) g.font = schrift((uhr.px * 2 * mitte) / w);
@@ -68,12 +69,14 @@ export function kleineTafel(leinwand, { heim, gast, p, zeit, eingetreten = null 
       walzen(g, Math.round(100 * p[1]), m, unten, mass.gross * 0.72, GOLD, t, HALT[1], 2 * mitte - 1);
     }
     if (eingetreten === 1) { g.fillStyle = GOLD; g.fillRect(m - mitte + 2, hoch - 2, 2 * mitte - 4, 2); }
-    // Punkte: das kleine Bild gross ziehen und mit dem Raster ausstanzen
-    aus.globalCompositeOperation = "copy"; aus.globalAlpha = 1; aus.imageSmoothingEnabled = false; aus.drawImage(klein, 0, 0, W, H);
+    // Punkte: das Licht mit dem Raster ausstanzen, die Schrift nur leicht und auf groben Bildschirmen gar nicht
+    aus.globalCompositeOperation = "copy"; aus.globalAlpha = 1; aus.drawImage(grund, 0, 0);
     aus.globalCompositeOperation = "destination-in"; aus.fillStyle = punkte; aus.fillRect(0, 0, W, H);
     // Lichtschein: stark verkleinert und weich wieder gross
-    const d = dunst.getContext("2d"); d.imageSmoothingQuality = "high"; d.drawImage(klein, 0, 0, dunst.width, dunst.height);
-    aus.globalCompositeOperation = "lighter"; aus.imageSmoothingEnabled = true; aus.imageSmoothingQuality = "high"; aus.globalAlpha = 0.42; aus.drawImage(dunst, 0, 0, W, H);
+    const d = dunst.getContext("2d"); d.imageSmoothingQuality = "high"; d.drawImage(grund, 0, 0, dunst.width, dunst.height); d.drawImage(klein, 0, 0, dunst.width, dunst.height);
+    aus.globalCompositeOperation = "lighter"; aus.imageSmoothingEnabled = true; aus.imageSmoothingQuality = "high"; aus.globalAlpha = 0.34; aus.drawImage(dunst, 0, 0, W, H); aus.globalAlpha = 1;
+    if (feine) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = "destination-in"; g.fillStyle = feine; g.fillRect(0, 0, W, H); g.restore(); }
+    aus.globalCompositeOperation = "source-over"; aus.drawImage(klein, 0, 0);
     aus.globalAlpha = 1; aus.globalCompositeOperation = "destination-over"; aus.fillStyle = "#08080a"; aus.fillRect(0, 0, W, H);
   }
   const schritt = (jetzt) => {
@@ -89,8 +92,9 @@ export function kleineTafel(leinwand, { heim, gast, p, zeit, eingetreten = null 
     leinwand.style.cssText = `width:${w}px;height:${hoch * punkt}px`;
     const x = (v) => v / punkt;
     mass = { m: breite / 2, q: x(seite / 2 + 1), seite: x(seite), mitte: x(mitte), unten: Math.round(x(unten)), gross: x(gross), uhr: { px: x(Math.min(28, mitte)), y: Math.round(x(9 + gr / 2 + 13)) } };
-    klein = leer(breite, hoch); g = klein.getContext("2d"); dunst = leer(Math.ceil(breite / 5), Math.ceil(hoch / 5));
-    const kachel = leer(r, r), k = kachel.getContext("2d"); k.fillStyle = "rgb(0 0 0 / .2)"; k.fillRect(0, 0, r, r); k.fillStyle = "#000"; k.beginPath(); k.arc(r / 2, r / 2, r * 0.48, 0, 7); k.fill();
+    const ebene = () => { const c = leer(breite * r, hoch * r); c.getContext("2d").scale(r, r); return c; };
+    grund = ebene(); schein = grund.getContext("2d"); klein = ebene(); g = klein.getContext("2d"); dunst = leer(Math.ceil(breite / 5), Math.ceil(hoch / 5));
+    const muster = (zwischen) => { const kachel = leer(r, r), k = kachel.getContext("2d"); k.fillStyle = `rgb(0 0 0 / ${zwischen})`; k.fillRect(0, 0, r, r); k.fillStyle = "#000"; k.beginPath(); k.arc(r / 2, r / 2, r * 0.48, 0, 7); k.fill(); return aus.createPattern(kachel, "repeat"); };
     for (const [n, v] of Object.entries({ mitte: seite / 2 + 1, gr, name, seite: seite - 4, datum: 9 + gr / 2 - 26, remis: unten - gross * 0.6 - 21, zahl: unten - gross * 0.8 })) schirm.style.setProperty(`--${n}`, `${v}px`);
     // Lange Namen etwas kleiner setzen, damit das längste Wort in die Spalte passt
     for (const n of schirm.querySelectorAll(".name")) {
@@ -98,7 +102,7 @@ export function kleineTafel(leinwand, { heim, gast, p, zeit, eingetreten = null 
       const lang = Math.max(...n.textContent.split(" ").map((wort) => g.measureText(wort).width)), platz = seite - 6;
       if (lang > platz) n.style.fontSize = `${(px * platz) / lang}px`;
     }
-    punkte = aus.createPattern(kachel, "repeat"); male(fertig ? 60 : 0);
+    punkte = muster(0.2); feine = r > 2 ? muster(0.7) : null; male(fertig ? 60 : 0);
   }).observe(schirm.parentElement);
   const waechter = new IntersectionObserver(([e]) => {
     if (!e.isIntersecting) return;
