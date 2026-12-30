@@ -1,6 +1,6 @@
 {
  "warnung": null,
- "letztes_spiel": "2026-12-29T19:30:00Z",
+ "letztes_spiel": "2026-12-29T20:15:00Z",
  "saison": "2026/27",
  "modell": {
   "version": "elo-2026-27-v1",
@@ -64,7 +64,10 @@
     "anpfiff": "2026-12-29T20:15:00Z",
     "heim": "Everton",
     "gast": "Man City",
-    "tore": null,
+    "tore": [
+     0,
+     0
+    ],
     "differenz": -230.6,
     "p": [
      0.179749,
@@ -1217,9 +1220,9 @@
    },
    {
     "team": "Man City",
-    "rating": 1690.7693,
-    "aenderung": -6.3056,
-    "spiele": 17,
+    "rating": 1687.9829,
+    "aenderung": -9.0921,
+    "spiele": 18,
     "verlauf": [
      1697.0749,
      1699.7735,
@@ -1239,7 +1242,7 @@
      1683.0757,
      1684.7342,
      1690.7693,
-     1690.7693
+     1687.9829
     ]
    },
    {
@@ -1487,9 +1490,9 @@
    },
    {
     "team": "Everton",
-    "rating": 1460.2015,
-    "aenderung": -16.7063,
-    "spiele": 17,
+    "rating": 1462.988,
+    "aenderung": -13.9198,
+    "spiele": 18,
     "verlauf": [
      1476.9078,
      1482.4254,
@@ -1509,7 +1512,7 @@
      1476.7657,
      1470.987,
      1460.2015,
-     1460.2015
+     1462.988
     ]
    },
    {
@@ -1733,28 +1736,28 @@
  "bilanz": {
   "vorlaeufig": true,
   "gesamt": {
-   "spiele": 12,
+   "spiele": 13,
    "tabelle": [
     {
      "name": "Elo-Modell",
-     "log_loss": 1.0726846332890105,
-     "brier": 0.6555660164591594,
-     "treffer": 0.4166666666666667
+     "log_loss": 1.0987507101511897,
+     "brier": 0.6771788067296163,
+     "treffer": 0.38461538461538464
     },
     {
      "name": "Liga-Häufigkeiten",
-     "log_loss": 1.1679411982390018,
-     "brier": 0.7167379649122806,
-     "treffer": 0.25
+     "log_loss": 1.1855516037937268,
+     "brier": 0.7279309473684209,
+     "treffer": 0.23076923076923078
     },
     {
      "name": "Gleichverteilung",
      "log_loss": 1.0986122886681096,
-     "brier": 0.6666666666666669,
+     "brier": 0.6666666666666667,
      "treffer": 0.3333333333333333
     }
    ],
-   "differenz": -0.095256564949991,
+   "differenz": -0.08680089364253672,
    "intervall": null
   },
   "ohne_unvollstaendige": null,
@@ -1762,8 +1765,8 @@
    {
     "ausgang": "Heimsieg",
     "gruppe": "10 bis 20 %",
-    "spiele": 1,
-    "prognose": 0.13926607486585346,
+    "spiele": 2,
+    "prognose": 0.15950775686245444,
     "beobachtet": 0.0
    },
    {
@@ -1804,9 +1807,9 @@
    {
     "ausgang": "Unentschieden",
     "gruppe": "20 bis 30 %",
-    "spiele": 12,
-    "prognose": 0.25991434069957187,
-    "beobachtet": 0.3333333333333333
+    "spiele": 13,
+    "prognose": 0.258672214981944,
+    "beobachtet": 0.38461538461538464
    },
    {
     "ausgang": "Auswärtssieg",
@@ -1839,8 +1842,8 @@
    {
     "ausgang": "Auswärtssieg",
     "gruppe": "50 bis 60 %",
-    "spiele": 1,
-    "prognose": 0.5437946723851719,
+    "spiele": 2,
+    "prognose": 0.5601392635778536,
     "beobachtet": 0.0
    },
    {
@@ -2065,8 +2068,11 @@
      0.243767,
      0.576484
     ],
-    "tore": null,
-    "status": "offen",
+    "tore": [
+     0,
+     0
+    ],
+    "status": "gewertet",
     "vermerk": "vollständig",
     "adresse": "https://github.com/bencedarvas23/EPL-Machine-learning-predictions/releases/tag/tipps-002-2026-12-29"
    },
@@ -2171,5 +2177,5 @@
   ],
   "ohne_tipp": []
  },
- "erstellt": "2026-12-29T22:24:36Z"
+ "erstellt": "2026-12-30T08:05:51Z"
 }
