@@ -172,13 +172,13 @@ spiel,anpfiff,heim,gast,tore_heim,tore_gast,beendet
 26-27-prem-hull-city-vs-leeds-united,2026-12-29T19:30:00Z,Hull,Leeds,0,5,True
 26-27-prem-tottenham-hotspur-vs-brighton-hove-albion,2026-12-29T19:30:00Z,Tottenham,Brighton,1,1,True
 26-27-prem-everton-vs-manchester-city,2026-12-29T20:15:00Z,Everton,Man City,0,0,True
-26-27-prem-coventry-city-vs-brentford,2026-12-30T19:30:00Z,Coventry,Brentford,,,False
-26-27-prem-crystal-palace-vs-afc-bournemouth,2026-12-30T19:30:00Z,Crystal Palace,Bournemouth,,,False
-26-27-prem-fulham-vs-arsenal,2026-12-30T19:30:00Z,Fulham,Arsenal,,,False
-26-27-prem-manchester-united-vs-sunderland,2026-12-30T19:30:00Z,Man United,Sunderland,,,False
-26-27-prem-newcastle-united-vs-nottingham-forest,2026-12-30T19:30:00Z,Newcastle,Nott'm Forest,,,False
-26-27-prem-aston-villa-vs-liverpool,2026-12-30T20:15:00Z,Aston Villa,Liverpool,,,False
-26-27-prem-ipswich-town-vs-chelsea,2026-12-30T20:15:00Z,Ipswich,Chelsea,,,False
+26-27-prem-coventry-city-vs-brentford,2026-12-30T19:30:00Z,Coventry,Brentford,1,3,True
+26-27-prem-crystal-palace-vs-afc-bournemouth,2026-12-30T19:30:00Z,Crystal Palace,Bournemouth,0,2,True
+26-27-prem-fulham-vs-arsenal,2026-12-30T19:30:00Z,Fulham,Arsenal,1,2,True
+26-27-prem-manchester-united-vs-sunderland,2026-12-30T19:30:00Z,Man United,Sunderland,2,0,True
+26-27-prem-newcastle-united-vs-nottingham-forest,2026-12-30T19:30:00Z,Newcastle,Nott'm Forest,2,2,True
+26-27-prem-aston-villa-vs-liverpool,2026-12-30T20:15:00Z,Aston Villa,Liverpool,2,5,True
+26-27-prem-ipswich-town-vs-chelsea,2026-12-30T20:15:00Z,Ipswich,Chelsea,0,4,True
 26-27-prem-leeds-united-vs-everton,2027-01-01T20:00:00Z,Leeds,Everton,,,False
 26-27-prem-brighton-hove-albion-vs-manchester-united,2027-01-02T12:30:00Z,Brighton,Man United,,,False
 26-27-prem-arsenal-vs-ipswich-town,2027-01-02T15:00:00Z,Arsenal,Ipswich,,,False
